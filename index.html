@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdgeFlow | Trading Intelligence</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#141f31;--line:#253247;--muted:#8d9bb1;--text:#edf3fc;--green:#22c58b;--red:#ff6577;--amber:#f5b94c;--blue:#69a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b1220e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#52e0b1,#4085ff);display:grid;place-items:center;color:#07121d;font-weight:900}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.5px}
+.topright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px}
+main{max-width:1500px;margin:auto;padding:26px 28px 50px}.headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.headline h1{font-size:27px;margin:5px 0 4px}.sub{color:var(--muted);font-size:13px}.notice{background:#302713;border:1px solid #66502b;color:#f7d28c;border-radius:10px;padding:10px 13px;font-size:12px;max-width:420px}
+.grid{display:grid;gap:14px}.assets{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(160deg,#131e30,#0e1726);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 12px 30px #0002}.assethead{display:flex;justify-content:space-between;align-items:center}.symbol{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1.2px}.tag{font-size:10px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}.price{font-size:27px;font-weight:750;letter-spacing:-.8px;margin:12px 0 2px}.change{font-size:12px;color:var(--muted)}.assetfoot{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.sectionhead h2{font-size:15px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.content{grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr)}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #202d40;color:#dbe5f3}tbody tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.signal{font-weight:800;font-size:10px;padding:4px 8px;border-radius:6px;display:inline-block}.wait{background:#293449;color:#aebbd0}.buy{background:#123d34;color:#55e2b0}.sell{background:#47242d;color:#ff8795}
+.matrix{display:grid;grid-template-columns:75px repeat(3,minmax(0,1fr));gap:6px;font-size:11px}.matrix div{background:#141f30;padding:10px 8px;border-radius:7px;text-align:center}.matrix .head{color:var(--muted);background:transparent;font-size:10px;font-weight:800}.matrix .tf{text-align:left;color:#b4c2d6}.neutral{color:#aebbd0}.bull{color:var(--green);font-weight:700}.bear{color:var(--red);font-weight:700}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{background:#111d2e;border:1px solid var(--line);color:#aab8cb;border-radius:7px;padding:7px 11px;cursor:pointer;font-size:11px}.filters button.active{background:#1a3454;border-color:#477bb7;color:#e8f3ff}
+.tradegrid{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{font-size:22px;font-weight:750;margin-top:8px}.metriclabel{font-size:11px;color:var(--muted)}.feedbox{border:1px dashed #40516b;border-radius:10px;padding:15px;color:var(--muted);font-size:12px;line-height:1.6}.feedbox strong{color:#f3d08b}.footer{color:#6f7e93;text-align:center;font-size:10px;margin-top:25px}
+@media(max-width:950px){.content{grid-template-columns:1fr}.tradegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){header{padding:0 15px}.topright .pill:nth-child(2){display:none}main{padding:20px 14px}.headline{display:block}.notice{margin-top:14px}.assets{grid-template-columns:1fr}.price{font-size:24px}.matrix{grid-template-columns:60px repeat(3,minmax(0,1fr))}.matrix div{padding:8px 4px}.tradegrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">EF</div><div>EDGEFLOW<small>TRADING INTELLIGENCE</small></div></div>
+ <div class="topright"><div class="pill"><span class="statusdot"></span><span id="connection">EXNESS FEED NOT CONNECTED</span></div><div class="pill">UAE · GST (UTC+4)</div></div>
+</header>
+<main>
+ <div class="headline">
+  <div><div class="eyebrow">Market overview</div><h1>Trading Signals Dashboard</h1><div class="sub">Price action · Liquidity · Market structure · Multi-timeframe trend</div></div>
+  <div class="notice"><strong>DEVELOPMENT PREVIEW</strong><br>Live prices and trade signals remain disabled until a secure Exness data connection is configured. No sample prices are presented as real.</div>
+ </div>
+ <div class="grid assets">
+  <section class="card"><div class="assethead"><div class="symbol">XAUUSD · GOLD</div><span class="tag">CFD</span></div><div class="price">Waiting for feed</div><div class="change">Last price: — · Spread: —</div><div class="assetfoot"><span>Signal: <b class="muted">WAITING</b></span><span>Market status: —</span></div></section>
+  <section class="card"><div class="assethead"><div class="symbol">BTCUSD · BITCOIN</div><span class="tag">CFD / CRYPTO</span></div><div class="price">Waiting for feed</div><div class="change">Last price: — · Spread: —</div><div class="assetfoot"><span>Signal: <b class="muted">WAITING</b></span><span>Market status: —</span></div></section>
+  <section class="card"><div class="assethead"><div class="symbol">USTEC · NASDAQ 100</div><span class="tag">INDEX CFD</span></div><div class="price">Waiting for feed</div><div class="change">Last price: — · Spread: —</div><div class="assetfoot"><span>Signal: <b class="muted">WAITING</b></span><span>Market status: —</span></div></section>
+ </div>
+ <div class="sectionhead"><h2>Live signal monitor</h2><span>Signals are generated only after strategy confirmation</span></div>
+ <div class="grid content">
+  <section class="card">
+   <table><thead><tr><th>Instrument</th><th>Direction</th><th>Entry</th><th>Stop loss</th><th>Take profit</th><th>R:R</th><th>Status</th></tr></thead>
+   <tbody id="signals"><tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No active signals — awaiting authenticated market data.</td></tr></tbody></table>
+   <div class="sectionhead"><h2>Signal logic</h2><span>Automatic strategy · configurable</span></div>
+   <div class="feedbox">The planned engine evaluates EMA 9/21 alignment, candle structure, BOS/CHoCH, trendline breaks/retests, liquidity sweeps, rejection candles and prior pattern context. A signal requires a minimum confluence score and a closed-candle confirmation. SL is placed beyond the invalidation swing; targets are calculated from risk and nearby liquidity. No signal is forced when conditions are unclear.</div>
+  </section>
+  <section class="card">
+   <div class="sectionhead" style="margin-top:0"><h2>Multi-timeframe trend</h2><span>5m → 4h</span></div>
+   <div class="matrix" id="matrix">
+    <div class="head">TF</div><div class="head">XAUUSD</div><div class="head">BTCUSD</div><div class="head">USTEC</div>
+    <div class="tf">5 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
+    <div class="tf">15 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
+    <div class="tf">30 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
+    <div class="tf">1 hour</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
+    <div class="tf">4 hours</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
+   </div>
+   <div class="sectionhead"><h2>Connection status</h2></div>
+   <div class="feedbox"><strong>Exness API: Not configured</strong><br>Secure API credentials and an eligible Exness account are required. This preview intentionally contains no login form and never asks you to paste an API secret into the website.</div>
+  </section>
+ </div>
+ <div class="sectionhead"><h2>Performance & trade journal</h2><span>Will populate from recorded signals</span></div>
+ <div class="grid tradegrid">
+  <div class="card"><div class="metriclabel">Signals today</div><div class="metric">—</div></div>
+  <div class="card"><div class="metriclabel">TP hit rate</div><div class="metric">—</div></div>
+  <div class="card"><div class="metriclabel">TP hits</div><div class="metric">—</div></div>
+  <div class="card"><div class="metriclabel">SL hits</div><div class="metric">—</div></div>
+ </div>
+ <div class="sectionhead"><h2>Recent signal history</h2><span>Entry · exit · points · outcome</span></div>
+ <section class="card"><table><thead><tr><th>Time (GST)</th><th>Asset</th><th>Side</th><th>Entry</th><th>Exit</th><th>Points</th><th>Outcome</th></tr></thead><tbody><tr><td colspan="7" class="muted" style="text-align:center;padding:22px">No recorded trades yet.</td></tr></tbody></table></section>
+ <div class="footer">EDGEFLOW PREVIEW · ANALYTICAL TOOL ONLY · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING</div>
+</main>
+</body></html>
