@@ -4,33 +4,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EdgeFlow | Trading Intelligence</title>
+<title>Stockex By Anand | Live Trading Intelligence</title>
+<meta name="theme-color" content="#080d18">
 <style>
-:root{--bg:#080d18;--panel:#101827;--line:#253247;--muted:#8d9bb1;--text:#edf3fc;--green:#22c58b;--red:#ff6577;--amber:#f5b94c;--blue:#69a7ff}
+:root{
+ --bg:#080d18;--panel:#101827;--line:#253247;
+ --muted:#8d9bb1;--text:#edf3fc;--green:#22c58b;
+ --red:#ff6577;--amber:#f5b94c;--blue:#69a7ff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b1220e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+body{
+ margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3150 0,transparent 38%),var(--bg);
+ color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif
+}
+header{
+ min-height:72px;border-bottom:1px solid var(--line);display:flex;
+ align-items:center;justify-content:space-between;padding:12px 28px;
+ background:#0b1220e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)
+}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#52e0b1,#4085ff);display:grid;place-items:center;color:#07121d;font-weight:900}
-.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.5px}
-.topright{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}
+.logo{
+ width:36px;height:36px;border-radius:10px;
+ background:linear-gradient(135deg,#52e0b1,#4085ff);
+ display:grid;place-items:center;color:#07121d;font-weight:900
+}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:10px;letter-spacing:1.5px}
+.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px}
 .statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px}
-main{max-width:1500px;margin:auto;padding:26px 28px 50px}
+main{max-width:1550px;margin:auto;padding:25px 28px 50px}
 .headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
 .eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 h1{font-size:27px;margin:5px 0 4px}
 .sub{color:var(--muted);font-size:13px}
-.notice{background:#172b25;border:1px solid #285b49;color:#a8e9ce;border-radius:10px;padding:10px 13px;font-size:12px;max-width:450px}
+.notice{background:#172b25;border:1px solid #285b49;color:#a8e9ce;border-radius:10px;padding:10px 13px;font-size:12px;max-width:470px}
 .grid{display:grid;gap:14px}
 .assets{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
 .card{background:linear-gradient(160deg,#131e30,#0e1726);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 12px 30px #0002}
-.assethead{display:flex;justify-content:space-between;align-items:center}
+.assethead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .symbol{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1.2px}
 .tag{font-size:10px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}
 .price{font-size:27px;font-weight:750;letter-spacing:-.8px;margin:12px 0 2px}
-.change{font-size:12px;color:var(--muted)}
-.assetfoot{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}
+.change{font-size:11px;color:var(--muted)}
+.assetfoot{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px;gap:10px}
 .sectionhead h2{font-size:15px;margin:0}
 .sectionhead span{font-size:11px;color:var(--muted)}
@@ -47,10 +63,8 @@ tbody tr:last-child td{border-bottom:0}
 .matrix div{background:#141f30;padding:10px 8px;border-radius:7px;text-align:center}
 .matrix .head{color:var(--muted);background:transparent;font-size:10px;font-weight:800}
 .matrix .tf{text-align:left;color:#b4c2d6}
-.neutral{color:#aebbd0}
-.bull{color:var(--green);font-weight:700}
-.bear{color:var(--red);font-weight:700}
-.feedbox{border:1px dashed #40516b;border-radius:10px;padding:15px;color:var(--muted);font-size:12px;line-height:1.7}
+.neutral{color:#aebbd0}.bull{color:var(--green);font-weight:700}.bear{color:var(--red);font-weight:700}
+.feedbox{border:1px dashed #40516b;border-radius:10px;padding:15px;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 .feedbox strong{color:#f3d08b}
 .tradegrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metric{font-size:22px;font-weight:750;margin-top:8px}
@@ -61,21 +75,35 @@ tbody tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto}
 button{background:#172b43;color:#dcecff;border:1px solid #355274;padding:8px 12px;border-radius:8px;cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}
+.chartcard{margin-bottom:14px}
+.chartmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chartprice{font-size:13px;font-weight:750}
+.chartcanvas{display:block;width:100%;height:270px;background:#0b1422;border:1px solid #24344b;border-radius:9px}
+.chartlegend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}
+.legenddot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.quotegrid{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--muted)}
+.quotegrid b{color:var(--text)}
+.livebadge{color:var(--green);font-size:10px;font-weight:800}
 @media(max-width:950px){.content{grid-template-columns:1fr}.tradegrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
- header{padding:0 15px}.topright .pill:nth-child(2){display:none}
- main{padding:20px 14px}.headline{display:block}
- .notice{margin-top:14px}.assets{grid-template-columns:1fr}
- .price{font-size:24px}.matrix{grid-template-columns:60px repeat(3,minmax(0,1fr))}
+ header{padding:12px 15px}.topright .pill:last-child{display:none}
+ main{padding:20px 14px}.headline{display:block}.notice{margin-top:14px}
+ .assets{grid-template-columns:1fr}.price{font-size:24px}
+ .matrix{grid-template-columns:60px repeat(3,minmax(0,1fr))}
  .matrix div{padding:8px 4px}.tradegrid{grid-template-columns:repeat(2,1fr)}
+ .chartcanvas{height:230px}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">EF</div><div>EDGEFLOW<small>TRADING INTELLIGENCE</small></div></div>
+ <div class="brand">
+  <div class="logo">SA</div>
+  <div>STOCKEX BY ANAND<small>LIVE TRADING INTELLIGENCE</small></div>
+ </div>
  <div class="topright">
   <div class="pill"><span class="statusdot" id="statusDot"></span><span id="connection">CONNECTING TO EXNESS</span></div>
+  <div class="pill" id="tickStatus">TICK STREAM: CONNECTING</div>
   <div class="pill">UAE · GST (UTC+4)</div>
  </div>
 </header>
@@ -84,11 +112,11 @@ button:disabled{opacity:.5;cursor:wait}
  <div class="headline">
   <div>
    <div class="eyebrow">Market overview</div>
-   <h1>Trading Signals Dashboard</h1>
-   <div class="sub">Exness candles · Technical analysis · Multi-timeframe trend</div>
+   <h1>Stockex Live Trading Dashboard</h1>
+   <div class="sub">Exness live Bid/Ask · Tick-updated charts · Multi-timeframe analysis</div>
   </div>
   <div class="notice" id="mainNotice">
-   <strong>INITIALISING EDGEFLOW</strong><br>
+   <strong>INITIALISING STOCKEX</strong><br>
    Connecting to Exness market data.
   </div>
  </div>
@@ -100,30 +128,45 @@ button:disabled{opacity:.5;cursor:wait}
  </div>
 
  <div class="sectionhead">
+  <h2>Live tick charts · M5</h2>
+  <span id="chartUpdated">Waiting for live ticks</span>
+ </div>
+
+ <div id="charts">
+  <section class="card chartcard">
+   <div class="assethead"><div class="symbol">XAUUSD · GOLD</div><span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span></div>
+   <div class="chartmeta"><div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
+   <canvas class="chartcanvas" id="chart-XAUUSD"></canvas>
+   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
+  </section>
+  <section class="card chartcard">
+   <div class="assethead"><div class="symbol">BTCUSD · BITCOIN</div><span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span></div>
+   <div class="chartmeta"><div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
+   <canvas class="chartcanvas" id="chart-BTCUSD"></canvas>
+   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
+  </section>
+  <section class="card chartcard">
+   <div class="assethead"><div class="symbol">USTEC · NASDAQ 100</div><span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span></div>
+   <div class="chartmeta"><div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
+   <canvas class="chartcanvas" id="chart-USTEC"></canvas>
+   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
+  </section>
+ </div>
+
+ <div class="sectionhead">
   <h2>Live signal monitor</h2>
-  <span id="signalUpdated">Waiting for candle data</span>
+  <span id="signalUpdated">Waiting for market data</span>
  </div>
 
  <div class="grid content">
   <section class="card">
    <div class="scroll">
     <table>
-     <thead><tr><th>Instrument</th><th>Direction</th><th>Entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
-     <tbody id="signals"><tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for candle data...</td></tr></tbody>
+     <thead><tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
+     <tbody id="signals"><tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for market data...</td></tr></tbody>
     </table>
    </div>
-
-   <div class="sectionhead"><h2>Signal methodology</h2><span>Initial engine · Version 1.1</span></div>
-   <div class="feedbox">
-    <strong>Current calculations:</strong><br>
-    1. EMA 9 and EMA 21 trend alignment.<br>
-    2. RSI 14 momentum confirmation.<br>
-    3. ATR 14 volatility measurement.<br>
-    4. Recent swing high/low structure.<br>
-    5. M5 entry conditions checked against higher-timeframe direction.<br>
-    6. TP1 at 1R and TP2 at 2R.<br><br>
-    This is an initial technical engine. Full BOS/CHoCH, order blocks, FVG, VWAP, liquidity sweeps and news filtering are not yet implemented.
-   </div>
+   <div class="smallnote">BUY entry uses Ask. SELL entry uses Bid. Signals are analytical candidates, not trade instructions.</div>
   </section>
 
   <section class="card">
@@ -138,20 +181,16 @@ button:disabled{opacity:.5;cursor:wait}
     <div class="tf">1 hour</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
     <div class="tf">4 hours</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
    </div>
-
    <div class="sectionhead"><h2>Connection status</h2></div>
    <div class="feedbox" id="connectionDetails">
-    <strong>Checking backend...</strong><br>
-    Exness connection status will appear here.
+    <strong>Checking backend...</strong><br>Exness connection status will appear here.
    </div>
    <div class="smallnote" id="lastRefresh">Last refresh: —</div>
-   <div style="margin-top:12px"><button id="refreshButton" type="button">Refresh data now</button></div>
+   <div style="margin-top:12px"><button id="refreshButton" type="button">Refresh historical data</button></div>
   </section>
  </div>
 
- <div class="sectionhead">
-  <h2>Performance & trade journal</h2><span>Current browser session</span>
- </div>
+ <div class="sectionhead"><h2>Performance & trade journal</h2><span>Current browser session</span></div>
  <div class="grid tradegrid">
   <div class="card"><div class="metriclabel">Current candidate signals</div><div class="metric" id="statSignals">0</div></div>
   <div class="card"><div class="metriclabel">TP hit rate</div><div class="metric">Not tracked</div></div>
@@ -170,7 +209,7 @@ button:disabled{opacity:.5;cursor:wait}
  </section>
 
  <div class="footer">
-  EDGEFLOW · EXNESS MARKET DATA · ANALYTICAL TOOL ONLY · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING
+  STOCKEX BY ANAND · EXNESS MARKET DATA · READ-ONLY ANALYTICAL TOOL · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING
  </div>
 </main>
 
@@ -178,11 +217,14 @@ button:disabled{opacity:.5;cursor:wait}
 "use strict";
 
 const API_BASE="https://edgeflow-api.ananthu1292.workers.dev";
+const TICK_URL="wss://edgeflow-api.ananthu1292.workers.dev/api/exness/ticks";
+
 const SYMBOLS=[
  {symbol:"XAUUSD",name:"GOLD",precision:2},
  {symbol:"BTCUSD",name:"BITCOIN",precision:2},
  {symbol:"USTEC",name:"NASDAQ 100",precision:2}
 ];
+
 const TIMEFRAMES=[
  {key:"M5",label:"5 min"},
  {key:"M15",label:"15 min"},
@@ -190,16 +232,28 @@ const TIMEFRAMES=[
  {key:"H1",label:"1 hour"},
  {key:"H4",label:"4 hours"}
 ];
-const CANDLE_COUNT=100;
-const REFRESH_MS=60000;
+
+const CANDLE_COUNT=150;
+const HISTORICAL_REFRESH_MS=60000;
 const REQUEST_DELAY_MS=350;
 const RETRIES=2;
+const MAX_CHART_CANDLES=80;
+const M5_MS=300000;
 
 const marketData={};
 const latestSignals={};
+const latestQuotes={};
 const signalHistory=[];
+const lastSignalBucket={};
+
 let backendStatus=null;
 let refreshInProgress=false;
+let tickSocket=null;
+let reconnectTimer=null;
+let reconnectDelay=1500;
+let tickCount=0;
+let lastTickReceived=0;
+let signalTimer=null;
 
 function el(id){return document.getElementById(id);}
 
@@ -215,10 +269,8 @@ function gstTime(date=new Date()){
  return date.toLocaleString("en-GB",{
   timeZone:"Asia/Dubai",
   hour12:false,
-  day:"2-digit",
-  month:"short",
-  hour:"2-digit",
-  minute:"2-digit"
+  day:"2-digit",month:"short",
+  hour:"2-digit",minute:"2-digit",second:"2-digit"
  });
 }
 
@@ -233,27 +285,27 @@ function setConnection(text,kind){
   kind==="bad"?"var(--red)":"var(--amber)";
 }
 
+function setTickStatus(text,kind){
+ el("tickStatus").textContent=text;
+ el("tickStatus").style.color=
+  kind==="good"?"var(--green)":
+  kind==="bad"?"var(--red)":"var(--amber)";
+}
+
 function setNotice(title,message){
- el("mainNotice").innerHTML="<strong>"+title+"</strong><br>"+message;
+ el("mainNotice").textContent=title+" — "+message;
 }
 
 async function fetchJSON(url){
  let lastError;
  for(let attempt=0;attempt<=RETRIES;attempt++){
   try{
-   const response=await fetch(url,{
-    method:"GET",
-    cache:"no-store"
-   });
-   if(!response.ok){
-    throw new Error("HTTP "+response.status);
-   }
+   const response=await fetch(url,{method:"GET",cache:"no-store"});
+   if(!response.ok)throw new Error("HTTP "+response.status);
    return await response.json();
   }catch(error){
    lastError=error;
-   if(attempt<RETRIES){
-    await sleep(800*(attempt+1));
-   }
+   if(attempt<RETRIES)await sleep(800*(attempt+1));
   }
  }
  throw lastError||new Error("Request failed");
@@ -261,178 +313,135 @@ async function fetchJSON(url){
 
 async function checkBackend(){
  backendStatus=await fetchJSON(API_BASE+"/api/status");
- if(backendStatus.status!=="online"){
-  throw new Error("Backend is not online");
- }
+ if(backendStatus.status!=="online")throw new Error("Backend is not online");
  return backendStatus;
 }
 
-function normaliseCandles(payload){
- if(!payload||!Array.isArray(payload.candles)){
-  throw new Error("No candle array returned");
+/* Convert timestamps to milliseconds. */
+function timeMs(value){
+ if(value===null||value===undefined)return Date.now();
+ if(typeof value==="number"){
+  return value<100000000000?value*1000:value;
  }
+ const parsed=Date.parse(value);
+ return Number.isFinite(parsed)?parsed:Date.now();
+}
+
+function normaliseCandles(payload){
+ if(!payload||!Array.isArray(payload.candles))throw new Error("No candle array returned");
+
  return payload.candles.map(c=>{
   const bid=c.bid||{};
   const ask=c.ask||{};
   const midpoint=(a,b)=>(Number(a)+Number(b))/2;
+
   const result={
-   time:c.time||c.timestamp||null,
+   time:timeMs(c.time||c.timestamp),
    open:midpoint(bid.open,ask.open),
    high:midpoint(bid.high,ask.high),
    low:midpoint(bid.low,ask.low),
    close:midpoint(bid.close,ask.close),
    volume:Number(c.volume||0)
   };
-  if(![
-   result.open,result.high,result.low,result.close
-  ].every(Number.isFinite)){
-   return null;
-  }
+
+  if(![result.open,result.high,result.low,result.close].every(Number.isFinite))return null;
   return result;
- }).filter(Boolean);
+ }).filter(Boolean).sort((a,b)=>a.time-b.time);
 }
 
 async function getCandles(symbol,timeframe){
  const url=API_BASE+"/api/exness/candles?symbol="+
-  encodeURIComponent(symbol)+
-  "&timeframe="+encodeURIComponent(timeframe)+
-  "&count="+CANDLE_COUNT;
+  encodeURIComponent(symbol)+"&timeframe="+
+  encodeURIComponent(timeframe)+"&count="+CANDLE_COUNT;
 
  const payload=await fetchJSON(url);
-
- if(payload.status!=="success"){
-  throw new Error(payload.message||"Candle request failed");
- }
+ if(payload.status!=="success")throw new Error(payload.message||"Candle request failed");
 
  const candles=normaliseCandles(payload);
-
- if(candles.length<35){
-  throw new Error("Insufficient candles: "+candles.length);
- }
+ if(candles.length<35)throw new Error("Insufficient candles: "+candles.length);
 
  return {candles,payload};
 }
 
-/* EMA calculation */
 function ema(values,period){
  if(values.length<period)return null;
-
  const multiplier=2/(period+1);
  let result=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
-
- for(let i=period;i<values.length;i++){
-  result=(values[i]-result)*multiplier+result;
- }
-
+ for(let i=period;i<values.length;i++)result=(values[i]-result)*multiplier+result;
  return result;
 }
 
-/* Corrected Wilder RSI calculation */
 function rsi(values,period=14){
  if(values.length<=period)return null;
-
- let gains=0;
- let losses=0;
-
+ let gains=0,losses=0;
  for(let i=1;i<=period;i++){
   const change=values[i]-values[i-1];
-  if(change>0){
-   gains+=change;
-  }else{
-   losses+=Math.abs(change);
-  }
+  if(change>0)gains+=change;
+  else losses+=Math.abs(change);
  }
-
- let avgGain=gains/period;
- let avgLoss=losses/period;
-
+ let avgGain=gains/period,avgLoss=losses/period;
  for(let i=period+1;i<values.length;i++){
   const change=values[i]-values[i-1];
-
-  const gain=Math.max(change,0);
-  const loss=Math.max(-change,0);
-
-  avgGain=(avgGain*(period-1)+gain)/period;
-  avgLoss=(avgLoss*(period-1)+loss)/period;
+  avgGain=(avgGain*(period-1)+Math.max(change,0))/period;
+  avgLoss=(avgLoss*(period-1)+Math.max(-change,0))/period;
  }
-
  if(avgLoss===0)return 100;
  if(avgGain===0)return 0;
-
  const rs=avgGain/avgLoss;
  return 100-(100/(1+rs));
 }
 
-/* ATR calculation */
 function atr(candles,period=14){
  if(candles.length<=period)return null;
-
  const ranges=[];
-
  for(let i=1;i<candles.length;i++){
-  const current=candles[i];
-  const previous=candles[i-1];
-
+  const c=candles[i],p=candles[i-1];
   ranges.push(Math.max(
-   current.high-current.low,
-   Math.abs(current.high-previous.close),
-   Math.abs(current.low-previous.close)
+   c.high-c.low,
+   Math.abs(c.high-p.close),
+   Math.abs(c.low-p.close)
   ));
  }
-
  const recent=ranges.slice(-period);
  return recent.reduce((a,b)=>a+b,0)/recent.length;
 }
 
-/* Market analysis */
 function analyse(candles){
  const closes=candles.map(c=>c.close);
  const last=candles[candles.length-1];
-
  const fast=ema(closes,9);
  const slow=ema(closes,21);
  const momentum=rsi(closes,14);
  const volatility=atr(candles,14);
 
  let trend="NEUTRAL";
-
  if(fast!==null&&slow!==null){
-  if(fast>slow&&last.close>slow){
-   trend="BULLISH";
-  }else if(fast<slow&&last.close<slow){
-   trend="BEARISH";
-  }
+  if(fast>slow&&last.close>slow)trend="BULLISH";
+  else if(fast<slow&&last.close<slow)trend="BEARISH";
  }
 
- return {
-  trend,
-  fast,
-  slow,
-  rsi:momentum,
-  atr:volatility,
-  last
- };
+ return {trend,fast,slow,rsi:momentum,atr:volatility,last};
 }
 
-/* Candidate signal calculation */
-function makeSignal(analysis,higher,candles){
+/*
+ Stop-loss model:
+ - Structural swing stop plus 0.2 ATR buffer.
+ - Minimum risk distance: 1.2 ATR.
+ - Maximum permitted risk distance: 2.5 ATR.
+ - Reject a signal if the structural stop is wider than 2.5 ATR.
+ - TP1 = 1.5R; TP2 = 2.5R.
+*/
+function makeSignal(analysis,higher,candles,quote){
  const a=analysis;
+ if(!a||!Number.isFinite(a.atr)||a.atr<=0||a.rsi===null)return null;
+ if(!quote||!Number.isFinite(quote.bid)||!Number.isFinite(quote.ask))return null;
 
- if(!a||!a.atr||!a.fast||!a.slow||a.rsi===null){
-  return null;
- }
-
- const side=
-  a.trend==="BULLISH"?"BUY":
-  a.trend==="BEARISH"?"SELL":null;
-
+ const side=a.trend==="BULLISH"?"BUY":a.trend==="BEARISH"?"SELL":null;
  if(!side)return null;
 
  const bullishCount=higher.filter(x=>x==="BULLISH").length;
  const bearishCount=higher.filter(x=>x==="BEARISH").length;
-
  const alignment=side==="BUY"?bullishCount:bearishCount;
-
  if(alignment<2)return null;
 
  if(side==="BUY"&&(a.rsi<50||a.rsi>75))return null;
@@ -441,33 +450,36 @@ function makeSignal(analysis,higher,candles){
  const recent=candles.slice(-8,-1);
  if(recent.length<5)return null;
 
+ const entry=side==="BUY"?quote.ask:quote.bid;
  const swingLow=Math.min(...recent.map(c=>c.low));
  const swingHigh=Math.max(...recent.map(c=>c.high));
 
- const entry=a.last.close;
- let stop;
+ const minRisk=a.atr*1.2;
+ const maxRisk=a.atr*2.5;
+ const buffer=a.atr*0.2;
 
+ let stop;
  if(side==="BUY"){
-  stop=Math.min(swingLow,entry-a.atr*1.2);
+  const structuralStop=swingLow-buffer;
+  stop=Math.min(structuralStop,entry-minRisk);
   if(stop>=entry)return null;
  }else{
-  stop=Math.max(swingHigh,entry+a.atr*1.2);
+  const structuralStop=swingHigh+buffer;
+  stop=Math.max(structuralStop,entry+minRisk);
   if(stop<=entry)return null;
  }
 
  const risk=Math.abs(entry-stop);
+ if(risk<minRisk*0.98||risk>maxRisk)return null;
 
- if(risk<=0||risk>a.atr*3.5)return null;
-
- const tp1=side==="BUY"?entry+risk:entry-risk;
- const tp2=side==="BUY"?entry+risk*2:entry-risk*2;
+ const tp1=side==="BUY"?entry+risk*1.5:entry-risk*1.5;
+ const tp2=side==="BUY"?entry+risk*2.5:entry-risk*2.5;
 
  return {
-  side,entry,stop,tp1,tp2,
-  rr:"1:2",
-  rsi:a.rsi,
-  atr:a.atr,
-  time:a.last.time||new Date().toISOString()
+  side,entry,stop,tp1,tp2,rr:"1:2.5",
+  risk,atr:a.atr,rsi:a.rsi,
+  time:new Date().toISOString(),
+  bucket:Math.floor(Date.now()/M5_MS)
  };
 }
 
@@ -492,62 +504,46 @@ function renderMatrix(){
 
  for(const tf of TIMEFRAMES){
   html.push('<div class="tf">'+tf.label+'</div>');
-
   for(const s of SYMBOLS){
-   const item=marketData[s.symbol]?.[tf.key];
-   const trend=item?.analysis?.trend||"UNAVAILABLE";
-
-   html.push(
-    '<div class="'+trendClass(trend)+'">'+
-    trendLabel(trend)+'</div>'
-   );
+   const trend=marketData[s.symbol]?.[tf.key]?.analysis?.trend||"UNAVAILABLE";
+   html.push('<div class="'+trendClass(trend)+'">'+trendLabel(trend)+'</div>');
   }
  }
-
  el("matrix").innerHTML=html.join("");
 }
 
 function renderAssets(){
  el("assetCards").innerHTML=SYMBOLS.map(s=>{
+  const quote=latestQuotes[s.symbol];
   const data=marketData[s.symbol];
-  const m5=data?.M5;
-  const price=m5?.analysis?.last?.close;
+  const analysis=data?.M5?.analysis;
+  const price=quote?(quote.bid+quote.ask)/2:analysis?.last?.close;
   const signal=latestSignals[s.symbol];
-
-  const available=Number.isFinite(price);
   const direction=signal?signal.side:"WAIT";
-  const directionClass=
-   signal?(signal.side==="BUY"?"good":"bad"):"muted";
+  const directionClass=signal?(signal.side==="BUY"?"good":"bad"):"muted";
+  const available=Number.isFinite(price);
 
-  const updated=m5?.payload?.received_at
-   ?gstTime(new Date(m5.payload.received_at))
-   :"—";
-
-  return `
-   <section class="card">
-    <div class="assethead">
-     <div class="symbol">${s.symbol} · ${s.name}</div>
-     <span class="tag">${available?"EXNESS DATA":"UNAVAILABLE"}</span>
-    </div>
-    <div class="price">${available?fmt(price,s.precision):"Unavailable"}</div>
-    <div class="change">Latest M5 candle midpoint · Updated: ${updated}</div>
-    <div class="assetfoot">
-     <span>Signal: <b class="${directionClass}">${direction}</b></span>
-     <span>${available?trendLabel(m5.analysis.trend):"No data"}</span>
-    </div>
-   </section>`;
+  return `<section class="card">
+   <div class="assethead">
+    <div class="symbol">${s.symbol} · ${s.name}</div>
+    <span class="tag">${quote?"LIVE TICK":available?"HISTORICAL":"NO DATA"}</span>
+   </div>
+   <div class="price">${available?fmt(price,s.precision):"Unavailable"}</div>
+   <div class="change">${quote?"Bid "+fmt(quote.bid,s.precision)+" · Ask "+fmt(quote.ask,s.precision):"Waiting for live quote"}</div>
+   <div class="assetfoot">
+    <span>Signal: <b class="${directionClass}">${direction}</b></span>
+    <span>${analysis?trendLabel(analysis.trend):"No data"}</span>
+   </div>
+  </section>`;
  }).join("");
 }
 
 function renderSignals(){
  const rows=[];
-
  for(const s of SYMBOLS){
   const signal=latestSignals[s.symbol];
   if(!signal)continue;
-
   const cls=signal.side==="BUY"?"buy":"sell";
-
   rows.push(`<tr>
    <td><strong>${s.symbol}</strong></td>
    <td><span class="signal ${cls}">${signal.side}</span></td>
@@ -558,73 +554,65 @@ function renderSignals(){
    <td>${signal.rr}</td>
   </tr>`);
  }
-
  el("signals").innerHTML=rows.length?rows.join():
-  '<tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No confirmed candidate signals at this time.</td></tr>';
-
+  '<tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No qualifying candidate signals. Waiting for confirmation.</td></tr>';
  el("statSignals").textContent=String(rows.length);
 }
 
 function addToHistory(symbol,signal){
- const key=symbol+"_"+signal.side+"_"+signal.time;
-
+ const key=symbol+"_"+signal.side+"_"+signal.bucket;
  if(signalHistory.some(x=>x.key===key))return;
-
- signalHistory.unshift({
-  key,symbol,signal,created:new Date()
- });
-
- if(signalHistory.length>20)signalHistory.pop();
-
+ signalHistory.unshift({key,symbol,signal,created:new Date()});
+ if(signalHistory.length>30)signalHistory.pop();
  renderHistory();
 }
 
 function renderHistory(){
- if(!signalHistory.length){
-  el("history").innerHTML=
-   '<tr><td colspan="7" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr>';
-  return;
- }
-
+ if(!signalHistory.length)return;
  el("history").innerHTML=signalHistory.map(item=>{
   const s=SYMBOLS.find(x=>x.symbol===item.symbol);
   const p=s?.precision??2;
-
   return `<tr>
-   <td>${gstTime(item.created)}</td>
-   <td>${item.symbol}</td>
+   <td>${gstTime(item.created)}</td><td>${item.symbol}</td>
    <td class="${item.signal.side==="BUY"?"good":"bad"}">${item.signal.side}</td>
-   <td>${fmt(item.signal.entry,p)}</td>
-   <td>${fmt(item.signal.stop,p)}</td>
-   <td>${fmt(item.signal.tp1,p)}</td>
-   <td>${fmt(item.signal.tp2,p)}</td>
+   <td>${fmt(item.signal.entry,p)}</td><td>${fmt(item.signal.stop,p)}</td>
+   <td>${fmt(item.signal.tp1,p)}</td><td>${fmt(item.signal.tp2,p)}</td>
   </tr>`;
  }).join("");
 }
 
 function updateConnectionDetails(){
- if(!backendStatus){
-  el("connectionDetails").innerHTML=
-   "<strong>Backend unavailable</strong>";
-  return;
- }
-
+ if(!backendStatus)return;
+ const live=Object.keys(latestQuotes).length;
  el("connectionDetails").innerHTML=
   "<strong class='good'>Backend: Online</strong><br>"+
   "Exness connection: "+(backendStatus.exness||"Not supplied")+"<br>"+
   "Candle endpoint: "+(backendStatus.candles||"Not supplied")+"<br>"+
-  "Live tick stream: "+(backendStatus.liveTickStream||"Not supplied")+"<br>"+
-  "Signal engine: Running in dashboard browser";
+  "Tick endpoint: "+(backendStatus.liveTickStream||"Not supplied")+"<br>"+
+  "Instruments receiving ticks: "+live+" / 3<br>"+
+  "Last tick (Dubai): "+(lastTickReceived?gstTime(new Date(lastTickReceived)):"Waiting")+
+  "<br>Connection mode: Read-only";
 }
 
-/* Fetch each instrument/timeframe in sequence. */
+function showInstrumentErrors(){
+ const errors=[];
+ for(const s of SYMBOLS){
+  for(const tf of TIMEFRAMES){
+   const error=marketData[s.symbol]?.[tf.key]?.error;
+   if(error)errors.push(s.symbol+" "+tf.key+": "+error);
+  }
+ }
+ if(errors.length){
+  el("connectionDetails").innerHTML+="<br><br><strong class='warn'>Candle request issues:</strong><br>"+errors.join("<br>");
+ }
+}
+
+/* Load historical candles for the chart and trend engine. */
 async function loadInstrument(symbol){
  marketData[symbol]=marketData[symbol]||{};
-
  for(const tf of TIMEFRAMES){
   try{
    const result=await getCandles(symbol,tf.key);
-
    marketData[symbol][tf.key]={
     candles:result.candles,
     payload:result.payload,
@@ -632,29 +620,266 @@ async function loadInstrument(symbol){
     error:null
    };
   }catch(error){
+   const old=marketData[symbol][tf.key];
    marketData[symbol][tf.key]={
-    candles:null,
-    payload:null,
-    analysis:null,
-    error:error.message
+    ...(old||{}),error:error.message
    };
   }
-
   renderMatrix();
-  renderAssets();
-
-  /* Small pause between API requests. */
   await sleep(REQUEST_DELAY_MS);
+ }
+ renderAssets();
+ drawAllCharts();
+}
+
+/* Build the current M5 candle from live midpoint ticks. */
+function applyTickToChart(symbol,mid,time){
+ const data=marketData[symbol]?.M5;
+ if(!data||!Array.isArray(data.candles)||!data.candles.length)return;
+
+ const bucket=Math.floor(time/M5_MS)*M5_MS;
+ const candles=data.candles;
+ const last=candles[candles.length-1];
+
+ if(!last||!Number.isFinite(last.close))return;
+
+ if(bucket>last.time){
+  const next={
+   time:bucket,open:mid,high:mid,low:mid,close:mid,volume:0
+  };
+  candles.push(next);
+  if(candles.length>500)candles.shift();
+ }else if(bucket===last.time){
+  last.high=Math.max(last.high,mid);
+  last.low=Math.min(last.low,mid);
+  last.close=mid;
+ }else{
+  // Ignore late/out-of-order ticks for chart construction.
+  return;
+ }
+
+ data.analysis=analyse(candles);
+ drawChart(symbol);
+}
+
+/* Draw candlestick chart on canvas. */
+function drawChart(symbol){
+ const canvas=el("chart-"+symbol);
+ const data=marketData[symbol]?.M5;
+ if(!canvas||!data?.candles?.length)return;
+
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width)return;
+
+ const dpr=Math.max(1,window.devicePixelRatio||1);
+ const width=rect.width;
+ const height=rect.height||270;
+ canvas.width=Math.round(width*dpr);
+ canvas.height=Math.round(height*dpr);
+
+ const ctx=canvas.getContext("2d");
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,width,height);
+
+ const candles=data.candles.slice(-MAX_CHART_CANDLES);
+ if(!candles.length)return;
+
+ const left=12,right=72,top=14,bottom=25;
+ const plotW=width-left-right;
+ const plotH=height-top-bottom;
+ if(plotW<=0||plotH<=0)return;
+
+ let min=Math.min(...candles.map(c=>c.low));
+ let max=Math.max(...candles.map(c=>c.high));
+ if(!Number.isFinite(min)||!Number.isFinite(max))return;
+ let range=max-min;
+ if(range===0)range=Math.max(Math.abs(max)*0.001,1);
+ min-=range*0.10;
+ max+=range*0.10;
+ range=max-min;
+
+ const y=value=>top+(max-value)/range*plotH;
+ const step=plotW/candles.length;
+ const bodyW=Math.max(2,Math.min(10,step*0.62));
+
+ ctx.font="10px Arial";
+ ctx.textAlign="right";
+ ctx.textBaseline="middle";
+
+ for(let i=0;i<=4;i++){
+  const value=max-(range*i/4);
+  const yy=y(value);
+  ctx.strokeStyle="#24344b";
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(width-right,yy);ctx.stroke();
+  ctx.fillStyle="#8d9bb1";
+  ctx.fillText(fmt(value,2),width-7,yy);
+ }
+
+ candles.forEach((c,i)=>{
+  const x=left+i*step+step/2;
+  const up=c.close>=c.open;
+  const color=up?"#22c58b":"#ff6577";
+  ctx.strokeStyle=color;
+  ctx.fillStyle=color;
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
+
+  const topY=y(Math.max(c.open,c.close));
+  const bottomY=y(Math.min(c.open,c.close));
+  const bodyH=Math.max(1,bottomY-topY);
+  ctx.fillRect(x-bodyW/2,topY,bodyW,bodyH);
+ });
+
+ const quote=latestQuotes[symbol];
+ if(quote){
+  const price=(quote.bid+quote.ask)/2;
+  const py=y(price);
+  ctx.setLineDash([4,3]);
+  ctx.strokeStyle="#69a7ff";
+  ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(width-right,py);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle="#244c79";
+  ctx.fillRect(width-right+2,py-8,right-4,16);
+  ctx.fillStyle="#ffffff";
+  ctx.textAlign="center";
+  ctx.fillText(fmt(price,2),width-right/2,py);
+ }
+
+ ctx.fillStyle="#8d9bb1";
+ ctx.textAlign="left";
+ ctx.fillText("M5 · "+candles.length+" candles",left,height-9);
+}
+
+function drawAllCharts(){
+ SYMBOLS.forEach(s=>drawChart(s.symbol));
+}
+
+/*
+Tick parser:
+Exness messages may wrap tick data inside event/data/result objects.
+This parser searches nested message objects for instrument + bid + ask.
+*/
+function findTickObjects(value,output=[],depth=0){
+ if(depth>7||value===null||value===undefined)return output;
+
+ if(Array.isArray(value)){
+  for(const item of value)findTickObjects(item,output,depth+1);
+  return output;
+ }
+
+ if(typeof value!=="object")return output;
+
+ const symbol=String(
+  value.instrument||value.symbol||value.instrument_name||""
+ ).toUpperCase();
+
+ const bid=Number(value.bid??value.bid_price??value.bidPrice);
+ const ask=Number(value.ask??value.ask_price??value.askPrice);
+
+ if(symbol&&Number.isFinite(bid)&&Number.isFinite(ask)&&bid>0&&ask>0){
+  output.push({
+   symbol,bid,ask,
+   time:timeMs(value.time||value.timestamp||value.ts||value.datetime)
+  });
+ }
+
+ for(const [key,child] of Object.entries(value)){
+  if(child&&typeof child==="object")findTickObjects(child,output,depth+1);
+ }
+ return output;
+}
+
+function processTickMessage(raw){
+ let message;
+ try{
+  message=typeof raw==="string"?JSON.parse(raw):raw;
+ }catch{
+  return;
+ }
+
+ const ticks=findTickObjects(message);
+ for(const tick of ticks){
+  const symbol=tick.symbol.replace(/[^A-Z0-9._-]/g,"");
+  if(!SYMBOLS.some(s=>s.symbol===symbol))continue;
+  if(tick.ask<tick.bid)continue;
+
+  latestQuotes[symbol]={
+   bid:tick.bid,ask:tick.ask,
+   time:tick.time,
+   receivedAt:Date.now()
+  };
+
+  tickCount++;
+  lastTickReceived=Date.now();
+
+  const mid=(tick.bid+tick.ask)/2;
+  applyTickToChart(symbol,mid,tick.time);
+
+  const s=SYMBOLS.find(x=>x.symbol===symbol);
+  el("chartprice-"+symbol).innerHTML=
+   "Bid <b class='bad'>"+fmt(tick.bid,s.precision)+
+   "</b> &nbsp; Ask <b class='good'>"+fmt(tick.ask,s.precision)+
+   "</b> &nbsp; Spread <b>"+fmt(tick.ask-tick.bid,s.precision)+"</b>";
+
+  el("live-"+symbol).textContent="● LIVE";
+  el("live-"+symbol).style.color="var(--green)";
+ }
+
+ if(ticks.length){
+  el("chartUpdated").textContent="Last tick: "+gstTime(new Date(lastTickReceived))+" · "+tickCount+" updates";
+  setTickStatus("TICK STREAM: LIVE","good");
+  renderAssets();
+  updateConnectionDetails();
  }
 }
 
+function connectTickStream(){
+ if(tickSocket&&(
+  tickSocket.readyState===WebSocket.OPEN||
+  tickSocket.readyState===WebSocket.CONNECTING
+ ))return;
+
+ clearTimeout(reconnectTimer);
+ setTickStatus("TICK STREAM: CONNECTING","warn");
+
+ try{
+  tickSocket=new WebSocket(TICK_URL);
+
+  tickSocket.onopen=()=>{
+   reconnectDelay=1500;
+   setTickStatus("TICK STREAM: CONNECTED","good");
+  };
+
+  tickSocket.onmessage=event=>{
+   processTickMessage(event.data);
+  };
+
+  tickSocket.onerror=()=>{
+   setTickStatus("TICK STREAM: ERROR","bad");
+  };
+
+  tickSocket.onclose=()=>{
+   setTickStatus("TICK STREAM: RECONNECTING","warn");
+   reconnectTimer=setTimeout(()=>{
+    reconnectDelay=Math.min(reconnectDelay*1.7,20000);
+    connectTickStream();
+   },reconnectDelay);
+  };
+ }catch(error){
+  setTickStatus("TICK STREAM: ERROR","bad");
+  reconnectTimer=setTimeout(connectTickStream,5000);
+ }
+}
+
+/* Evaluate a signal only once per new M5 candle, not on every tick. */
 function buildSignals(){
  for(const s of SYMBOLS){
   const data=marketData[s.symbol];
   const m5=data?.M5;
+  const quote=latestQuotes[s.symbol];
 
-  if(!m5?.candles||!m5.analysis){
-   delete latestSignals[s.symbol];
+  if(!m5?.candles||!m5.analysis||!quote){
    continue;
   }
 
@@ -662,7 +887,11 @@ function buildSignals(){
    tf=>data[tf]?.analysis?.trend||"NEUTRAL"
   );
 
-  const signal=makeSignal(m5.analysis,higher,m5.candles);
+  const bucket=Math.floor(Date.now()/M5_MS);
+  if(lastSignalBucket[s.symbol]===bucket)continue;
+  lastSignalBucket[s.symbol]=bucket;
+
+  const signal=makeSignal(m5.analysis,higher,m5.candles,quote);
 
   if(signal){
    latestSignals[s.symbol]=signal;
@@ -671,91 +900,44 @@ function buildSignals(){
    delete latestSignals[s.symbol];
   }
  }
+
  renderSignals();
  renderAssets();
 }
 
-function showInstrumentErrors(){
- const errors=[];
-
- for(const s of SYMBOLS){
-  for(const tf of TIMEFRAMES){
-   const error=marketData[s.symbol]?.[tf.key]?.error;
-   if(error){
-    errors.push(s.symbol+" "+tf.key+": "+error);
-   }
-  }
- }
-
- if(errors.length){
-  el("connectionDetails").innerHTML+=
-   "<br><br><strong class='warn'>Candle request issues:</strong><br>"+
-   errors.join("<br>");
- }
+function updateSignalEngine(){
+ buildSignals();
+ el("signalUpdated").textContent="Signal check: "+gstTime();
 }
 
 async function refreshDashboard(){
  if(refreshInProgress)return;
-
  refreshInProgress=true;
  el("refreshButton").disabled=true;
 
- setConnection("CONNECTING","warn");
-
  try{
+  setConnection("CHECKING BACKEND","warn");
   await checkBackend();
   updateConnectionDetails();
 
-  /* Priority 1: Gold first. */
-  setNotice("FETCHING XAUUSD","Loading Gold candles across all five timeframes.");
-  await loadInstrument("XAUUSD");
+  setNotice("LOADING HISTORICAL DATA","Retrieving multi-timeframe candles. Live tick connection runs separately.");
+  for(const s of SYMBOLS){
+   await loadInstrument(s.symbol);
+  }
 
-  /* Priority 2: Bitcoin. */
-  setNotice("FETCHING BTCUSD","Gold data loaded. Now retrieving Bitcoin candles.");
-  await loadInstrument("BTCUSD");
-
-  /* Priority 3: Nasdaq. */
-  setNotice("FETCHING USTEC","Retrieving Nasdaq 100 candles.");
-  await loadInstrument("USTEC");
-
-  buildSignals();
   renderMatrix();
   renderAssets();
   showInstrumentErrors();
 
-  const goldAvailable=!!marketData.XAUUSD?.M5?.analysis;
-  const anyData=SYMBOLS.some(
-   s=>!!marketData[s.symbol]?.M5?.analysis
-  );
-
-  if(goldAvailable){
-   setConnection("EXNESS DATA CONNECTED","good");
-   setNotice(
-    "EXNESS DATA CONNECTED",
-    "Gold candle data is available. Other instruments are shown according to their individual API results."
-   );
-  }else if(anyData){
-   setConnection("PARTIAL DATA","warn");
-   setNotice(
-    "PARTIAL DATA AVAILABLE",
-    "Some instrument data is available. Check individual candle errors."
-   );
-  }else{
-   setConnection("NO CANDLE DATA","bad");
-   setNotice(
-    "DATA UNAVAILABLE",
-    "Backend responded, but no usable instrument candle data was retrieved."
-   );
-  }
-
-  el("signalUpdated").textContent="Updated "+gstTime();
-  el("lastRefresh").textContent="Last refresh (Dubai): "+gstTime();
+  setConnection("EXNESS BACKEND ONLINE","good");
+  setNotice("STOCKEX CONNECTED","Historical data loaded. Live prices update through the tick stream.");
+  el("lastRefresh").textContent="Historical refresh (Dubai): "+gstTime();
+  updateConnectionDetails();
 
  }catch(error){
   setConnection("BACKEND ERROR","bad");
   setNotice("CONNECTION ERROR",error.message);
-  el("connectionDetails").innerHTML=
-   "<strong class='bad'>Connection failed</strong><br>"+error.message;
+  el("connectionDetails").textContent="Connection failed: "+error.message;
  }finally{
   refreshInProgress=false;
   el("refreshButton").disabled=false;
@@ -763,9 +945,13 @@ async function refreshDashboard(){
 }
 
 el("refreshButton").addEventListener("click",refreshDashboard);
+window.addEventListener("resize",drawAllCharts);
 
+connectTickStream();
 refreshDashboard();
-setInterval(refreshDashboard,REFRESH_MS);
+
+setInterval(refreshDashboard,HISTORICAL_REFRESH_MS);
+signalTimer=setInterval(updateSignalEngine,5000);
 </script>
 </body>
 </html>
