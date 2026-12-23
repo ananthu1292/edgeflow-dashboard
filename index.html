@@ -5,96 +5,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stockex By Anand | Live Trading Intelligence</title>
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="#050907">
+
 <style>
 :root{
- --bg:#080d18;--panel:#101827;--line:#253247;
- --muted:#8d9bb1;--text:#edf3fc;--green:#22c58b;
- --red:#ff6577;--amber:#f5b94c;--blue:#69a7ff;
+ --bg:#050907;
+ --panel:#0c1510;
+ --panel2:#101d15;
+ --line:#1b3526;
+ --muted:#84998b;
+ --text:#e8f5ec;
+ --green:#20df83;
+ --green2:#10b96a;
+ --red:#ff6678;
+ --amber:#f5bd55;
+ --blue:#63b7a0;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3150 0,transparent 38%),var(--bg);
- color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif
+ margin:0;
+ background:
+ radial-gradient(ellipse at 15% -15%,#123523 0,transparent 35%),
+ radial-gradient(ellipse at 100% 15%,#10251a 0,transparent 28%),
+ var(--bg);
+ color:var(--text);
+ font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;
 }
 header{
- min-height:72px;border-bottom:1px solid var(--line);display:flex;
- align-items:center;justify-content:space-between;padding:12px 28px;
- background:#0b1220e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)
+ min-height:74px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 28px;
+ background:#07100beF;
+ position:sticky;
+ top:0;
+ z-index:5;
+ backdrop-filter:blur(14px);
 }
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.5px}
 .logo{
- width:36px;height:36px;border-radius:10px;
- background:linear-gradient(135deg,#52e0b1,#4085ff);
- display:grid;place-items:center;color:#07121d;font-weight:900
+ width:40px;height:40px;border-radius:12px;
+ background:linear-gradient(135deg,#35f29a,#087b46);
+ display:grid;place-items:center;
+ color:#031009;font-weight:950;font-size:15px;
+ box-shadow:0 0 24px #20df8330;
 }
-.brand small{display:block;color:var(--muted);font-weight:500;font-size:10px;letter-spacing:1.5px}
-.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:11px}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:9px;letter-spacing:2px}
+.topright{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pill{
+ border:1px solid var(--line);border-radius:99px;
+ padding:7px 11px;color:var(--muted);font-size:10px;
+ background:#0b1710;
+}
 .statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px}
-main{max-width:1550px;margin:auto;padding:25px 28px 50px}
-.headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
-.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:27px;margin:5px 0 4px}
-.sub{color:var(--muted);font-size:13px}
-.notice{background:#172b25;border:1px solid #285b49;color:#a8e9ce;border-radius:10px;padding:10px 13px;font-size:12px;max-width:470px}
+main{max-width:1550px;margin:auto;padding:27px 28px 55px}
+.headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:23px}
+.eyebrow{color:var(--green);font-size:10px;font-weight:850;letter-spacing:2.2px;text-transform:uppercase}
+h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}
+.sub{color:var(--muted);font-size:12px}
+.notice{
+ background:linear-gradient(120deg,#10291b,#0b1b12);
+ border:1px solid #205b39;color:#a9edc4;
+ border-radius:11px;padding:11px 14px;font-size:11px;max-width:470px;
+}
 .grid{display:grid;gap:14px}
 .assets{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
-.card{background:linear-gradient(160deg,#131e30,#0e1726);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;box-shadow:0 12px 30px #0002}
+.card{
+ background:linear-gradient(155deg,#101d15,#0a120d);
+ border:1px solid var(--line);border-radius:15px;
+ padding:17px;min-width:0;
+ box-shadow:0 12px 32px #0004;
+}
 .assethead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.symbol{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1.2px}
-.tag{font-size:10px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted)}
-.price{font-size:27px;font-weight:750;letter-spacing:-.8px;margin:12px 0 2px}
-.change{font-size:11px;color:var(--muted)}
-.assetfoot{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px;gap:10px}
-.sectionhead h2{font-size:15px;margin:0}
-.sectionhead span{font-size:11px;color:var(--muted)}
+.symbol{font-size:11px;color:#a3b9aa;font-weight:850;letter-spacing:1.25px}
+.tag{font-size:9px;border:1px solid var(--line);padding:4px 8px;border-radius:99px;color:var(--muted);background:#0b1710}
+.price{font-size:28px;font-weight:800;letter-spacing:-1px;margin:12px 0 2px;color:#f1fff5}
+.change{font-size:10px;color:var(--muted)}
+.assetfoot{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;gap:8px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px;gap:10px}
+.sectionhead h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.1px}
+.sectionhead span{font-size:10px;color:var(--muted)}
 .content{grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr)}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
-th{color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:10px 8px;border-bottom:1px solid var(--line)}
-td{padding:13px 8px;border-bottom:1px solid #202d40;color:#dbe5f3}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:11px}
+th{color:#8da596;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.9px;padding:11px 8px;border-bottom:1px solid var(--line)}
+td{padding:13px 8px;border-bottom:1px solid #1a2b20;color:#dcebe0;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 .muted{color:var(--muted)}
-.signal{font-weight:800;font-size:10px;padding:4px 8px;border-radius:6px;display:inline-block}
-.buy{background:#123d34;color:#55e2b0}
-.sell{background:#47242d;color:#ff8795}
-.matrix{display:grid;grid-template-columns:75px repeat(3,minmax(0,1fr));gap:6px;font-size:11px}
-.matrix div{background:#141f30;padding:10px 8px;border-radius:7px;text-align:center}
-.matrix .head{color:var(--muted);background:transparent;font-size:10px;font-weight:800}
-.matrix .tf{text-align:left;color:#b4c2d6}
-.neutral{color:#aebbd0}.bull{color:var(--green);font-weight:700}.bear{color:var(--red);font-weight:700}
-.feedbox{border:1px dashed #40516b;border-radius:10px;padding:15px;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
-.feedbox strong{color:#f3d08b}
+.signal{font-weight:850;font-size:9px;padding:5px 9px;border-radius:6px;display:inline-block}
+.buy{background:#103d27;color:#55f2a0;border:1px solid #1b7041}
+.sell{background:#401d25;color:#ff8795;border:1px solid #74313d}
+.matrix{display:grid;grid-template-columns:75px repeat(3,minmax(0,1fr));gap:6px;font-size:10px}
+.matrix div{background:#122017;padding:10px 7px;border-radius:7px;text-align:center;border:1px solid #1a3525}
+.matrix .head{color:#91a899;background:transparent;border:0;font-size:9px;font-weight:850}
+.matrix .tf{text-align:left;color:#b4c9ba;background:transparent;border:0}
+.neutral{color:#aebbb0}.bull{color:var(--green);font-weight:800}.bear{color:var(--red);font-weight:800}
+.feedbox{border:1px dashed #31543d;border-radius:10px;padding:14px;color:var(--muted);font-size:11px;line-height:1.9;overflow-wrap:anywhere;background:#0a140d}
+.feedbox strong{color:#baf4ce}
 .tradegrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.metric{font-size:22px;font-weight:750;margin-top:8px}
-.metriclabel{font-size:11px;color:var(--muted)}
-.footer{color:#6f7e93;text-align:center;font-size:10px;margin-top:25px}
-.smallnote{font-size:11px;color:var(--muted);margin-top:10px}
+.metric{font-size:23px;font-weight:800;margin-top:8px;color:var(--green)}
+.metriclabel{font-size:10px;color:var(--muted)}
+.footer{color:#62776a;text-align:center;font-size:9px;margin-top:28px;letter-spacing:.5px}
+.smallnote{font-size:10px;color:var(--muted);margin-top:10px}
 .good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
 .scroll{overflow-x:auto}
-button{background:#172b43;color:#dcecff;border:1px solid #355274;padding:8px 12px;border-radius:8px;cursor:pointer}
+button{
+ background:#102719;color:#c9f6d9;border:1px solid #28623e;
+ padding:8px 12px;border-radius:8px;cursor:pointer;
+ font:inherit;font-size:10px;font-weight:750;
+ transition:.2s;
+}
+button:hover{background:#17432a;border-color:var(--green);color:#fff}
 button:disabled{opacity:.5;cursor:wait}
-.chartcard{margin-bottom:14px}
+.chartsection{
+ margin-top:28px;padding:19px;
+ border:1px solid #1c3d29;border-radius:17px;
+ background:linear-gradient(150deg,#0c1710,#070d09);
+ box-shadow:0 15px 40px #0005;
+}
+.chartintro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chartintro h2{font-size:16px;margin:0 0 4px}
+.chartintro p{font-size:10px;color:var(--muted);margin:0}
+.chartselector{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.chart-choice{
+ padding:8px 13px;border-radius:8px;
+ background:#0a150e;border:1px solid #284432;
+ color:#91a999;font-size:10px;
+}
+.chart-choice.active{
+ color:#06130a;background:var(--green);
+ border-color:var(--green);box-shadow:0 0 18px #20df8325;
+}
+.chartgrid{display:grid;grid-template-columns:1fr;gap:14px}
+.chartgrid.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chartcard{padding:15px}
 .chartmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-.chartprice{font-size:13px;font-weight:750}
-.chartcanvas{display:block;width:100%;height:270px;background:#0b1422;border:1px solid #24344b;border-radius:9px}
-.chartlegend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:9px}
+.chartprice{font-size:11px;font-weight:750}
+.chartcanvas{display:block;width:100%;height:270px;background:#08120b;border:1px solid #1b3525;border-radius:9px}
+.chartlegend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:9px;margin-top:9px}
 .legenddot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
-.quotegrid{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--muted)}
-.quotegrid b{color:var(--text)}
-.livebadge{color:var(--green);font-size:10px;font-weight:800}
-@media(max-width:950px){.content{grid-template-columns:1fr}.tradegrid{grid-template-columns:repeat(2,1fr)}}
+.livebadge{color:var(--green);font-size:9px;font-weight:850}
+.emptycharts{
+ padding:35px 15px;text-align:center;border:1px dashed #31543d;
+ border-radius:10px;color:var(--muted);font-size:11px;
+}
+@media(max-width:950px){
+ .content{grid-template-columns:1fr}
+ .tradegrid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:650px){
- header{padding:12px 15px}.topright .pill:last-child{display:none}
- main{padding:20px 14px}.headline{display:block}.notice{margin-top:14px}
- .assets{grid-template-columns:1fr}.price{font-size:24px}
+ header{padding:11px 14px}
+ .topright .pill:last-child{display:none}
+ main{padding:20px 13px 40px}
+ .headline{display:block}
+ .notice{margin-top:14px}
+ .assets{grid-template-columns:1fr}
+ .price{font-size:25px}
  .matrix{grid-template-columns:60px repeat(3,minmax(0,1fr))}
- .matrix div{padding:8px 4px}.tradegrid{grid-template-columns:repeat(2,1fr)}
+ .matrix div{padding:8px 3px;font-size:9px}
+ .tradegrid{grid-template-columns:repeat(2,1fr)}
+ .chartsection{padding:12px}
+ .chartgrid.multi{grid-template-columns:1fr}
  .chartcanvas{height:230px}
+ h1{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 <header>
  <div class="brand">
@@ -121,38 +199,14 @@ button:disabled{opacity:.5;cursor:wait}
   </div>
  </div>
 
+ <!-- MARKET CARDS -->
  <div class="grid assets" id="assetCards">
   <section class="card"><div class="symbol">XAUUSD · GOLD</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">BTCUSD · BITCOIN</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">USTEC · NASDAQ 100</div><div class="price">Connecting...</div></section>
  </div>
 
- <div class="sectionhead">
-  <h2>Live tick charts · M5</h2>
-  <span id="chartUpdated">Waiting for live ticks</span>
- </div>
-
- <div id="charts">
-  <section class="card chartcard">
-   <div class="assethead"><div class="symbol">XAUUSD · GOLD</div><span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span></div>
-   <div class="chartmeta"><div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-   <canvas class="chartcanvas" id="chart-XAUUSD"></canvas>
-   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-  </section>
-  <section class="card chartcard">
-   <div class="assethead"><div class="symbol">BTCUSD · BITCOIN</div><span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span></div>
-   <div class="chartmeta"><div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-   <canvas class="chartcanvas" id="chart-BTCUSD"></canvas>
-   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-  </section>
-  <section class="card chartcard">
-   <div class="assethead"><div class="symbol">USTEC · NASDAQ 100</div><span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span></div>
-   <div class="chartmeta"><div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-   <canvas class="chartcanvas" id="chart-USTEC"></canvas>
-   <div class="chartlegend"><span><i class="legenddot" style="background:#22c58b"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6577"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-  </section>
- </div>
-
+ <!-- SIGNALS AND MULTI-TIMEFRAME MATRIX -->
  <div class="sectionhead">
   <h2>Live signal monitor</h2>
   <span id="signalUpdated">Waiting for market data</span>
@@ -162,8 +216,12 @@ button:disabled{opacity:.5;cursor:wait}
   <section class="card">
    <div class="scroll">
     <table>
-     <thead><tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
-     <tbody id="signals"><tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for market data...</td></tr></tbody>
+     <thead>
+      <tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr>
+     </thead>
+     <tbody id="signals">
+      <tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for market data...</td></tr>
+     </tbody>
     </table>
    </div>
    <div class="smallnote">BUY entry uses Ask. SELL entry uses Bid. Signals are analytical candidates, not trade instructions.</div>
@@ -181,6 +239,7 @@ button:disabled{opacity:.5;cursor:wait}
     <div class="tf">1 hour</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
     <div class="tf">4 hours</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
    </div>
+
    <div class="sectionhead"><h2>Connection status</h2></div>
    <div class="feedbox" id="connectionDetails">
     <strong>Checking backend...</strong><br>Exness connection status will appear here.
@@ -190,7 +249,11 @@ button:disabled{opacity:.5;cursor:wait}
   </section>
  </div>
 
- <div class="sectionhead"><h2>Performance & trade journal</h2><span>Current browser session</span></div>
+ <!-- PERFORMANCE -->
+ <div class="sectionhead">
+  <h2>Performance & trade journal</h2>
+  <span>Current browser session</span>
+ </div>
  <div class="grid tradegrid">
   <div class="card"><div class="metriclabel">Current candidate signals</div><div class="metric" id="statSignals">0</div></div>
   <div class="card"><div class="metriclabel">TP hit rate</div><div class="metric">Not tracked</div></div>
@@ -198,13 +261,87 @@ button:disabled{opacity:.5;cursor:wait}
   <div class="card"><div class="metriclabel">SL hits</div><div class="metric">Not tracked</div></div>
  </div>
 
+ <!-- HISTORY -->
  <div class="sectionhead"><h2>Recent signal history</h2><span>Detected candidates</span></div>
  <section class="card">
   <div class="scroll">
    <table>
     <thead><tr><th>Time (GST)</th><th>Asset</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th></tr></thead>
-    <tbody id="history"><tr><td colspan="7" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr></tbody>
+    <tbody id="history">
+     <tr><td colspan="7" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr>
+    </tbody>
    </table>
+  </div>
+ </section>
+
+ <!-- LIVE CHARTS AT THE BOTTOM -->
+ <section class="chartsection">
+  <div class="chartintro">
+   <div>
+    <div class="eyebrow">Live market visualisation</div>
+    <h2>Live Tick Charts</h2>
+    <p>Choose the instruments you want to display. Charts update using the live tick stream.</p>
+   </div>
+   <span class="livebadge" id="chartUpdated">WAITING FOR LIVE TICKS</span>
+  </div>
+
+  <div class="chartselector" aria-label="Select charts">
+   <button type="button" class="chart-choice active" data-chart="XAUUSD" aria-pressed="true">XAUUSD · GOLD</button>
+   <button type="button" class="chart-choice active" data-chart="BTCUSD" aria-pressed="true">BTCUSD · BITCOIN</button>
+   <button type="button" class="chart-choice active" data-chart="USTEC" aria-pressed="true">USTEC · NASDAQ</button>
+  </div>
+
+  <div id="charts" class="chartgrid multi">
+   <section class="card chartcard" data-chart-card="XAUUSD">
+    <div class="assethead">
+     <div class="symbol">XAUUSD · GOLD</div>
+     <span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span>
+    </div>
+    <div class="chartmeta">
+     <div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div>
+     <span class="tag">5-minute candles</span>
+    </div>
+    <canvas class="chartcanvas" id="chart-XAUUSD"></canvas>
+    <div class="chartlegend">
+     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
+     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
+     <span>Prices: midpoint</span>
+    </div>
+   </section>
+
+   <section class="card chartcard" data-chart-card="BTCUSD">
+    <div class="assethead">
+     <div class="symbol">BTCUSD · BITCOIN</div>
+     <span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span>
+    </div>
+    <div class="chartmeta">
+     <div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div>
+     <span class="tag">5-minute candles</span>
+    </div>
+    <canvas class="chartcanvas" id="chart-BTCUSD"></canvas>
+    <div class="chartlegend">
+     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
+     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
+     <span>Prices: midpoint</span>
+    </div>
+   </section>
+
+   <section class="card chartcard" data-chart-card="USTEC">
+    <div class="assethead">
+     <div class="symbol">USTEC · NASDAQ 100</div>
+     <span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span>
+    </div>
+    <div class="chartmeta">
+     <div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div>
+     <span class="tag">5-minute candles</span>
+    </div>
+    <canvas class="chartcanvas" id="chart-USTEC"></canvas>
+    <div class="chartlegend">
+     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
+     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
+     <span>Prices: midpoint</span>
+    </div>
+   </section>
   </div>
  </section>
 
@@ -254,6 +391,9 @@ let reconnectDelay=1500;
 let tickCount=0;
 let lastTickReceived=0;
 let signalTimer=null;
+
+/* Chart visibility selection */
+const selectedCharts=new Set(["XAUUSD","BTCUSD","USTEC"]);
 
 function el(id){return document.getElementById(id);}
 
@@ -317,7 +457,6 @@ async function checkBackend(){
  return backendStatus;
 }
 
-/* Convert timestamps to milliseconds. */
 function timeMs(value){
  if(value===null||value===undefined)return Date.now();
  if(typeof value==="number"){
@@ -424,7 +563,7 @@ function analyse(candles){
 }
 
 /*
- Stop-loss model:
+ Stop-loss model retained from the existing dashboard:
  - Structural swing stop plus 0.2 ATR buffer.
  - Minimum risk distance: 1.2 ATR.
  - Maximum permitted risk distance: 2.5 ATR.
@@ -607,7 +746,6 @@ function showInstrumentErrors(){
  }
 }
 
-/* Load historical candles for the chart and trend engine. */
 async function loadInstrument(symbol){
  marketData[symbol]=marketData[symbol]||{};
  for(const tf of TIMEFRAMES){
@@ -632,7 +770,6 @@ async function loadInstrument(symbol){
  drawAllCharts();
 }
 
-/* Build the current M5 candle from live midpoint ticks. */
 function applyTickToChart(symbol,mid,time){
  const data=marketData[symbol]?.M5;
  if(!data||!Array.isArray(data.candles)||!data.candles.length)return;
@@ -644,9 +781,7 @@ function applyTickToChart(symbol,mid,time){
  if(!last||!Number.isFinite(last.close))return;
 
  if(bucket>last.time){
-  const next={
-   time:bucket,open:mid,high:mid,low:mid,close:mid,volume:0
-  };
+  const next={time:bucket,open:mid,high:mid,low:mid,close:mid,volume:0};
   candles.push(next);
   if(candles.length>500)candles.shift();
  }else if(bucket===last.time){
@@ -654,7 +789,6 @@ function applyTickToChart(symbol,mid,time){
   last.low=Math.min(last.low,mid);
   last.close=mid;
  }else{
-  // Ignore late/out-of-order ticks for chart construction.
   return;
  }
 
@@ -662,8 +796,9 @@ function applyTickToChart(symbol,mid,time){
  drawChart(symbol);
 }
 
-/* Draw candlestick chart on canvas. */
 function drawChart(symbol){
+ if(!selectedCharts.has(symbol))return;
+
  const canvas=el("chart-"+symbol);
  const data=marketData[symbol]?.M5;
  if(!canvas||!data?.candles?.length)return;
@@ -709,17 +844,17 @@ function drawChart(symbol){
  for(let i=0;i<=4;i++){
   const value=max-(range*i/4);
   const yy=y(value);
-  ctx.strokeStyle="#24344b";
+  ctx.strokeStyle="#1b3525";
   ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(width-right,yy);ctx.stroke();
-  ctx.fillStyle="#8d9bb1";
+  ctx.fillStyle="#84998b";
   ctx.fillText(fmt(value,2),width-7,yy);
  }
 
  candles.forEach((c,i)=>{
   const x=left+i*step+step/2;
   const up=c.close>=c.open;
-  const color=up?"#22c58b":"#ff6577";
+  const color=up?"#20df83":"#ff6678";
   ctx.strokeStyle=color;
   ctx.fillStyle=color;
   ctx.lineWidth=1;
@@ -736,17 +871,17 @@ function drawChart(symbol){
   const price=(quote.bid+quote.ask)/2;
   const py=y(price);
   ctx.setLineDash([4,3]);
-  ctx.strokeStyle="#69a7ff";
+  ctx.strokeStyle="#20df83";
   ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(width-right,py);ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle="#244c79";
+  ctx.fillStyle="#145b35";
   ctx.fillRect(width-right+2,py-8,right-4,16);
   ctx.fillStyle="#ffffff";
   ctx.textAlign="center";
   ctx.fillText(fmt(price,2),width-right/2,py);
  }
 
- ctx.fillStyle="#8d9bb1";
+ ctx.fillStyle="#84998b";
  ctx.textAlign="left";
  ctx.fillText("M5 · "+candles.length+" candles",left,height-9);
 }
@@ -755,11 +890,7 @@ function drawAllCharts(){
  SYMBOLS.forEach(s=>drawChart(s.symbol));
 }
 
-/*
-Tick parser:
-Exness messages may wrap tick data inside event/data/result objects.
-This parser searches nested message objects for instrument + bid + ask.
-*/
+/* Find instrument quotes in nested tick messages. */
 function findTickObjects(value,output=[],depth=0){
  if(depth>7||value===null||value===undefined)return output;
 
@@ -827,7 +958,7 @@ function processTickMessage(raw){
  }
 
  if(ticks.length){
-  el("chartUpdated").textContent="Last tick: "+gstTime(new Date(lastTickReceived))+" · "+tickCount+" updates";
+  el("chartUpdated").textContent="LAST TICK: "+gstTime(new Date(lastTickReceived))+" · "+tickCount+" UPDATES";
   setTickStatus("TICK STREAM: LIVE","good");
   renderAssets();
   updateConnectionDetails();
@@ -872,16 +1003,13 @@ function connectTickStream(){
  }
 }
 
-/* Evaluate a signal only once per new M5 candle, not on every tick. */
 function buildSignals(){
  for(const s of SYMBOLS){
   const data=marketData[s.symbol];
   const m5=data?.M5;
   const quote=latestQuotes[s.symbol];
 
-  if(!m5?.candles||!m5.analysis||!quote){
-   continue;
-  }
+  if(!m5?.candles||!m5.analysis||!quote)continue;
 
   const higher=["M15","M30","H1","H4"].map(
    tf=>data[tf]?.analysis?.trend||"NEUTRAL"
@@ -944,9 +1072,55 @@ async function refreshDashboard(){
  }
 }
 
+/* Chart selector buttons */
+function updateChartSelection(){
+ const cards=document.querySelectorAll("[data-chart-card]");
+ cards.forEach(card=>{
+  const symbol=card.dataset.chartCard;
+  card.style.display=selectedCharts.has(symbol)?"block":"none";
+ });
+
+ document.querySelectorAll(".chart-choice").forEach(button=>{
+  const active=selectedCharts.has(button.dataset.chart);
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",String(active));
+ });
+
+ const chartGrid=el("charts");
+ chartGrid.classList.toggle("multi",selectedCharts.size>1);
+
+ let empty=el("emptyCharts");
+ if(selectedCharts.size===0){
+  if(!empty){
+   empty=document.createElement("div");
+   empty.id="emptyCharts";
+   empty.className="emptycharts";
+   empty.textContent="No charts selected. Choose XAUUSD, BTCUSD or USTEC above to display a live chart.";
+   chartGrid.appendChild(empty);
+  }
+ }else if(empty){
+  empty.remove();
+ }
+
+ requestAnimationFrame(drawAllCharts);
+}
+
+document.querySelectorAll(".chart-choice").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const symbol=button.dataset.chart;
+  if(selectedCharts.has(symbol)){
+   selectedCharts.delete(symbol);
+  }else{
+   selectedCharts.add(symbol);
+  }
+  updateChartSelection();
+ });
+});
+
 el("refreshButton").addEventListener("click",refreshDashboard);
 window.addEventListener("resize",drawAllCharts);
 
+updateChartSelection();
 connectTickStream();
 refreshDashboard();
 
