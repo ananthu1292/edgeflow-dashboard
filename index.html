@@ -155,20 +155,76 @@ button{
   border-radius:8px;padding:9px 13px;font-size:10px;font-weight:800;cursor:pointer;
 }
 button:hover{border-color:var(--green);background:#12351d}
-button:disabled{opacity:.5;cursor:wait}
-.chart-section{margin-top:28px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#07100a}
-.chart-selectors{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.chart-choice.active{background:var(--green);color:#041009;border-color:var(--green)}
-.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.chart-card{min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#050b07}
-.chart-card canvas{width:100%;height:260px;display:block;background:#030805;border:1px solid #193622;border-radius:7px}
-.chart-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:9px 0;font-size:10px}
-.chart-legend{font-size:9px;color:var(--muted);margin-top:7px}
-.error{color:var(--red)}
-.good{color:var(--green)}
-.warn{color:var(--amber)}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-/* HISTORY RESULT PRICE COLOURS */
+/* HISTORY PAGINATION AND FILTER */
+.history-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:15px;
+}
+.history-filter-group{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.history-filter-group label{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.history-filter{
+  min-width:165px;
+  padding:9px 12px;
+  color:var(--green);
+  background:#061009;
+  border:1px solid #28633b;
+  border-radius:8px;
+  font-size:11px;
+  outline:none;
+  cursor:pointer;
+}
+.history-filter option{
+  background:#09120c;
+  color:var(--text);
+}
+.history-count{
+  color:var(--muted);
+  font-size:10px;
+}
+.history-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:16px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+}
+.history-pagination button{
+  min-width:34px;
+  padding:8px 10px;
+  font-size:10px;
+}
+.history-pagination button.active{
+  background:var(--green);
+  color:#041009;
+  border-color:var(--green);
+}
+.history-pagination button:disabled{
+  opacity:.35;
+}
+.history-page-info{
+  color:var(--muted);
+  font-size:10px;
+  margin-left:8px;
+}
 .history-tp-hit{
   color:var(--green)!important;
   font-weight:900;
@@ -181,6 +237,18 @@ button:disabled{opacity:.5;cursor:wait}
   color:var(--text);
   font-weight:600;
 }
+
+.chart-section{margin-top:28px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#07100a}
+.chart-selectors{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.chart-choice.active{background:var(--green);color:#041009;border-color:var(--green)}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chart-card{min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#050b07}
+.chart-card canvas{width:100%;height:260px;display:block;background:#030805;border:1px solid #193622;border-radius:7px}
+.chart-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:9px 0;font-size:10px}
+.chart-legend{font-size:9px;color:var(--muted);margin-top:7px}
+.error{color:var(--red)}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
 
 footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 
@@ -200,6 +268,11 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   }
   .forecast-item{max-width:360px;min-height:unset;padding:12px}
   .chart-card canvas{height:220px}
+  .history-toolbar{align-items:flex-start}
+  .history-filter-group{width:100%}
+  .history-filter{flex:1;min-width:0}
+  .history-pagination{gap:5px}
+  .history-page-info{width:100%;text-align:center;margin:5px 0 0}
 }
 </style>
 </head>
@@ -310,15 +383,49 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   <div class="section-title">
     <h2>Recent signal history</h2><span>Stored in this browser</span>
   </div>
+
   <section class="card">
+
+    <!-- HISTORY FILTER -->
+    <div class="history-toolbar">
+      <div class="history-filter-group">
+        <label for="historyFilter">FILTER INSTRUMENT</label>
+        <select id="historyFilter" class="history-filter">
+          <option value="ALL">All Instruments</option>
+          <option value="XAUUSD">XAUUSD · Gold</option>
+          <option value="BTCUSD">BTCUSD · Bitcoin</option>
+          <option value="USTEC">USTEC · Nasdaq 100</option>
+        </select>
+      </div>
+
+      <div class="history-count" id="historyCount">
+        Showing 0 signals
+      </div>
+    </div>
+
     <div class="scroll">
       <table>
         <thead>
-          <tr><th>Time GST</th><th>Symbol</th><th>Side</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>Result</th></tr>
+          <tr>
+            <th>Time GST</th>
+            <th>Symbol</th>
+            <th>Side</th>
+            <th>Entry</th>
+            <th>SL</th>
+            <th>TP1</th>
+            <th>TP2</th>
+            <th>Result</th>
+          </tr>
         </thead>
-        <tbody id="history"><tr><td colspan="8">No signals recorded.</td></tr></tbody>
+        <tbody id="history">
+          <tr><td colspan="8">No signals recorded.</td></tr>
+        </tbody>
       </table>
     </div>
+
+    <!-- HISTORY PAGE NAVIGATION -->
+    <div class="history-pagination" id="historyPagination"></div>
+
   </section>
 
   <section class="chart-section">
@@ -379,6 +486,7 @@ const TIMEFRAMES=[
 const CANDLE_COUNT=150;
 const M5_MS=300000;
 const MAX_HISTORY=100;
+const HISTORY_PAGE_SIZE=10;
 const REQUEST_TIMEOUT=15000;
 
 const TF_REFRESH={
@@ -406,6 +514,10 @@ let lastTick=0;
 let lastApiRequest=0;
 let autoRefreshTimer=null;
 let tickHealthTimer=null;
+
+/* HISTORY PAGINATION STATE */
+let historyCurrentPage=1;
+let historyInstrumentFilter="ALL";
 
 const $=id=>document.getElementById(id);
 
@@ -1165,13 +1277,99 @@ function updateOutcomes(symbol,candles){
   }
 }
 
-function renderHistory(){
-  if(!history.length){
-    $("history").innerHTML="<tr><td colspan='8'>No signals recorded.</td></tr>";
+/* GET FILTERED HISTORY */
+
+function getFilteredHistory(){
+  const filtered=history.filter(s=>{
+    return historyInstrumentFilter==="ALL"||
+      s.symbol===historyInstrumentFilter;
+  });
+
+  return filtered.slice().sort((a,b)=>b.time-a.time);
+}
+
+/* HISTORY PAGE NAVIGATION */
+
+function changeHistoryPage(page){
+  const filtered=getFilteredHistory();
+  const totalPages=Math.max(1,Math.ceil(filtered.length/HISTORY_PAGE_SIZE));
+
+  historyCurrentPage=Math.max(1,Math.min(page,totalPages));
+
+  renderHistory();
+}
+
+function renderHistoryPagination(totalPages,totalRecords){
+  const container=$("historyPagination");
+
+  if(totalRecords===0||totalPages<=1){
+    container.innerHTML="";
     return;
   }
 
-  $("history").innerHTML=history.slice().reverse().map(s=>{
+  let html="";
+
+  html+=`<button
+    type="button"
+    data-history-page="${historyCurrentPage-1}"
+    ${historyCurrentPage===1?"disabled":""}
+  >‹ Previous</button>`;
+
+  for(let page=1;page<=totalPages;page++){
+    html+=`<button
+      type="button"
+      class="${page===historyCurrentPage?"active":""}"
+      data-history-page="${page}"
+      ${page===historyCurrentPage?"aria-current='page'":""}
+    >${page}</button>`;
+  }
+
+  html+=`<button
+    type="button"
+    data-history-page="${historyCurrentPage+1}"
+    ${historyCurrentPage===totalPages?"disabled":""}
+  >Next ›</button>`;
+
+  html+=`<span class="history-page-info">
+    Page ${historyCurrentPage} of ${totalPages}
+  </span>`;
+
+  container.innerHTML=html;
+}
+
+/* RENDER HISTORY WITH FILTER AND PAGINATION */
+
+function renderHistory(){
+  const filtered=getFilteredHistory();
+  const totalRecords=filtered.length;
+  const totalPages=Math.max(1,Math.ceil(totalRecords/HISTORY_PAGE_SIZE));
+
+  if(historyCurrentPage>totalPages){
+    historyCurrentPage=totalPages;
+  }
+
+  const start=(historyCurrentPage-1)*HISTORY_PAGE_SIZE;
+  const pageRecords=filtered.slice(start,start+HISTORY_PAGE_SIZE);
+
+  $("historyCount").textContent=
+    totalRecords===0
+      ?"Showing 0 signals"
+      :"Showing "+(start+1)+"–"+Math.min(start+HISTORY_PAGE_SIZE,totalRecords)+
+        " of "+totalRecords+" signals";
+
+  if(!pageRecords.length){
+    const message=history.length
+      ?"No signals found for this instrument."
+      :"No signals recorded.";
+
+    $("history").innerHTML=
+      `<tr><td colspan="8">${message}</td></tr>`;
+
+    $("historyPagination").innerHTML="";
+    return;
+  }
+
+  $("history").innerHTML=pageRecords.map(s=>{
     const resultClass=
       s.outcome==="SL"?"bear":
       s.outcome==="OPEN"?"neutral":"bull";
@@ -1206,6 +1404,32 @@ function renderHistory(){
       <td class="${resultClass}">${safe(s.outcome)}</td>
     </tr>`;
   }).join("");
+
+  renderHistoryPagination(totalPages,totalRecords);
+}
+
+/* HISTORY FILTER EVENTS */
+
+function setupHistoryControls(){
+  const filter=$("historyFilter");
+
+  filter.addEventListener("change",()=>{
+    historyInstrumentFilter=filter.value;
+    historyCurrentPage=1;
+    renderHistory();
+  });
+
+  $("historyPagination").addEventListener("click",event=>{
+    const button=event.target.closest("[data-history-page]");
+
+    if(!button||button.disabled) return;
+
+    const page=Number(button.dataset.historyPage);
+
+    if(Number.isInteger(page)){
+      changeHistoryPage(page);
+    }
+  });
 }
 
 function renderPerformance(){
@@ -1618,8 +1842,11 @@ async function start(){
   }
 
   loadHistory();
+
   renderHistory();
   renderPerformance();
+
+  setupHistoryControls();
   setupChartSelectors();
 
   $("refreshButton").addEventListener("click",refreshMarketData);
