@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +47,8 @@ h2{font-size:15px;margin:0}
 .market-chip strong{font-size:11px}
 .market-data{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:7px;color:var(--muted);font-size:9px}
 .market-data b{color:var(--text)}
-.content{grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);align-items:start}
+/* ALIGNMENT FIX: both cards stretch to the same height, so there is no empty gap */
+.content{grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);align-items:stretch}
 .content>section{min-width:0}
 .scroll{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:11px;text-align:left}
@@ -63,7 +63,7 @@ tbody tr:last-child td{border-bottom:0}
 .matrix .head{color:var(--muted);background:transparent;border:0;font-weight:900}
 .matrix .tf{color:#b4c9ba;text-align:left;background:transparent;border:0}
 
-/* COMPACT TECHNICAL OUTLOOK - MATCHES THE TREND PANEL */
+/* TECHNICAL OUTLOOK (now sits under the signal table) */
 .forecast{width:100%;min-width:0;margin:16px 0 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#07110a;overflow:hidden}
 .forecast-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
 .forecast-heading strong{font-size:10px;letter-spacing:.8px;color:var(--green)}
@@ -172,9 +172,9 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   main{width:calc(100% - 24px);padding-top:17px}
   header{padding:12px}h1{font-size:22px}
   .assets,.market-strip,.metric-grid,.chart-grid,.session-grid,.direction-grid{grid-template-columns:1fr}
-  .forecast{padding:10px}.forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .forecast-item{padding:7px 5px}
-  .forecast-item strong{font-size:10px}
+  .forecast{padding:10px}.forecast-grid{grid-template-columns:1fr}
+  .forecast-item{padding:9px 8px}
+  .forecast-item strong{font-size:11px}
   .account-grid,.pnl-grid,.pnl-instruments,.pip-settings{grid-template-columns:1fr}
   .chart-card canvas{height:220px}
   .news-item{grid-template-columns:80px minmax(0,1fr);gap:8px}
@@ -234,25 +234,13 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <section class="card">
       <div class="scroll">
         <table>
-          <thead><tr><th>Instrument</th><th>Signal</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
-          <tbody id="signals"><tr><td colspan="7">Waiting for M5 data...</td></tr></tbody>
+          <thead><tr><th>Instrument</th><th>Signal</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>Pips target</th><th>Status</th></tr></thead>
+          <tbody id="signals"><tr><td colspan="8">Waiting for M5 data...</td></tr></tbody>
         </table>
       </div>
-      <div class="small-note">BUY entry uses Ask. SELL entry uses Bid. Signals require multi-timeframe confirmation.</div>
-    </section>
+      <div class="small-note">Signals use closed M5 candles only and never change once printed. Rules: EMA 9/21, liquidity sweep, trend line, candle patterns and structure break (score 4 or more of 8). BUY entry uses Ask, SELL entry uses Bid. One trade per instrument at a time.</div>
 
-    <section class="card">
-      <div class="section-title" style="margin-top:0"><h2>Multi-timeframe trend</h2><span>M5 → H4</span></div>
-      <div class="matrix" id="matrix">
-        <div class="head">TF</div><div class="head">XAU</div><div class="head">BTC</div><div class="head">USTEC</div>
-        <div class="tf">M5</div><div>—</div><div>—</div><div>—</div>
-        <div class="tf">M15</div><div>—</div><div>—</div><div>—</div>
-        <div class="tf">M30</div><div>—</div><div>—</div><div>—</div>
-        <div class="tf">H1</div><div>—</div><div>—</div><div>—</div>
-        <div class="tf">H4</div><div>—</div><div>—</div><div>—</div>
-      </div>
-
-      <!-- COMPACT TECHNICAL PRICE OUTLOOK -->
+      <!-- TECHNICAL PRICE OUTLOOK -->
       <section class="forecast">
         <div class="forecast-heading">
           <strong>TECHNICAL PRICE OUTLOOK</strong>
@@ -265,6 +253,18 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
         </div>
         <div class="small-note">Technical estimates only. Not guaranteed predictions.</div>
       </section>
+    </section>
+
+    <section class="card">
+      <div class="section-title" style="margin-top:0"><h2>Multi-timeframe trend</h2><span>M5 → H4</span></div>
+      <div class="matrix" id="matrix">
+        <div class="head">TF</div><div class="head">XAU</div><div class="head">BTC</div><div class="head">USTEC</div>
+        <div class="tf">M5</div><div>—</div><div>—</div><div>—</div>
+        <div class="tf">M15</div><div>—</div><div>—</div><div>—</div>
+        <div class="tf">M30</div><div>—</div><div>—</div><div>—</div>
+        <div class="tf">H1</div><div>—</div><div>—</div><div>—</div>
+        <div class="tf">H4</div><div>—</div><div>—</div><div>—</div>
+      </div>
 
       <div class="section-title"><h2>Backend diagnostics</h2></div>
       <div class="small-note" id="diagnostics">Checking backend...</div>
@@ -297,7 +297,7 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <div id="newsList" class="news-list">
       <div class="news-loading">Loading economic announcements...</div>
     </div>
-    <div class="small-note">Source: Forex Factory weekly calendar feed. Announcement times are converted to Dubai time. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
+    <div class="small-note">Source: Forex Factory weekly calendar feed, relayed through the Stockex Worker. Announcement times are converted to Dubai time. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
   </section>
 
   <div class="section-title"><h2>Performance tracker</h2><span>Dashboard signal history</span></div>
@@ -469,6 +469,7 @@ const DEFAULT_SETTINGS={
 let accountSettings={...DEFAULT_SETTINGS,pipValues:{...DEFAULT_SETTINGS.pipValues}};
 let historyPage=1,historyFilter="ALL",newsFilter="ALL",newsEvents=[];
 const marketData={},quotes={},latestSignals={},history=[],lastLoaded={},lastSignalBucket={};
+const evaluatedCandle={};
 
 let socket=null,reconnectTimer=null,reconnectDelay=2000;
 let refreshBusy=false,lastTick=0,lastApiRequest=0;
@@ -708,21 +709,65 @@ function getQuote(symbol){
   return null;
 }
 function getDirection(symbol,tf){return analyse(marketData[symbol]?.[tf])?.direction||"NEUTRAL"}
-function buildSignal(symbol){
-  const candles=marketData[symbol]?.M5,quote=getQuote(symbol),a=analyse(candles);
-  if(!a||!quote||!a.atr)return null;
-  const directions=["M5","M15","M30","H1","H4"].map(tf=>getDirection(symbol,tf));
-  const bulls=directions.filter(x=>x==="BULLISH").length,bears=directions.filter(x=>x==="BEARISH").length;
-  let side=null;
-  if(a.direction==="BULLISH"&&bulls>=3&&bulls>bears)side="BUY";
-  if(a.direction==="BEARISH"&&bears>=3&&bears>bulls)side="SELL";
-  if(!side)return null;
-  const entry=side==="BUY"?quote.ask:quote.bid,recent=candles.slice(-12);
-  const low=Math.min(...recent.map(c=>c.low)),high=Math.max(...recent.map(c=>c.high));
-  const stop=side==="BUY"?Math.min(low,entry-1.2*a.atr)-.2*a.atr:Math.max(high,entry+1.2*a.atr)+.2*a.atr;
-  const risk=Math.abs(entry-stop);
-  if(risk<1.2*a.atr||risk>2.5*a.atr)return null;
-  return {symbol,side,entry,stop,tp1:side==="BUY"?entry+1.5*risk:entry-1.5*risk,tp2:side==="BUY"?entry+2.5*risk:entry-2.5*risk,time:Date.now(),outcome:"OPEN"};
+
+/* SIGNAL ENGINE: closed M5 candles only (the forming candle is never used, so a printed
+   signal never changes). Rules: EMA 9/21, liquidity sweep, trend line, candle patterns,
+   structure break and strong candles. Score of 4 or more out of 8 is required. */
+function evalSignal(symbol){
+  const all=marketData[symbol]?.M5,quote=getQuote(symbol);
+  if(!all||all.length<60||!quote)return null;
+  const c=all.slice(0,-1),n=c.length;
+  const emaArr=(a,p)=>{const k=2/(p+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)};
+  const cl=c.map(x=>x.close),e9=emaArr(cl,9),e21=emaArr(cl,21);
+  const tr=c.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):x.high-x.low);
+  const A=tr.map((_,i)=>{let s=0,m=0;for(let k=Math.max(0,i-13);k<=i;k++){s+=tr[k];m++}return s/m});
+  const L=3,ev={};
+  let lH=NaN,pH=NaN,lL=NaN,pL=NaN,iH=0,iHp=0,iL=0,iLp=0,B=0,S=0,tagsB=[],tagsS=[];
+  for(let i=30;i<n;i++){
+    const j=i-L;let ph=true,pl=true;
+    for(let m=j-L;m<=j+L;m++){if(m===j)continue;if(c[m].high>c[j].high)ph=false;if(c[m].low<c[j].low)pl=false}
+    if(ph&&c[j].high!==lH){pH=lH;iHp=iH;lH=c[j].high;iH=j}
+    if(pl&&c[j].low!==lL){pL=lL;iLp=iL;lL=c[j].low;iL=j}
+    const x=c[i],p=c[i-1],a=A[i],bd=Math.abs(x.close-x.open),rg=x.high-x.low;
+    const lw=Math.min(x.open,x.close)-x.low,uw=x.high-Math.max(x.open,x.close);
+    const E=k=>{ev[k]=i},r=k=>i-(ev[k]??-99)<3;
+    if(x.close>lH&&p.close<=lH)E("bb");   if(x.close<lL&&p.close>=lL)E("sb");
+    if(x.low<lL&&x.close>lL)E("bs");      if(x.high>lH&&x.close<lH)E("ss");
+    if((x.close>x.open&&p.close<p.open&&x.close>=p.open&&x.open<=p.close)||(rg>0&&lw>=2*bd&&uw<=bd))E("bp");
+    if((x.close<x.open&&p.close>p.open&&x.close<=p.open&&x.open>=p.close)||(rg>0&&uw>=2*bd&&lw<=bd))E("sp");
+    if(x.close>x.open&&bd>1.2*a)E("bd");  if(x.close<x.open&&bd>1.2*a)E("sd");
+    if(pL<lL&&iL>iLp){const v=lL+(lL-pL)/(iL-iLp)*(i-iL);if(x.low<=v+.25*a&&x.close>v)E("bt");if(x.close<v&&p.close>=v)E("st")}
+    if(pH>lH&&iH>iHp){const v=lH+(lH-pH)/(iH-iHp)*(i-iH);if(x.high>=v-.25*a&&x.close<v)E("st");if(x.close>v&&p.close<=v)E("bt")}
+    const bu=x.close>e21[i]&&e9[i]>e21[i],be=x.close<e21[i]&&e9[i]<e21[i];
+    B=(r("bb")?2:0)+(r("bs")?1:0)+(r("bp")?1:0)+(r("bt")?1:0)+(r("bd")?1:0)+(bu?1:0)+(lH>pH&&lL>pL?1:0);
+    S=(r("sb")?2:0)+(r("ss")?1:0)+(r("sp")?1:0)+(r("st")?1:0)+(r("sd")?1:0)+(be?1:0)+(lH<pH&&lL<pL?1:0);
+    if(i===n-1){
+      tagsB=[r("bb")&&"Structure break",r("bs")&&"Liquidity sweep",r("bp")&&"Candle pattern",r("bt")&&"Trend line",r("bd")&&"Strong candle",bu&&"EMA 9/21 up"].filter(Boolean);
+      tagsS=[r("sb")&&"Structure break",r("ss")&&"Liquidity sweep",r("sp")&&"Candle pattern",r("st")&&"Trend line",r("sd")&&"Strong candle",be&&"EMA 9/21 down"].filter(Boolean);
+    }
+  }
+  if(Math.max(B,S)<4||B===S)return null;
+  const d=B>S?1:-1,side=d>0?"BUY":"SELL",x=c[n-1],a=A[n-1],opp=d>0?"BEARISH":"BULLISH";
+  if(getDirection(symbol,"M30")===opp&&getDirection(symbol,"H1")===opp)return null;
+  const entry=d>0?quote.ask:quote.bid;
+  let stop=d>0?Math.min(x.low,Number.isNaN(lL)?x.low:lL)-.25*a:Math.max(x.high,Number.isNaN(lH)?x.high:lH)+.25*a;
+  let risk=Math.abs(entry-stop);risk=Math.min(Math.max(risk,a),3*a);stop=entry-d*risk;
+  return {symbol,side,entry,stop,tp1:entry+d*1.5*risk,tp2:entry+d*2.5*risk,time:x.time+M5_MS,outcome:"OPEN",
+          score:Math.max(B,S),reasons:d>0?tagsB:tagsS};
+}
+function refreshSignal(symbol){
+  const m5=marketData[symbol]?.M5;
+  if(!m5||m5.length<60)return;
+  updateOutcomes(symbol,m5);
+  const lastClosed=m5[m5.length-2].time;
+  if(evaluatedCandle[symbol]!==lastClosed){
+    evaluatedCandle[symbol]=lastClosed;
+    const mine=history.filter(h=>h.symbol===symbol),last=mine[mine.length-1];
+    const busy=last&&(last.outcome==="OPEN"||lastClosed-last.time<6*M5_MS);
+    if(!busy){const s=evalSignal(symbol);if(s)recordSignal(s)}
+  }
+  const mine=history.filter(h=>h.symbol===symbol);
+  latestSignals[symbol]=mine.length?mine[mine.length-1]:null;
 }
 
 /* MARKET CARDS */
@@ -787,15 +832,24 @@ function renderMatrix(){
 function renderSignals(){
   let html="";
   for(const item of SYMBOLS){
-    const s=latestSignals[item.symbol];
-    if(!s){html+=`<tr><td>${item.symbol}</td><td class="neutral">NO SIGNAL</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;continue}
-    html+=`<tr><td>${item.symbol}</td><td><span class="side ${s.side.toLowerCase()}">${s.side}</span></td>
-      <td>${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.tp1)}</td><td>${fmt(s.tp2)}</td><td>1:2.5</td></tr>`;
+    const sym=item.symbol,s=latestSignals[sym];
+    if(!s){html+=`<tr><td>${sym}</td><td class="neutral">NO SIGNAL</td><td colspan="6">Waiting for a closed-candle setup</td></tr>`;continue}
+    const dir=s.side==="BUY"?1:-1,pip=PIP_SIZE[sym]||1,q=getQuote(sym);
+    const exitPx=q?(s.side==="BUY"?q.bid:q.ask):null,floating=exitPx===null?null:(exitPx-s.entry)*dir/pip;
+    const tp1p=Math.abs(s.tp1-s.entry)/pip,tp2p=Math.abs(s.tp2-s.entry)/pip,slp=Math.abs(s.entry-s.stop)/pip;
+    let status,cls;
+    if(s.outcome==="OPEN"){status="OPEN"+(floating===null?"":" · "+(floating>=0?"+":"")+fmt(floating,1)+" pips");cls="neutral"}
+    else if(s.outcome==="SL"){status="SL HIT · -"+fmt(slp,1)+" pips";cls="bear"}
+    else{status=s.outcome+" HIT · +"+fmt(s.outcome==="TP2"?tp2p:tp1p,1)+" pips";cls="bull"}
+    html+=`<tr title="${safe((s.reasons||[]).join(", "))}"><td>${sym}</td>
+      <td><span class="side ${s.side.toLowerCase()}">${s.side}</span><div class="quote">${gstTime(s.time)}${s.score?" · score "+s.score+"/8":""}</div></td>
+      <td>${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.tp1)}</td><td>${fmt(s.tp2)}</td>
+      <td>TP1 ${fmt(tp1p,1)} · TP2 ${fmt(tp2p,1)} · SL ${fmt(slp,1)}</td><td class="${cls}">${status}</td></tr>`;
   }
   $("signals").innerHTML=html;$("lastUpdate").textContent="Updated "+gstTime();
 }
 
-/* TECHNICAL PRICE OUTLOOK */
+/* TECHNICAL PRICE OUTLOOK (boxes joined with "" so no stray commas break the grid) */
 function renderForecast(){
   const rows=[];
   for(const item of SYMBOLS){
@@ -810,7 +864,7 @@ function renderForecast(){
       <span>1–3 days: ${fmt(price-nextRange/2)}–${fmt(price+nextRange/2)}</span>
       <span class="${bias==="BULLISH"?"bull":bias==="BEARISH"?"bear":"neutral"}">${bias} · ${Math.max(bulls,bears)}/4</span></div>`);
   }
-  $("forecast").innerHTML=rows.length?rows.join():`<div class="forecast-item"><small>Outlook</small><strong>Waiting...</strong><span>More candles required</span></div>`;
+  $("forecast").innerHTML=rows.length?rows.join(""):`<div class="forecast-item"><small>Outlook</small><strong>Waiting...</strong><span>More candles required</span></div>`;
 }
 
 /* INSTRUMENT DIRECTION FORECAST */
@@ -823,7 +877,6 @@ function renderDirectionForecast(){
     }
     const bulls=frames.filter(x=>x.direction==="BULLISH").length;
     const bears=frames.filter(x=>x.direction==="BEARISH").length;
-    const neutral=4-bulls-bears;
     let direction="SIDEWAYS",cls="neutral",confidence=50;
     if(bulls>=3){direction="UP";cls="bull";confidence=65+bulls*7}
     else if(bears>=3){direction="DOWN";cls="bear";confidence=65+bears*7}
@@ -910,7 +963,7 @@ function renderSessions(){
   }).join("");
 }
 
-/* ECONOMIC NEWS FEED */
+/* ECONOMIC NEWS FEED (Worker first, direct request as a fallback) */
 function eventTime(event){
   const raw=event.date??event.datetime??event.timestamp??event.dateTimeUtc??event.time;
   if(typeof raw==="number")return raw<1e12?raw*1000:raw;
@@ -932,13 +985,23 @@ function normalizeNewsEvent(event){
     impact,forecast:event.forecast??"",previous:event.previous??"",actual:event.actual??""
   };
 }
+async function fetchCalendar(){
+  const sources=[API_BASE+"/api/news",NEWS_URL];let lastError=null;
+  for(const url of sources){
+    try{
+      const response=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});
+      if(!response.ok)throw new Error("HTTP "+response.status+" from "+(url===NEWS_URL?"calendar provider":"the Stockex Worker"));
+      const data=await response.json();
+      if(!Array.isArray(data))throw new Error("Unexpected calendar format");
+      return data;
+    }catch(error){lastError=error}
+  }
+  throw lastError||new Error("Calendar unavailable");
+}
 async function loadNews(){
   $("newsStatus").textContent="Fetching calendar...";
   try{
-    const response=await fetch(NEWS_URL,{cache:"no-store",headers:{"Accept":"application/json"}});
-    if(!response.ok)throw new Error("Calendar server returned HTTP "+response.status);
-    const data=await response.json();
-    if(!Array.isArray(data))throw new Error("Unexpected calendar response format");
+    const data=await fetchCalendar();
     newsEvents=data.map(normalizeNewsEvent).filter(Boolean).sort((a,b)=>a.time-b.time);
     $("newsUpdated").textContent="Updated "+gstTime();
     $("newsStatus").textContent=newsEvents.length+" high / medium events received";
@@ -946,7 +1009,7 @@ async function loadNews(){
   }catch(error){
     console.error("Economic calendar error:",error);
     $("newsStatus").textContent="Calendar feed unavailable";
-    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)}. The feed may be temporarily unavailable or blocked by browser CORS policy. No sample announcements are being shown.</div>`;
+    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)}. Make sure the /api/news route is deployed on the Worker. No sample announcements are being shown.</div>`;
   }
 }
 function renderNews(){
@@ -1102,10 +1165,7 @@ function renderPerformance(){
 /* DASHBOARD RENDERING */
 function updateDashboard(){
   renderAssets();renderMarketStrip();renderMatrix();renderForecast();renderDirectionForecast();
-  for(const item of SYMBOLS){
-    const s=buildSignal(item.symbol);latestSignals[item.symbol]=s;
-    if(s)recordSignal(s);
-  }
+  for(const item of SYMBOLS)refreshSignal(item.symbol);
   renderSignals();renderHistory();renderPerformance();
 }
 
