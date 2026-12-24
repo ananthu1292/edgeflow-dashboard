@@ -102,12 +102,80 @@ tbody tr:last-child td{border-bottom:0}
 .matrix div{padding:9px 4px;text-align:center;border:1px solid #193622;border-radius:6px;background:#0b180e}
 .matrix .head{color:var(--muted);background:transparent;border:0;font-weight:900}
 .matrix .tf{color:#b4c9ba;text-align:left;background:transparent;border:0}
-.forecast{margin-top:13px;padding:13px;border:1px solid #245b36;border-radius:10px;background:#07140b}
-.forecast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.forecast-item{padding:10px;background:#040a06;border:1px solid #183b24;border-radius:8px;min-width:0}
-.forecast-item small{display:block;color:var(--muted);font-size:9px}
-.forecast-item strong{display:block;color:var(--green);font-size:14px;margin:5px 0;overflow-wrap:anywhere}
-.forecast-item span{display:block;color:#b0c4b5;font-size:9px}
+
+/* TECHNICAL PRICE OUTLOOK - ALIGNMENT FIX */
+.forecast{
+  width:100%;
+  min-width:0;
+  margin-top:13px;
+  padding:15px;
+  border:1px solid #245b36;
+  border-radius:10px;
+  background:#07140b;
+  overflow:hidden;
+}
+.forecast-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  min-width:0;
+}
+.forecast-heading strong{
+  font-size:12px;
+  letter-spacing:.5px;
+}
+.forecast-heading span{
+  font-size:10px;
+  color:var(--muted);
+}
+.forecast-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+  margin-top:13px;
+}
+.forecast-item{
+  min-width:0;
+  width:100%;
+  padding:12px;
+  background:#040a06;
+  border:1px solid #183b24;
+  border-radius:9px;
+  overflow:hidden;
+}
+.forecast-item small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.forecast-item strong{
+  display:block;
+  color:var(--green);
+  font-size:clamp(11px,1.05vw,14px);
+  line-height:1.5;
+  margin:7px 0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  font-variant-numeric:tabular-nums;
+}
+.forecast-item span{
+  display:block;
+  color:#b0c4b5;
+  font-size:9px;
+  line-height:1.6;
+  margin-top:5px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.forecast .small-note{margin-top:12px}
 .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metric{font-size:25px;font-weight:900;color:var(--green);margin-top:6px}
 .metric-label{font-size:10px;color:var(--muted)}
@@ -130,14 +198,23 @@ button:disabled{opacity:.5;cursor:wait}
 .good{color:var(--green)}
 .warn{color:var(--amber)}
 footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
+
+/* TABLET */
 @media(max-width:1050px){
  .content{grid-template-columns:1fr}
+ .forecast-grid{gap:10px}
 }
+
+/* MOBILE */
 @media(max-width:700px){
  main{width:calc(100% - 24px);padding-top:17px}
  header{padding:12px}
  h1{font-size:22px}
- .assets,.market-strip,.metric-grid,.forecast-grid,.chart-grid{grid-template-columns:1fr}
+ .assets,.market-strip,.metric-grid,.chart-grid{grid-template-columns:1fr}
+ .forecast{padding:12px}
+ .forecast-grid{grid-template-columns:1fr;gap:9px}
+ .forecast-item{padding:13px}
+ .forecast-item strong{font-size:14px}
  .chart-card canvas{height:220px}
 }
 </style>
@@ -205,7 +282,7 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
       <div class="small-note">BUY entry uses Ask. SELL entry uses Bid. Signals require multi-timeframe confirmation.</div>
 
       <div class="forecast">
-        <div class="section-title" style="margin:0">
+        <div class="forecast-heading">
           <strong>TECHNICAL PRICE OUTLOOK</strong>
           <span>Model estimate</span>
         </div>
@@ -305,10 +382,6 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 <script>
 "use strict";
 
-/* -------------------------------------------------------
-   CONFIGURATION
-------------------------------------------------------- */
-
 const API_BASE = "https://edgeflow-api.ananthu1292.workers.dev";
 const TICK_URL = "wss://edgeflow-api.ananthu1292.workers.dev/api/exness/ticks";
 
@@ -343,10 +416,6 @@ let reconnectDelay = 2000;
 let refreshBusy = false;
 let lastTick = 0;
 let lastSignalBucket = {};
-
-/* -------------------------------------------------------
-   HELPERS
-------------------------------------------------------- */
 
 const $ = id => document.getElementById(id);
 
@@ -391,10 +460,6 @@ function setTick(text,kind="warn"){
     kind==="bad" ? "var(--red)" : "var(--amber)";
 }
 
-function sleep(ms){
-  return new Promise(resolve=>setTimeout(resolve,ms));
-}
-
 function timeMs(value){
   if(value===undefined || value===null) return Date.now();
   if(typeof value==="number") return value<1e12 ? value*1000 : value;
@@ -402,9 +467,7 @@ function timeMs(value){
   return Number.isFinite(parsed) ? parsed : Date.now();
 }
 
-/* -------------------------------------------------------
-   API CONNECTION
-------------------------------------------------------- */
+/* API CONNECTION */
 
 async function fetchJSON(url){
   const controller=new AbortController();
@@ -456,9 +519,7 @@ async function checkBackend(){
   return data;
 }
 
-/* -------------------------------------------------------
-   CANDLE RESPONSE NORMALISATION
-------------------------------------------------------- */
+/* CANDLE NORMALISATION */
 
 function normalizeCandles(payload){
   let rows=[];
@@ -519,8 +580,10 @@ async function loadCandles(symbol,timeframe){
     price_type:"both"
   });
 
-  const url=API_BASE+"/api/exness/candles?"+params.toString();
-  const payload=await fetchJSON(url);
+  const payload=await fetchJSON(
+    API_BASE+"/api/exness/candles?"+params.toString()
+  );
+
   const candles=normalizeCandles(payload);
 
   if(candles.length<35){
@@ -532,9 +595,7 @@ async function loadCandles(symbol,timeframe){
   return candles;
 }
 
-/* -------------------------------------------------------
-   TECHNICAL INDICATORS
-------------------------------------------------------- */
+/* TECHNICAL INDICATORS */
 
 function ema(values,period){
   if(values.length<period) return null;
@@ -669,9 +730,7 @@ function analyse(candles){
   };
 }
 
-/* -------------------------------------------------------
-   LIVE QUOTES AND SIGNALS
-------------------------------------------------------- */
+/* LIVE QUOTES AND SIGNALS */
 
 function getQuote(symbol){
   if(quotes[symbol]) return quotes[symbol];
@@ -724,9 +783,7 @@ function buildSignal(symbol){
   };
 }
 
-/* -------------------------------------------------------
-   RENDER MARKET CARDS
-------------------------------------------------------- */
+/* MARKET CARDS */
 
 function renderAssets(){
   $("assets").innerHTML=SYMBOLS.map(item=>{
@@ -758,9 +815,7 @@ function renderAssets(){
   }).join("");
 }
 
-/* -------------------------------------------------------
-   MARKET LEVELS
-------------------------------------------------------- */
+/* MARKET LEVELS */
 
 function sessionRange(candles,start,end){
   const today=new Date().toLocaleDateString("en-US",{timeZone:"Asia/Dubai"});
@@ -817,9 +872,7 @@ function renderMarketStrip(){
   }).join("");
 }
 
-/* -------------------------------------------------------
-   TREND MATRIX AND SIGNAL TABLE
-------------------------------------------------------- */
+/* TREND MATRIX AND SIGNAL TABLE */
 
 function renderMatrix(){
   let html="<div class='head'>TF</div><div class='head'>XAU</div><div class='head'>BTC</div><div class='head'>USTEC</div>";
@@ -857,9 +910,7 @@ function renderSignals(){
   $("lastUpdate").textContent="Updated "+gstTime();
 }
 
-/* -------------------------------------------------------
-   FORECAST SCENARIOS
-------------------------------------------------------- */
+/* FORECAST SCENARIOS */
 
 function renderForecast(){
   const rows=[];
@@ -894,9 +945,7 @@ function renderForecast(){
     `<div class="forecast-item"><small>Outlook</small><strong>Waiting...</strong><span>More candles required</span></div>`;
 }
 
-/* -------------------------------------------------------
-   SIGNAL HISTORY AND PERFORMANCE
-------------------------------------------------------- */
+/* SIGNAL HISTORY AND PERFORMANCE */
 
 function loadHistory(){
   try{
@@ -939,7 +988,6 @@ function updateOutcomes(symbol,candles){
       const tp1=s.side==="BUY"?c.high>=s.tp1:c.low<=s.tp1;
       const tp2=s.side==="BUY"?c.high>=s.tp2:c.low<=s.tp2;
 
-      // Conservative rule: if SL and TP occur in one candle, count SL first.
       if(sl){
         s.outcome="SL";
         changed=true;
@@ -998,9 +1046,7 @@ function renderPerformance(){
     " · Simulated candle-based outcomes, not actual broker trades.";
 }
 
-/* -------------------------------------------------------
-   DASHBOARD UPDATE
-------------------------------------------------------- */
+/* DASHBOARD UPDATE */
 
 function updateDashboard(){
   renderAssets();
@@ -1020,9 +1066,7 @@ function updateDashboard(){
   renderPerformance();
 }
 
-/* -------------------------------------------------------
-   LIVE TICK STREAM
-------------------------------------------------------- */
+/* LIVE TICK STREAM */
 
 function parseTick(raw){
   let data=raw;
@@ -1054,6 +1098,8 @@ function parseTick(raw){
 function mergeTick(tick){
   const symbol=tick.symbol;
   const candles=marketData[symbol].M5;
+  if(!candles?.length) return;
+
   const bucket=Math.floor(tick.time/M5_MS)*M5_MS;
   const last=candles[candles.length-1];
 
@@ -1125,9 +1171,7 @@ function connectTicks(){
   }
 }
 
-/* -------------------------------------------------------
-   CHART DRAWING
-------------------------------------------------------- */
+/* CHART DRAWING */
 
 function drawChart(symbol){
   const canvas=$("canvas-"+symbol);
@@ -1237,12 +1281,7 @@ function setupChartSelectors(){
   });
 }
 
-/* -------------------------------------------------------
-   LOADING STRATEGY
-   1. M5 first for all symbols.
-   2. Render immediately.
-   3. Load other timeframes in background.
-------------------------------------------------------- */
+/* DATA LOADING */
 
 async function loadPriorityData(){
   const jobs=SYMBOLS.map(async item=>{
@@ -1270,8 +1309,6 @@ async function loadOtherTimeframes(){
 
   let completed=0;
   const errors=[];
-
-  // Two concurrent requests to avoid overloading the backend.
   const queue=tasks.slice();
 
   async function worker(){
@@ -1346,9 +1383,7 @@ async function refreshMarketData(){
   }
 }
 
-/* -------------------------------------------------------
-   STARTUP
-------------------------------------------------------- */
+/* STARTUP */
 
 async function start(){
   for(const item of SYMBOLS) marketData[item.symbol]={};
@@ -1366,8 +1401,6 @@ async function start(){
   });
 
   connectTicks();
-
-  // Refresh the interface even if the backend is unavailable.
   drawAllCharts();
 
   await refreshMarketData();
