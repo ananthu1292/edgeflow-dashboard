@@ -104,6 +104,8 @@ tbody tr:last-child td{border-bottom:0}
 .matrix div{padding:9px 4px;text-align:center;border:1px solid #193622;border-radius:6px;background:#0b180e}
 .matrix .head{color:var(--muted);background:transparent;border:0;font-weight:900}
 .matrix .tf{color:#b4c9ba;text-align:left;background:transparent;border:0}
+
+/* OUTER PRICE OUTLOOK PANEL - PRESERVED */
 .forecast{
   width:100%;min-width:0;margin-top:22px;padding:20px;
   border:1px solid #245b36;border-radius:14px;
@@ -113,22 +115,58 @@ tbody tr:last-child td{border-bottom:0}
 .forecast-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .forecast-heading strong{font-size:13px;letter-spacing:1px;color:var(--green)}
 .forecast-heading span{font-size:10px;color:var(--muted)}
+
+/* SMALLER INNER OUTLOOK BOXES */
 .forecast-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;width:100%;min-width:0;align-items:stretch;margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,320px));
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  max-width:1050px;
+  min-width:0;
+  margin:14px auto 0;
+  align-items:stretch;
 }
 .forecast-item{
-  min-width:0;width:100%;min-height:130px;padding:17px;
-  background:#040a06;border:1px solid #183b24;border-radius:11px;overflow:hidden;
+  width:100%;
+  max-width:320px;
+  min-width:0;
+  min-height:105px;
+  padding:12px;
+  background:#040a06;
+  border:1px solid #183b24;
+  border-radius:10px;
+  overflow:hidden;
 }
-.forecast-item small{display:block;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.forecast-item small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
 .forecast-item strong{
-  display:block;color:var(--green);font-size:clamp(13px,1.2vw,18px);
-  line-height:1.5;margin:9px 0;white-space:normal;overflow-wrap:anywhere;
+  display:block;
+  color:var(--green);
+  font-size:15px;
+  line-height:1.4;
+  margin:7px 0;
+  white-space:normal;
+  overflow-wrap:anywhere;
   font-variant-numeric:tabular-nums;
 }
-.forecast-item span{display:block;color:#b0c4b5;font-size:10px;line-height:1.7;margin-top:6px;white-space:normal;overflow-wrap:anywhere}
+.forecast-item span{
+  display:block;
+  color:#b0c4b5;
+  font-size:9px;
+  line-height:1.5;
+  margin-top:5px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
 .forecast .small-note{margin-top:14px}
+
 .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .metric{font-size:25px;font-weight:900;color:var(--green);margin-top:6px}
 .metric-label{font-size:10px;color:var(--muted)}
@@ -151,14 +189,26 @@ button:disabled{opacity:.5;cursor:wait}
 .good{color:var(--green)}
 .warn{color:var(--amber)}
 footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
-@media(max-width:1050px){.content{grid-template-columns:1fr}}
+
+@media(max-width:1050px){
+  .content{grid-template-columns:1fr}
+}
 @media(max-width:700px){
   main{width:calc(100% - 24px);padding-top:17px}
   header{padding:12px}
   h1{font-size:22px}
-  .assets,.market-strip,.metric-grid,.forecast-grid,.chart-grid{grid-template-columns:1fr}
+  .assets,.market-strip,.metric-grid,.chart-grid{grid-template-columns:1fr}
   .forecast{padding:13px}
-  .forecast-item{padding:14px;min-height:unset}
+  .forecast-grid{
+    grid-template-columns:minmax(0,360px);
+    justify-content:center;
+    gap:10px;
+  }
+  .forecast-item{
+    max-width:360px;
+    min-height:unset;
+    padding:12px;
+  }
   .chart-card canvas{height:220px}
 }
 </style>
@@ -319,10 +369,6 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 <script>
 "use strict";
 
-/* =========================================================
-   CONFIGURATION
-========================================================= */
-
 const API_BASE="https://edgeflow-api.ananthu1292.workers.dev";
 const TICK_URL="wss://edgeflow-api.ananthu1292.workers.dev/api/exness/ticks";
 
@@ -345,8 +391,6 @@ const M5_MS=300000;
 const MAX_HISTORY=100;
 const REQUEST_TIMEOUT=15000;
 
-/* Refresh intervals by timeframe.
-   Higher timeframes do not need to be requested every minute. */
 const TF_REFRESH={
   M5:60000,
   M15:180000,
@@ -355,7 +399,6 @@ const TF_REFRESH={
   H4:1800000
 };
 
-/* Minimum gap between outbound candle API calls. */
 const API_REQUEST_GAP=1400;
 
 const marketData={};
@@ -373,10 +416,6 @@ let lastTick=0;
 let lastApiRequest=0;
 let autoRefreshTimer=null;
 let tickHealthTimer=null;
-
-/* =========================================================
-   HELPERS
-========================================================= */
 
 const $=id=>document.getElementById(id);
 
@@ -425,15 +464,12 @@ function sleep(ms){
   return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-/* Avoid using the current time as a fallback for invalid candle dates. */
 function timeMs(value){
   if(value===undefined||value===null||value==="") return NaN;
-
   if(typeof value==="number"){
     if(!Number.isFinite(value)) return NaN;
     return value<1e12?value*1000:value;
   }
-
   const parsed=Date.parse(value);
   return Number.isFinite(parsed)?parsed:NaN;
 }
@@ -442,9 +478,7 @@ function apiKey(symbol,timeframe){
   return symbol+"_"+timeframe;
 }
 
-/* =========================================================
-   API CONNECTION
-========================================================= */
+/* API CONNECTION */
 
 async function fetchJSON(url){
   const controller=new AbortController();
@@ -464,9 +498,7 @@ async function fetchJSON(url){
     try{
       data=JSON.parse(body);
     }catch{
-      throw new Error(
-        "Server returned invalid JSON. HTTP "+response.status
-      );
+      throw new Error("Server returned invalid JSON. HTTP "+response.status);
     }
 
     if(!response.ok){
@@ -497,9 +529,7 @@ async function fetchJSON(url){
 async function waitForApiSlot(){
   const now=Date.now();
   const wait=Math.max(0,API_REQUEST_GAP-(now-lastApiRequest));
-
   if(wait>0) await sleep(wait);
-
   lastApiRequest=Date.now();
 }
 
@@ -521,29 +551,12 @@ async function checkBackend(){
   return data;
 }
 
-/* =========================================================
-   EXNESS CANDLE NORMALISATION
-========================================================= */
-
-/*
-  Supports:
-  1. Exness nested bid/ask OHLC.
-  2. Flat OHLC response.
-  3. Array-based candle response.
-  4. Unix timestamp or ISO timestamp.
-
-  Your confirmed Exness response uses:
-  candle.time
-  candle.bid.open/high/low/close
-  candle.ask.open/high/low/close
-*/
+/* CANDLE NORMALISATION */
 
 function normalizeOneCandle(c){
   if(Array.isArray(c)){
-    const t=timeMs(c[0]);
-
     return {
-      time:t,
+      time:timeMs(c[0]),
       open:Number(c[1]),
       high:Number(c[2]),
       low:Number(c[3]),
@@ -562,10 +575,7 @@ function normalizeOneCandle(c){
     const b=bid?Number(bid[field]):NaN;
     const a=ask?Number(ask[field]):NaN;
 
-    if(Number.isFinite(b)&&Number.isFinite(a)){
-      return (b+a)/2;
-    }
-
+    if(Number.isFinite(b)&&Number.isFinite(a)) return (b+a)/2;
     if(Number.isFinite(b)) return b;
     if(Number.isFinite(a)) return a;
 
@@ -606,9 +616,7 @@ function normalizeCandles(payload){
     .sort((a,b)=>a.time-b.time);
 }
 
-/* =========================================================
-   CANDLE LOADING
-========================================================= */
+/* CANDLE LOADING */
 
 async function loadCandles(symbol,timeframe,force=false){
   const key=apiKey(symbol,timeframe);
@@ -647,27 +655,21 @@ async function loadCandles(symbol,timeframe,force=false){
   marketData[symbol][timeframe]=candles;
   lastLoaded[key]=Date.now();
 
-  if(timeframe==="M5"){
-    updateOutcomes(symbol,candles);
-  }
+  if(timeframe==="M5") updateOutcomes(symbol,candles);
 
   return candles;
 }
 
-/* =========================================================
-   TECHNICAL INDICATORS
-========================================================= */
+/* TECHNICAL INDICATORS */
 
 function ema(values,period){
   if(!values||values.length<period) return null;
-
   const k=2/(period+1);
   let value=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
 
   for(let i=period;i<values.length;i++){
     value=values[i]*k+value*(1-k);
   }
-
   return value;
 }
 
@@ -811,9 +813,7 @@ function analyse(candles){
   };
 }
 
-/* =========================================================
-   QUOTES AND SIGNAL GENERATION
-========================================================= */
+/* QUOTES AND SIGNAL GENERATION */
 
 function getQuote(symbol){
   if(quotes[symbol]) return quotes[symbol];
@@ -875,9 +875,7 @@ function buildSignal(symbol){
   };
 }
 
-/* =========================================================
-   MARKET CARDS
-========================================================= */
+/* MARKET CARDS */
 
 function renderAssets(){
   $("assets").innerHTML=SYMBOLS.map(item=>{
@@ -912,9 +910,7 @@ function renderAssets(){
   }).join("");
 }
 
-/* =========================================================
-   MARKET LEVELS
-========================================================= */
+/* MARKET LEVELS */
 
 function sessionRange(candles,start,end){
   const today=new Date().toLocaleDateString("en-US",{timeZone:"Asia/Dubai"});
@@ -988,9 +984,7 @@ function renderMarketStrip(){
   }).join("");
 }
 
-/* =========================================================
-   MATRIX AND SIGNAL TABLE
-========================================================= */
+/* MATRIX AND SIGNAL TABLE */
 
 function renderMatrix(){
   let html="<div class='head'>TF</div><div class='head'>XAU</div><div class='head'>BTC</div><div class='head'>USTEC</div>";
@@ -1037,9 +1031,7 @@ function renderSignals(){
   $("lastUpdate").textContent="Updated "+gstTime();
 }
 
-/* =========================================================
-   TECHNICAL PRICE OUTLOOK
-========================================================= */
+/* TECHNICAL PRICE OUTLOOK */
 
 function renderForecast(){
   const rows=[];
@@ -1079,9 +1071,7 @@ function renderForecast(){
     </div>`;
 }
 
-/* =========================================================
-   HISTORY AND PERFORMANCE TRACKER
-========================================================= */
+/* HISTORY AND PERFORMANCE TRACKER */
 
 function loadHistory(){
   try{
@@ -1162,8 +1152,6 @@ function updateOutcomes(symbol,candles){
         ?c.high>=s.tp2
         :c.low<=s.tp2;
 
-      /* Conservative: SL takes priority if both touched
-         in the same candle because intrabar order is unknown. */
       if(sl){
         s.outcome="SL";
         s.closedAt=c.time;
@@ -1239,9 +1227,7 @@ function renderPerformance(){
     " · Simulated candle-based outcomes, not actual broker trades.";
 }
 
-/* =========================================================
-   DASHBOARD RENDERING
-========================================================= */
+/* DASHBOARD RENDERING */
 
 function updateDashboard(){
   renderAssets();
@@ -1252,7 +1238,6 @@ function updateDashboard(){
   for(const item of SYMBOLS){
     const s=buildSignal(item.symbol);
     latestSignals[item.symbol]=s;
-
     if(s) recordSignal(s);
   }
 
@@ -1261,9 +1246,7 @@ function updateDashboard(){
   renderPerformance();
 }
 
-/* =========================================================
-   LIVE TICK STREAM
-========================================================= */
+/* LIVE TICK STREAM */
 
 function parseTick(raw){
   let data=raw;
@@ -1298,7 +1281,6 @@ function parseTick(raw){
   }
 
   const time=timeMs(data.time??data.timestamp??data.t);
-
   if(!Number.isFinite(time)) return null;
 
   return {
@@ -1317,7 +1299,6 @@ function mergeTick(tick){
   const last=candles[candles.length-1];
 
   if(!last) return;
-
   if(bucket<last.time) return;
 
   if(bucket>last.time){
@@ -1374,7 +1355,6 @@ function connectTicks(){
 
   try{
     setTick("TICK STREAM: CONNECTING");
-
     socket=new WebSocket(TICK_URL);
 
     socket.onopen=()=>{
@@ -1392,7 +1372,6 @@ function connectTicks(){
 
     socket.onclose=()=>{
       setTick("TICK STREAM: DISCONNECTED","bad");
-
       clearTimeout(reconnectTimer);
 
       reconnectTimer=setTimeout(
@@ -1409,9 +1388,7 @@ function connectTicks(){
   }
 }
 
-/* =========================================================
-   CHART DRAWING
-========================================================= */
+/* CHART DRAWING */
 
 function drawChart(symbol){
   const canvas=$("canvas-"+symbol);
@@ -1426,7 +1403,6 @@ function drawChart(symbol){
   canvas.height=Math.floor(height*dpr);
 
   const ctx=canvas.getContext("2d");
-
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,width,height);
 
@@ -1447,7 +1423,6 @@ function drawChart(symbol){
   const left=10,right=52,top=15,bottom=15;
   const plotW=width-left-right;
   const plotH=height-top-bottom;
-
   const y=v=>top+(high-v)/range*plotH;
 
   ctx.strokeStyle="#183b25";
@@ -1506,9 +1481,7 @@ function drawAllCharts(){
   for(const item of SYMBOLS) drawChart(item.symbol);
 }
 
-/* =========================================================
-   CHART SELECTORS
-========================================================= */
+/* CHART SELECTORS */
 
 function setupChartSelectors(){
   document.querySelectorAll("[data-symbol]").forEach(button=>{
@@ -1532,16 +1505,7 @@ function setupChartSelectors(){
   });
 }
 
-/* =========================================================
-   SMART DATA REFRESH
-========================================================= */
-
-/*
-  M5 is loaded first for faster dashboard startup.
-  Remaining timeframes load one at a time.
-  On future refreshes, only timeframes whose refresh interval
-  has expired are requested.
-*/
+/* SMART DATA REFRESH */
 
 async function loadPriorityData(){
   const results=[];
@@ -1597,10 +1561,7 @@ async function loadDueOtherTimeframes(force=false){
     try{
       await loadCandles(task.symbol,task.tf,true);
     }catch(error){
-      errors.push(
-        task.symbol+" "+task.tf+": "+error.message
-      );
-
+      errors.push(task.symbol+" "+task.tf+": "+error.message);
       console.error(task.symbol,task.tf,error);
     }
 
@@ -1621,13 +1582,11 @@ async function refreshMarketData(){
   if(refreshBusy) return;
 
   refreshBusy=true;
-
   $("refreshButton").disabled=true;
   $("refreshButton").textContent="Refreshing...";
 
   try{
     setNotice("Checking backend connection...");
-
     await checkBackend();
 
     const priority=await loadPriorityData();
@@ -1688,9 +1647,7 @@ async function refreshMarketData(){
   }
 }
 
-/* =========================================================
-   STARTUP
-========================================================= */
+/* STARTUP */
 
 async function start(){
   for(const item of SYMBOLS){
@@ -1709,29 +1666,20 @@ async function start(){
 
   window.addEventListener("resize",()=>{
     clearTimeout(window.stockexResizeTimer);
-
-    window.stockexResizeTimer=setTimeout(
-      drawAllCharts,
-      200
-    );
+    window.stockexResizeTimer=setTimeout(drawAllCharts,200);
   });
 
   connectTicks();
   drawAllCharts();
 
-  /* Initial data load. */
   await refreshMarketData();
 
-  /* Automatic market refresh. */
   if(autoRefreshTimer) clearInterval(autoRefreshTimer);
 
   autoRefreshTimer=setInterval(()=>{
-    if(!refreshBusy){
-      refreshMarketData();
-    }
+    if(!refreshBusy) refreshMarketData();
   },60000);
 
-  /* Tick connection health monitor. */
   if(tickHealthTimer) clearInterval(tickHealthTimer);
 
   tickHealthTimer=setInterval(()=>{
