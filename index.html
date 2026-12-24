@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,671 +19,187 @@
   --text:#edfff2;
   --muted:#8da493;
 }
-
-*{
-  box-sizing:border-box;
-  min-width:0;
-}
-
-html{
-  width:100%;
-  overflow-x:hidden;
-}
-
+*{box-sizing:border-box}
 body{
   margin:0;
-  width:100%;
-  max-width:100%;
-  overflow-x:hidden;
   background:radial-gradient(ellipse at 15% 0%,#0d301b 0,transparent 35%),var(--bg);
   color:var(--text);
   font:14px/1.5 Inter,Arial,sans-serif;
 }
-
 header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  padding:15px 24px;
-  background:#030805f5;
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;padding:15px 24px;
+  background:#030805f5;border-bottom:1px solid var(--line);
 }
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
 .logo{
-  width:40px;
-  height:40px;
-  flex:0 0 40px;
-  border-radius:11px;
-  display:grid;
-  place-items:center;
-  background:var(--green);
-  color:#031007;
-  font-weight:950;
+  width:40px;height:40px;border-radius:11px;
+  display:grid;place-items:center;background:var(--green);
+  color:#031007;font-weight:950;
   box-shadow:0 0 22px #39ff8840;
 }
-
-.brand small{
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-.header-status{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.header-status{display:flex;gap:9px;flex-wrap:wrap}
 .pill{
-  border:1px solid var(--line);
-  border-radius:30px;
-  padding:6px 11px;
-  font-size:10px;
-  color:var(--muted);
+  border:1px solid var(--line);border-radius:30px;
+  padding:6px 11px;font-size:10px;color:var(--muted);
   background:#09130c;
 }
-
-main{
-  width:min(1800px,calc(100% - 40px));
-  max-width:100%;
-  margin:auto;
-  padding:25px 0 55px;
-}
-
-.topline{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-
-.eyebrow{
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--green);
-  font-weight:900;
-}
-
-h1{
-  font-size:27px;
-  margin:5px 0;
-  letter-spacing:-.6px;
-}
-
-h2{
-  font-size:15px;
-  margin:0;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:11px;
-}
-
+main{width:min(1800px,calc(100% - 40px));margin:auto;padding:25px 0 55px}
+.topline{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:900}
+h1{font-size:27px;margin:5px 0;letter-spacing:-.6px}
+h2{font-size:15px;margin:0}
+.subtitle{color:var(--muted);font-size:11px}
 .notice{
-  max-width:600px;
-  padding:11px 14px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#0a1b10;
-  color:#b8f5cb;
-  font-size:11px;
-  overflow-wrap:anywhere;
+  max-width:600px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:10px;background:#0a1b10;color:#b8f5cb;
+  font-size:11px;overflow-wrap:anywhere;
 }
-
-.grid{
-  display:grid;
-  gap:13px;
-  min-width:0;
-  width:100%;
-}
-
-.assets{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-
+.grid{display:grid;gap:13px;min-width:0}
+.assets{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{
-  min-width:0;
-  width:100%;
-  max-width:100%;
-  padding:17px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:linear-gradient(145deg,#0c1910,#060b08);
+  min-width:0;padding:17px;border:1px solid var(--line);
+  border-radius:14px;background:linear-gradient(145deg,#0c1910,#060b08);
   box-shadow:0 10px 30px #0005;
-  overflow:hidden;
 }
-
-.card:hover{
-  border-color:#287d47;
+.card:hover{border-color:#287d47}
+.asset-top,.section-title,.chart-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
 }
-
-.asset-top,
-.section-title,
-.chart-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.symbol{
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#a8c0ae;
-}
-
-.price{
-  font-size:29px;
-  font-weight:850;
-  color:var(--green);
-  margin:12px 0 1px;
-  font-variant-numeric:tabular-nums;
-  overflow-wrap:anywhere;
-}
-
-.quote{
-  font-size:10px;
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.asset-bottom{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:13px;
-  padding-top:10px;
-  border-top:1px solid var(--line);
-  font-size:10px;
-  color:var(--muted);
-}
-
-.tag{
-  font-size:9px;
-  padding:4px 8px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  color:var(--muted);
-}
-
-.bull{
-  color:var(--green)!important;
-  font-weight:850;
-}
-
-.bear{
-  color:var(--red)!important;
-  font-weight:850;
-}
-
-.neutral{
-  color:var(--amber)!important;
-}
-
-.section-title{
-  margin:25px 0 12px;
-}
-
-.section-title span{
-  font-size:10px;
-  color:var(--muted);
-}
-
-.market-strip{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  margin-bottom:13px;
-}
-
+.symbol{font-size:11px;font-weight:900;letter-spacing:1px;color:#a8c0ae}
+.price{font-size:29px;font-weight:850;color:var(--green);margin:12px 0 1px;font-variant-numeric:tabular-nums}
+.quote{font-size:10px;color:var(--muted)}
+.asset-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.tag{font-size:9px;padding:4px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.bull{color:var(--green)!important;font-weight:850}
+.bear{color:var(--red)!important;font-weight:850}
+.neutral{color:var(--amber)!important}
+.section-title{margin:25px 0 12px}
+.section-title span{font-size:10px;color:var(--muted)}
+.market-strip{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:13px}
 .market-chip{
-  min-width:0;
-  width:100%;
-  padding:12px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#07110a;
-  overflow:hidden;
+  min-width:0;padding:12px;border:1px solid var(--line);
+  border-radius:11px;background:#07110a;
 }
-
-.market-chip strong{
-  font-size:11px;
-}
-
-.market-data{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px 13px;
-  margin-top:7px;
-  color:var(--muted);
-  font-size:9px;
-}
-
-.market-data b{
-  color:var(--text);
-}
-
+.market-chip strong{font-size:11px}
+.market-data{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:7px;color:var(--muted);font-size:9px}
+.market-data b{color:var(--text)}
 .content{
-  grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+  grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);
   align-items:start;
 }
+.content>section{min-width:0}
+.scroll{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;text-align:left}
+th{padding:11px 8px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.8px;color:var(--muted);white-space:nowrap}
+td{padding:12px 8px;border-bottom:1px solid #15291b;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.side{padding:4px 8px;border-radius:5px;font-size:9px;font-weight:900}
+.side.buy{background:#104126;color:var(--green)}
+.side.sell{background:#421c26;color:var(--red)}
+.matrix{display:grid;grid-template-columns:65px repeat(3,minmax(0,1fr));gap:5px;font-size:9px}
+.matrix div{padding:9px 4px;text-align:center;border:1px solid #193622;border-radius:6px;background:#0b180e}
+.matrix .head{color:var(--muted);background:transparent;border:0;font-weight:900}
+.matrix .tf{color:#b4c9ba;text-align:left;background:transparent;border:0}
 
-.content>section{
-  min-width:0;
-  width:100%;
-  max-width:100%;
-}
-
-.scroll{
-  width:100%;
-  max-width:100%;
-  overflow-x:auto;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:11px;
-  text-align:left;
-}
-
-th{
-  padding:11px 8px;
-  border-bottom:1px solid var(--line);
-  font-size:9px;
-  letter-spacing:.8px;
-  color:var(--muted);
-  white-space:nowrap;
-}
-
-td{
-  padding:12px 8px;
-  border-bottom:1px solid #15291b;
-  white-space:nowrap;
-}
-
-tbody tr:last-child td{
-  border-bottom:0;
-}
-
-.side{
-  padding:4px 8px;
-  border-radius:5px;
-  font-size:9px;
-  font-weight:900;
-}
-
-.side.buy{
-  background:#104126;
-  color:var(--green);
-}
-
-.side.sell{
-  background:#421c26;
-  color:var(--red);
-}
-
-.matrix{
-  display:grid;
-  grid-template-columns:65px repeat(3,minmax(0,1fr));
-  gap:5px;
-  width:100%;
-  font-size:9px;
-}
-
-.matrix div{
-  min-width:0;
-  padding:9px 4px;
-  text-align:center;
-  border:1px solid #193622;
-  border-radius:6px;
-  background:#0b180e;
-  overflow-wrap:anywhere;
-}
-
-.matrix .head{
-  color:var(--muted);
-  background:transparent;
-  border:0;
-  font-weight:900;
-}
-
-.matrix .tf{
-  color:#b4c9ba;
-  text-align:left;
-  background:transparent;
-  border:0;
-}
-
-/* OUTER PRICE OUTLOOK PANEL */
+/* PRICE OUTLOOK */
 .forecast{
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin-top:22px;
-  padding:20px;
-  border:1px solid #245b36;
-  border-radius:14px;
+  width:100%;min-width:0;margin-top:22px;padding:20px;
+  border:1px solid #245b36;border-radius:14px;
   background:linear-gradient(145deg,#091a0e,#050b07);
-  box-shadow:0 10px 30px #0004;
-  overflow:hidden;
+  box-shadow:0 10px 30px #0004;overflow:hidden;
 }
-
-.forecast-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px 12px;
-}
-
-.forecast-heading strong{
-  font-size:13px;
-  letter-spacing:1px;
-  color:var(--green);
-}
-
-.forecast-heading span{
-  font-size:10px;
-  color:var(--muted);
-}
-
-/* FIXED INNER OUTLOOK GRID */
+.forecast-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.forecast-heading strong{font-size:13px;letter-spacing:1px;color:var(--green)}
+.forecast-heading span{font-size:10px;color:var(--muted)}
 .forecast-grid{
   display:grid;
-
-  /* Three equal columns automatically fit the parent */
-  grid-template-columns:repeat(3,minmax(0,1fr));
-
+  grid-template-columns:repeat(3,minmax(0,320px));
+  justify-content:center;
+  gap:12px;
   width:100%;
-  max-width:100%;
+  max-width:1050px;
   min-width:0;
-
-  /* No fixed 320px card width or 1050px grid limit */
-  justify-content:stretch;
+  margin:14px auto 0;
   align-items:stretch;
-
-  gap:12px;
-  margin:14px 0 0;
-  padding:0;
 }
-
-.forecast-grid>*{
-  min-width:0;
-  max-width:100%;
-}
-
 .forecast-item{
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  min-height:105px;
-  padding:12px;
-  background:#040a06;
-  border:1px solid #183b24;
-  border-radius:10px;
-  overflow:hidden;
+  width:100%;max-width:320px;min-width:0;
+  min-height:105px;padding:12px;
+  background:#040a06;border:1px solid #183b24;
+  border-radius:10px;overflow:hidden;
 }
-
 .forecast-item small{
-  display:block;
-  width:100%;
-  color:var(--muted);
-  font-size:9px;
-  line-height:1.4;
-  overflow-wrap:anywhere;
-  word-break:normal;
+  display:block;color:var(--muted);font-size:9px;
+  line-height:1.4;overflow-wrap:anywhere;
 }
-
 .forecast-item strong{
-  display:block;
-  width:100%;
-  color:var(--green);
-  font-size:clamp(11px,1vw,15px);
-  line-height:1.4;
-  margin:7px 0;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  word-break:break-word;
-  font-variant-numeric:tabular-nums;
+  display:block;color:var(--green);font-size:15px;
+  line-height:1.4;margin:7px 0;white-space:normal;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
 }
-
 .forecast-item span{
-  display:block;
-  width:100%;
-  color:#b0c4b5;
-  font-size:9px;
-  line-height:1.5;
-  margin-top:5px;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  word-break:break-word;
+  display:block;color:#b0c4b5;font-size:9px;
+  line-height:1.5;margin-top:5px;
+  white-space:normal;overflow-wrap:anywhere;
 }
-
-.forecast .small-note{
-  margin-top:14px;
-}
-
-.metric-grid{
-  grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-.metric{
-  font-size:25px;
-  font-weight:900;
-  color:var(--green);
-  margin-top:6px;
-}
-
-.metric-label{
-  font-size:10px;
-  color:var(--muted);
-}
-
-.small-note{
-  font-size:9px;
-  color:var(--muted);
-  margin-top:9px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
-}
-
+.forecast .small-note{margin-top:14px}
+.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{font-size:25px;font-weight:900;color:var(--green);margin-top:6px}
+.metric-label{font-size:10px;color:var(--muted)}
+.small-note{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.6}
 button{
-  border:1px solid #28633b;
-  background:#0b2112;
-  color:#caffda;
-  border-radius:8px;
-  padding:9px 13px;
-  font-size:10px;
-  font-weight:800;
-  cursor:pointer;
+  border:1px solid #28633b;background:#0b2112;color:#caffda;
+  border-radius:8px;padding:9px 13px;font-size:10px;font-weight:800;cursor:pointer;
+}
+button:hover{border-color:var(--green);background:#12351d}
+button:disabled{opacity:.5;cursor:wait}
+.chart-section{margin-top:28px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#07100a}
+.chart-selectors{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.chart-choice.active{background:var(--green);color:#041009;border-color:var(--green)}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chart-card{min-width:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:#050b07}
+.chart-card canvas{width:100%;height:260px;display:block;background:#030805;border:1px solid #193622;border-radius:7px}
+.chart-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:9px 0;font-size:10px}
+.chart-legend{font-size:9px;color:var(--muted);margin-top:7px}
+.error{color:var(--red)}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+
+/* HISTORY RESULT PRICE COLOURS */
+.history-tp-hit{
+  color:var(--green)!important;
+  font-weight:900;
+}
+.history-sl-hit{
+  color:var(--red)!important;
+  font-weight:900;
+}
+.history-open{
+  color:var(--text);
+  font-weight:600;
 }
 
-button:hover{
-  border-color:var(--green);
-  background:#12351d;
-}
+footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 
-button:disabled{
-  opacity:.5;
-  cursor:wait;
-}
-
-.chart-section{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  margin-top:28px;
-  padding:17px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#07100a;
-  overflow:hidden;
-}
-
-.chart-selectors{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-
-.chart-choice.active{
-  background:var(--green);
-  color:#041009;
-  border-color:var(--green);
-}
-
-.chart-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  width:100%;
-  max-width:100%;
-}
-
-.chart-card{
-  min-width:0;
-  width:100%;
-  max-width:100%;
-  padding:13px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#050b07;
-  overflow:hidden;
-}
-
-.chart-card canvas{
-  width:100%;
-  max-width:100%;
-  height:260px;
-  display:block;
-  background:#030805;
-  border:1px solid #193622;
-  border-radius:7px;
-}
-
-.chart-info{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:9px 0;
-  font-size:10px;
-}
-
-.chart-legend{
-  font-size:9px;
-  color:var(--muted);
-  margin-top:7px;
-}
-
-.error{
-  color:var(--red);
-}
-
-.good{
-  color:var(--green);
-}
-
-.warn{
-  color:var(--amber);
-}
-
-footer{
-  text-align:center;
-  color:#617669;
-  font-size:9px;
-  margin-top:30px;
-}
-
-/* TABLET */
 @media(max-width:1050px){
-  .content{
-    grid-template-columns:minmax(0,1fr);
-  }
-
-  .forecast-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .forecast-item{
-    padding:10px;
-  }
+  .content{grid-template-columns:1fr}
 }
-
-/* MOBILE */
 @media(max-width:700px){
-  main{
-    width:calc(100% - 24px);
-    padding-top:17px;
-  }
-
-  header{
-    padding:12px;
-  }
-
-  h1{
-    font-size:22px;
-  }
-
-  .assets,
-  .market-strip,
-  .metric-grid,
-  .chart-grid{
-    grid-template-columns:minmax(0,1fr);
-  }
-
-  .forecast{
-    padding:13px;
-  }
-
+  main{width:calc(100% - 24px);padding-top:17px}
+  header{padding:12px}
+  h1{font-size:22px}
+  .assets,.market-strip,.metric-grid,.chart-grid{grid-template-columns:1fr}
+  .forecast{padding:13px}
   .forecast-grid{
-    grid-template-columns:minmax(0,1fr);
+    grid-template-columns:minmax(0,360px);
+    justify-content:center;
     gap:10px;
   }
-
-  .forecast-item{
-    width:100%;
-    max-width:100%;
-    min-height:unset;
-    padding:12px;
-  }
-
-  .chart-card canvas{
-    height:220px;
-  }
-
-  .matrix{
-    grid-template-columns:52px repeat(3,minmax(0,1fr));
-    gap:3px;
-    font-size:8px;
-  }
-
-  .matrix div{
-    padding:7px 2px;
-  }
+  .forecast-item{max-width:360px;min-height:unset;padding:12px}
+  .chart-card canvas{height:220px}
 }
 </style>
 </head>
@@ -1050,10 +565,7 @@ function normalizeOneCandle(c){
     if(Number.isFinite(b)) return b;
     if(Number.isFinite(a)) return a;
 
-    const raw=direct[field]??direct[shortField];
-    if(raw===null||raw===undefined||raw==="") return NaN;
-
-    const v=Number(raw);
+    const v=Number(direct[field]??direct[shortField]);
     return Number.isFinite(v)?v:NaN;
   }
 
@@ -1079,8 +591,7 @@ function normalizeCandles(payload){
 
   return rows.map(normalizeOneCandle)
     .filter(c=>
-      c&&
-      Number.isFinite(c.time)&&
+      c&&Number.isFinite(c.time)&&
       Number.isFinite(c.open)&&
       Number.isFinite(c.high)&&
       Number.isFinite(c.low)&&
@@ -1110,8 +621,9 @@ async function loadCandles(symbol,timeframe,force=false){
     price_type:"both"
   });
 
-  const url=API_BASE+"/api/exness/candles?"+params.toString();
-  const payload=await apiRequest(url);
+  const payload=await apiRequest(
+    API_BASE+"/api/exness/candles?"+params.toString()
+  );
 
   if(payload.status&&payload.status!=="success"){
     throw new Error(symbol+" "+timeframe+": backend status "+payload.status);
@@ -1120,10 +632,7 @@ async function loadCandles(symbol,timeframe,force=false){
   const candles=normalizeCandles(payload);
 
   if(candles.length<35){
-    throw new Error(
-      symbol+" "+timeframe+": only "+candles.length+
-      " usable candles received"
-    );
+    throw new Error(symbol+" "+timeframe+": only "+candles.length+" usable candles received");
   }
 
   marketData[symbol][timeframe]=candles;
@@ -1667,14 +1176,33 @@ function renderHistory(){
       s.outcome==="SL"?"bear":
       s.outcome==="OPEN"?"neutral":"bull";
 
+    /*
+      PRICE COLOUR RULE:
+      SL result  -> SL price red.
+      TP1 result -> TP1 price green.
+      TP2 result -> TP1 and TP2 prices green.
+      OPEN       -> prices retain normal colour.
+    */
+    const slClass=s.outcome==="SL"
+      ?"history-sl-hit"
+      :"history-open";
+
+    const tp1Class=(s.outcome==="TP1"||s.outcome==="TP2")
+      ?"history-tp-hit"
+      :"history-open";
+
+    const tp2Class=s.outcome==="TP2"
+      ?"history-tp-hit"
+      :"history-open";
+
     return `<tr>
       <td>${gstTime(s.time)}</td>
       <td>${safe(s.symbol)}</td>
       <td>${safe(s.side)}</td>
       <td>${fmt(s.entry)}</td>
-      <td>${fmt(s.stop)}</td>
-      <td>${fmt(s.tp1)}</td>
-      <td>${fmt(s.tp2)}</td>
+      <td class="${slClass}">${fmt(s.stop)}</td>
+      <td class="${tp1Class}">${fmt(s.tp1)}</td>
+      <td class="${tp2Class}">${fmt(s.tp2)}</td>
       <td class="${resultClass}">${safe(s.outcome)}</td>
     </tr>`;
   }).join("");
@@ -1743,24 +1271,17 @@ function parseTick(raw){
   let bid=Number(data.bid??data.b);
   let ask=Number(data.ask??data.a);
 
-  const price=Number(
-    data.price??data.mid??data.last??data.p
-  );
+  const price=Number(data.price??data.mid??data.last??data.p);
 
   if(!Number.isFinite(bid)&&Number.isFinite(price)) bid=price;
   if(!Number.isFinite(ask)&&Number.isFinite(price)) ask=price;
 
-  if(!Number.isFinite(bid)||!Number.isFinite(ask)||ask<bid){
-    return null;
-  }
+  if(!Number.isFinite(bid)||!Number.isFinite(ask)||ask<bid) return null;
 
   const time=timeMs(data.time??data.timestamp??data.t);
   if(!Number.isFinite(time)) return null;
 
-  return {
-    symbol,bid,ask,mid:(bid+ask)/2,
-    time,source:"TICK"
-  };
+  return {symbol,bid,ask,mid:(bid+ask)/2,time,source:"TICK"};
 }
 
 function mergeTick(tick){
@@ -1772,17 +1293,12 @@ function mergeTick(tick){
   const bucket=Math.floor(tick.time/M5_MS)*M5_MS;
   const last=candles[candles.length-1];
 
-  if(!last) return;
-  if(bucket<last.time) return;
+  if(!last||bucket<last.time) return;
 
   if(bucket>last.time){
     candles.push({
-      time:bucket,
-      open:tick.mid,
-      high:tick.mid,
-      low:tick.mid,
-      close:tick.mid,
-      volume:0
+      time:bucket,open:tick.mid,high:tick.mid,
+      low:tick.mid,close:tick.mid,volume:0
     });
   }else{
     last.high=Math.max(last.high,tick.mid);
@@ -1848,11 +1364,7 @@ function connectTicks(){
       setTick("TICK STREAM: DISCONNECTED","bad");
       clearTimeout(reconnectTimer);
 
-      reconnectTimer=setTimeout(
-        connectTicks,
-        reconnectDelay
-      );
-
+      reconnectTimer=setTimeout(connectTicks,reconnectDelay);
       reconnectDelay=Math.min(reconnectDelay*1.7,30000);
     };
 
@@ -1987,23 +1499,13 @@ async function loadPriorityData(){
   for(const item of SYMBOLS){
     try{
       await loadCandles(item.symbol,"M5",true);
-
-      results.push({
-        symbol:item.symbol,
-        ok:true
-      });
-
+      results.push({symbol:item.symbol,ok:true});
       updateDashboard();
       drawChart(item.symbol);
 
     }catch(error){
       console.error(item.symbol+" M5:",error);
-
-      results.push({
-        symbol:item.symbol,
-        ok:false,
-        error:error.message
-      });
+      results.push({symbol:item.symbol,ok:false,error:error.message});
     }
   }
 
@@ -2019,12 +1521,7 @@ async function loadDueOtherTimeframes(force=false){
       const due=!lastLoaded[key]||
         Date.now()-lastLoaded[key]>=(TF_REFRESH[tf]||60000);
 
-      if(force||due){
-        tasks.push({
-          symbol:item.symbol,
-          tf
-        });
-      }
+      if(force||due) tasks.push({symbol:item.symbol,tf});
     }
   }
 
@@ -2042,8 +1539,7 @@ async function loadDueOtherTimeframes(force=false){
     completed++;
 
     $("diagnostics").textContent=
-      "Additional timeframe requests: "+
-      completed+"/"+tasks.length+
+      "Additional timeframe requests: "+completed+"/"+tasks.length+
       (errors.length?" · Errors: "+errors.length:"");
 
     updateDashboard();
@@ -2075,9 +1571,7 @@ async function refreshMarketData(){
     updateDashboard();
     drawAllCharts();
 
-    setNotice(
-      good+" of 3 M5 instruments loaded. Updating other timeframes..."
-    );
+    setNotice(good+" of 3 M5 instruments loaded. Updating other timeframes...");
 
     const errors=await loadDueOtherTimeframes(false);
 
@@ -2085,18 +1579,14 @@ async function refreshMarketData(){
     drawAllCharts();
 
     if(errors.length){
-      setNotice(
-        "M5 data loaded. Some additional timeframes could not be updated."
-      );
+      setNotice("M5 data loaded. Some additional timeframes could not be updated.");
 
       $("diagnostics").innerHTML=
         "<span class='good'>M5 data received.</span><br>"+
         "<span class='warn'>Additional timeframe errors:</span><br>"+
         safe(errors.slice(0,5).join(" | "));
     }else{
-      setNotice(
-        "Market data loaded successfully. Last update: "+gstTime()
-      );
+      setNotice("Market data loaded successfully. Last update: "+gstTime());
 
       $("diagnostics").innerHTML=
         "<span class='good'>Backend online. Candle data updated.</span><br>"+
@@ -2107,7 +1597,6 @@ async function refreshMarketData(){
 
   }catch(error){
     console.error("Refresh failed:",error);
-
     setBackend("BACKEND / DATA ERROR","bad");
     setNotice("DATA ERROR: "+error.message);
 
@@ -2133,10 +1622,7 @@ async function start(){
   renderPerformance();
   setupChartSelectors();
 
-  $("refreshButton").addEventListener(
-    "click",
-    refreshMarketData
-  );
+  $("refreshButton").addEventListener("click",refreshMarketData);
 
   window.addEventListener("resize",()=>{
     clearTimeout(window.stockexResizeTimer);
