@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -170,10 +169,49 @@ button:disabled{opacity:.5;cursor:wait}
  .chartcanvas{height:230px}
  h1{font-size:23px}
 }
+
+:root{--bg:#020403;--panel:#080d0a;--panel2:#0b140e;--line:#183b25;--muted:#8ba493;--text:#effff3;--green:#39ff88;--green2:#00d96b;--red:#ff526b;--amber:#ffd166;--blue:#72e6bd}
+body{background:radial-gradient(ellipse at 12% -18%,#0b301b 0,transparent 34%),radial-gradient(ellipse at 95% 0%,#082313 0,transparent 27%),#020403}
+header{background:rgba(2,6,4,.96);border-bottom-color:#174226}
+.logo{box-shadow:0 0 28px #39ff8840,0 0 6px #39ff8855}
+.card,.chartsection{background:linear-gradient(145deg,#0a120d,#050806);border-color:#174027;box-shadow:0 14px 42px #0009,inset 0 1px 0 #39ff8809}
+.card:hover{border-color:#267d46;box-shadow:0 16px 42px #000b,0 0 22px #39ff880b}
+.price,.metric{color:#45ff91;text-shadow:0 0 18px #39ff8820}
+button{background:#071b0e;border-color:#237542;color:#caffda}
+button:hover{background:#0d2d18;border-color:#39ff88;box-shadow:0 0 16px #39ff8820}
+.chartcanvas{background:#030805;border-color:#174027}
+.market-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-2px 0 14px}
+.market-chip{min-width:0;padding:10px 12px;border:1px solid #174027;border-radius:10px;background:linear-gradient(110deg,#07140b,#030604)}
+.market-chip-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:850;letter-spacing:.7px}
+.market-chip-body{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:7px;color:#9eb6a5;font-size:9px}
+.market-chip b{color:#effff3;font-variant-numeric:tabular-nums}
+.market-chip .bull{color:#39ff88}.market-chip .bear{color:#ff667b}
+.forecast-panel{margin-top:14px;padding:13px;border:1px solid #1b4b2c;border-radius:11px;background:linear-gradient(115deg,#07160c,#030705)}
+.forecast-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.forecast-title strong{font-size:11px;letter-spacing:.7px}
+.forecast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.forecast-item{padding:9px;border:1px solid #163923;border-radius:8px;background:#050b07;min-width:0}
+.forecast-item small{display:block;color:#8ba493;font-size:9px}
+.forecast-item strong{display:block;color:#45ff91;font-size:15px;margin:4px 0;font-variant-numeric:tabular-nums}
+.forecast-item span{display:block;color:#a8bcae;font-size:9px}
+.forecast-disclaimer{margin-top:9px;color:#82988a;font-size:9px;line-height:1.55}
+.outcome{font-size:9px;font-weight:850;white-space:nowrap}
+.outcome.pending{color:#ffd166}.outcome.tp{color:#39ff88}.outcome.sl{color:#ff667b}
+.performance-note{font-size:9px;color:#8ba493;margin-top:8px}
+@media(min-width:1900px){
+ main{max-width:2100px;padding:34px 42px 70px}
+ .card{padding:21px;border-radius:17px}
+ .price{font-size:34px}
+ .chartcanvas{height:340px}
+}
+@media(max-width:800px){
+ .market-strip{grid-template-columns:1fr}
+ .forecast-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="brand">
   <div class="logo">SA</div>
@@ -199,37 +237,44 @@ button:disabled{opacity:.5;cursor:wait}
   </div>
  </div>
 
- <!-- MARKET CARDS -->
  <div class="grid assets" id="assetCards">
   <section class="card"><div class="symbol">XAUUSD · GOLD</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">BTCUSD · BITCOIN</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">USTEC · NASDAQ 100</div><div class="price">Connecting...</div></section>
  </div>
 
- <!-- SIGNALS AND MULTI-TIMEFRAME MATRIX -->
  <div class="sectionhead">
   <h2>Live signal monitor</h2>
   <span id="signalUpdated">Waiting for market data</span>
+ </div>
+
+ <div class="market-strip" id="marketInfoStrip" aria-live="polite">
+  <div class="market-chip"><div class="market-chip-head">XAUUSD <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
+  <div class="market-chip"><div class="market-chip-head">BTCUSD <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
+  <div class="market-chip"><div class="market-chip-head">USTEC <span class="neutral">WAITING</span></div><div class="market-chip"><div class="market-chip-head">USTEC <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
  </div>
 
  <div class="grid content">
   <section class="card">
    <div class="scroll">
     <table>
-     <thead>
-      <tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr>
-     </thead>
+     <thead><tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
      <tbody id="signals">
       <tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for market data...</td></tr>
      </tbody>
     </table>
    </div>
    <div class="smallnote">BUY entry uses Ask. SELL entry uses Bid. Signals are analytical candidates, not trade instructions.</div>
+   <div class="forecast-panel" id="forecastPanel">
+    <div class="forecast-title"><strong>TECHNICAL PRICE OUTLOOK · NEXT DAYS</strong><span class="tag">MODEL ESTIMATE</span></div>
+    <div class="forecast-grid"><div class="forecast-item"><small>Today's expected zone</small><strong>Waiting…</strong><span>—</span></div><div class="forecast-item"><small>Next 1–3 days</small><strong>Waiting…</strong><span>—</span></div><div class="forecast-item"><small>Market bias / alignment</small><strong>Waiting…</strong><span>—</span></div></div>
+    <div class="forecast-disclaimer">Technical scenario based on Exness candles, volatility and multi-timeframe alignment. It is an estimate, not a guaranteed future price or TradingView analyst consensus.</div>
+   </div>
   </section>
 
   <section class="card">
    <div class="sectionhead" style="margin-top:0">
-    <h2>Multi-timeframe trend</h2><span>5m → 4h</span>
+    <h2>Multi-timeframe trend</h2><span>EMA20/50 · RSI · ADX · structure · 5m → 4h</span>
    </div>
    <div class="matrix" id="matrix">
     <div class="head">TF</div><div class="head">XAUUSD</div><div class="head">BTCUSD</div><div class="head">USTEC</div>
@@ -249,32 +294,30 @@ button:disabled{opacity:.5;cursor:wait}
   </section>
  </div>
 
- <!-- PERFORMANCE -->
  <div class="sectionhead">
   <h2>Performance & trade journal</h2>
   <span>Current browser session</span>
  </div>
  <div class="grid tradegrid">
   <div class="card"><div class="metriclabel">Current candidate signals</div><div class="metric" id="statSignals">0</div></div>
-  <div class="card"><div class="metriclabel">TP hit rate</div><div class="metric">Not tracked</div></div>
-  <div class="card"><div class="metriclabel">TP hits</div><div class="metric">Not tracked</div></div>
-  <div class="card"><div class="metriclabel">SL hits</div><div class="metric">Not tracked</div></div>
+  <div class="card"><div class="metriclabel">TP hit rate (TP1+)</div><div class="metric" id="statWinRate">—</div></div>
+  <div class="card"><div class="metriclabel">TP hits</div><div class="metric" id="statTP">0</div></div>
+  <div class="card"><div class="metriclabel">SL hits</div><div class="metric" id="statSL">0</div></div>
  </div>
+ <div class="performance-note" id="performanceNote">Outcome tracking starts when a signal is generated. Results are stored in this browser only.</div>
 
- <!-- HISTORY -->
  <div class="sectionhead"><h2>Recent signal history</h2><span>Detected candidates</span></div>
  <section class="card">
   <div class="scroll">
    <table>
-    <thead><tr><th>Time (GST)</th><th>Asset</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th></tr></thead>
+    <thead><tr><th>Time (GST)</th><th>Asset</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Outcome</th></tr></thead>
     <tbody id="history">
-     <tr><td colspan="7" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr>
+     <tr><td colspan="8" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr>
     </tbody>
    </table>
   </div>
  </section>
 
- <!-- LIVE CHARTS AT THE BOTTOM -->
  <section class="chartsection">
   <div class="chartintro">
    <div>
@@ -293,839 +336,28 @@ button:disabled{opacity:.5;cursor:wait}
 
   <div id="charts" class="chartgrid multi">
    <section class="card chartcard" data-chart-card="XAUUSD">
-    <div class="assethead">
-     <div class="symbol">XAUUSD · GOLD</div>
-     <span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span>
-    </div>
-    <div class="chartmeta">
-     <div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div>
-     <span class="tag">5-minute candles</span>
-    </div>
+    <div class="assethead"><div class="symbol">XAUUSD · GOLD</div><span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span></div>
+    <div class="chartmeta"><div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
     <canvas class="chartcanvas" id="chart-XAUUSD"></canvas>
-    <div class="chartlegend">
-     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
-     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
-     <span>Prices: midpoint</span>
-    </div>
+    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
    </section>
-
    <section class="card chartcard" data-chart-card="BTCUSD">
-    <div class="assethead">
-     <div class="symbol">BTCUSD · BITCOIN</div>
-     <span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span>
-    </div>
-    <div class="chartmeta">
-     <div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div>
-     <span class="tag">5-minute candles</span>
-    </div>
+    <div class="assethead"><div class="symbol">BTCUSD · BITCOIN</div><span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span></div>
+    <div class="chartmeta"><div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
     <canvas class="chartcanvas" id="chart-BTCUSD"></canvas>
-    <div class="chartlegend">
-     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
-     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
-     <span>Prices: midpoint</span>
-    </div>
+    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
    </section>
-
    <section class="card chartcard" data-chart-card="USTEC">
-    <div class="assethead">
-     <div class="symbol">USTEC · NASDAQ 100</div>
-     <span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span>
-    </div>
-    <div class="chartmeta">
-     <div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div>
-     <span class="tag">5-minute candles</span>
-    </div>
+    <div class="assethead"><div class="symbol">USTEC · NASDAQ 100</div><span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span></div>
+    <div class="chartmeta"><div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
     <canvas class="chartcanvas" id="chart-USTEC"></canvas>
-    <div class="chartlegend">
-     <span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span>
-     <span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span>
-     <span>Prices: midpoint</span>
-    </div>
+    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
    </section>
   </div>
  </section>
 
- <div class="footer">
-  STOCKEX BY ANAND · EXNESS MARKET DATA · READ-ONLY ANALYTICAL TOOL · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING
- </div>
+ <div class="footer">STOCKEX BY ANAND · EXNESS MARKET DATA · READ-ONLY ANALYTICAL TOOL · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING</div>
 </main>
 
 <script>
 "use strict";
-
-const API_BASE="https://edgeflow-api.ananthu1292.workers.dev";
-const TICK_URL="wss://edgeflow-api.ananthu1292.workers.dev/api/exness/ticks";
-
-const SYMBOLS=[
- {symbol:"XAUUSD",name:"GOLD",precision:2},
- {symbol:"BTCUSD",name:"BITCOIN",precision:2},
- {symbol:"USTEC",name:"NASDAQ 100",precision:2}
-];
-
-const TIMEFRAMES=[
- {key:"M5",label:"5 min"},
- {key:"M15",label:"15 min"},
- {key:"M30",label:"30 min"},
- {key:"H1",label:"1 hour"},
- {key:"H4",label:"4 hours"}
-];
-
-const CANDLE_COUNT=150;
-const HISTORICAL_REFRESH_MS=60000;
-const REQUEST_DELAY_MS=350;
-const RETRIES=2;
-const MAX_CHART_CANDLES=80;
-const M5_MS=300000;
-
-const marketData={};
-const latestSignals={};
-const latestQuotes={};
-const signalHistory=[];
-const lastSignalBucket={};
-
-let backendStatus=null;
-let refreshInProgress=false;
-let tickSocket=null;
-let reconnectTimer=null;
-let reconnectDelay=1500;
-let tickCount=0;
-let lastTickReceived=0;
-let signalTimer=null;
-
-/* Chart visibility selection */
-const selectedCharts=new Set(["XAUUSD","BTCUSD","USTEC"]);
-
-function el(id){return document.getElementById(id);}
-
-function fmt(value,digits=2){
- if(!Number.isFinite(value))return "—";
- return value.toLocaleString("en-US",{
-  minimumFractionDigits:digits,
-  maximumFractionDigits:digits
- });
-}
-
-function gstTime(date=new Date()){
- return date.toLocaleString("en-GB",{
-  timeZone:"Asia/Dubai",
-  hour12:false,
-  day:"2-digit",month:"short",
-  hour:"2-digit",minute:"2-digit",second:"2-digit"
- });
-}
-
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
-}
-
-function setConnection(text,kind){
- el("connection").textContent=text;
- el("statusDot").style.background=
-  kind==="good"?"var(--green)":
-  kind==="bad"?"var(--red)":"var(--amber)";
-}
-
-function setTickStatus(text,kind){
- el("tickStatus").textContent=text;
- el("tickStatus").style.color=
-  kind==="good"?"var(--green)":
-  kind==="bad"?"var(--red)":"var(--amber)";
-}
-
-function setNotice(title,message){
- el("mainNotice").textContent=title+" — "+message;
-}
-
-async function fetchJSON(url){
- let lastError;
- for(let attempt=0;attempt<=RETRIES;attempt++){
-  try{
-   const response=await fetch(url,{method:"GET",cache:"no-store"});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   return await response.json();
-  }catch(error){
-   lastError=error;
-   if(attempt<RETRIES)await sleep(800*(attempt+1));
-  }
- }
- throw lastError||new Error("Request failed");
-}
-
-async function checkBackend(){
- backendStatus=await fetchJSON(API_BASE+"/api/status");
- if(backendStatus.status!=="online")throw new Error("Backend is not online");
- return backendStatus;
-}
-
-function timeMs(value){
- if(value===null||value===undefined)return Date.now();
- if(typeof value==="number"){
-  return value<100000000000?value*1000:value;
- }
- const parsed=Date.parse(value);
- return Number.isFinite(parsed)?parsed:Date.now();
-}
-
-function normaliseCandles(payload){
- if(!payload||!Array.isArray(payload.candles))throw new Error("No candle array returned");
-
- return payload.candles.map(c=>{
-  const bid=c.bid||{};
-  const ask=c.ask||{};
-  const midpoint=(a,b)=>(Number(a)+Number(b))/2;
-
-  const result={
-   time:timeMs(c.time||c.timestamp),
-   open:midpoint(bid.open,ask.open),
-   high:midpoint(bid.high,ask.high),
-   low:midpoint(bid.low,ask.low),
-   close:midpoint(bid.close,ask.close),
-   volume:Number(c.volume||0)
-  };
-
-  if(![result.open,result.high,result.low,result.close].every(Number.isFinite))return null;
-  return result;
- }).filter(Boolean).sort((a,b)=>a.time-b.time);
-}
-
-async function getCandles(symbol,timeframe){
- const url=API_BASE+"/api/exness/candles?symbol="+
-  encodeURIComponent(symbol)+"&timeframe="+
-  encodeURIComponent(timeframe)+"&count="+CANDLE_COUNT;
-
- const payload=await fetchJSON(url);
- if(payload.status!=="success")throw new Error(payload.message||"Candle request failed");
-
- const candles=normaliseCandles(payload);
- if(candles.length<35)throw new Error("Insufficient candles: "+candles.length);
-
- return {candles,payload};
-}
-
-function ema(values,period){
- if(values.length<period)return null;
- const multiplier=2/(period+1);
- let result=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
- for(let i=period;i<values.length;i++)result=(values[i]-result)*multiplier+result;
- return result;
-}
-
-function rsi(values,period=14){
- if(values.length<=period)return null;
- let gains=0,losses=0;
- for(let i=1;i<=period;i++){
-  const change=values[i]-values[i-1];
-  if(change>0)gains+=change;
-  else losses+=Math.abs(change);
- }
- let avgGain=gains/period,avgLoss=losses/period;
- for(let i=period+1;i<values.length;i++){
-  const change=values[i]-values[i-1];
-  avgGain=(avgGain*(period-1)+Math.max(change,0))/period;
-  avgLoss=(avgLoss*(period-1)+Math.max(-change,0))/period;
- }
- if(avgLoss===0)return 100;
- if(avgGain===0)return 0;
- const rs=avgGain/avgLoss;
- return 100-(100/(1+rs));
-}
-
-function atr(candles,period=14){
- if(candles.length<=period)return null;
- const ranges=[];
- for(let i=1;i<candles.length;i++){
-  const c=candles[i],p=candles[i-1];
-  ranges.push(Math.max(
-   c.high-c.low,
-   Math.abs(c.high-p.close),
-   Math.abs(c.low-p.close)
-  ));
- }
- const recent=ranges.slice(-period);
- return recent.reduce((a,b)=>a+b,0)/recent.length;
-}
-
-function analyse(candles){
- const closes=candles.map(c=>c.close);
- const last=candles[candles.length-1];
- const fast=ema(closes,9);
- const slow=ema(closes,21);
- const momentum=rsi(closes,14);
- const volatility=atr(candles,14);
-
- let trend="NEUTRAL";
- if(fast!==null&&slow!==null){
-  if(fast>slow&&last.close>slow)trend="BULLISH";
-  else if(fast<slow&&last.close<slow)trend="BEARISH";
- }
-
- return {trend,fast,slow,rsi:momentum,atr:volatility,last};
-}
-
-/*
- Stop-loss model retained from the existing dashboard:
- - Structural swing stop plus 0.2 ATR buffer.
- - Minimum risk distance: 1.2 ATR.
- - Maximum permitted risk distance: 2.5 ATR.
- - Reject a signal if the structural stop is wider than 2.5 ATR.
- - TP1 = 1.5R; TP2 = 2.5R.
-*/
-function makeSignal(analysis,higher,candles,quote){
- const a=analysis;
- if(!a||!Number.isFinite(a.atr)||a.atr<=0||a.rsi===null)return null;
- if(!quote||!Number.isFinite(quote.bid)||!Number.isFinite(quote.ask))return null;
-
- const side=a.trend==="BULLISH"?"BUY":a.trend==="BEARISH"?"SELL":null;
- if(!side)return null;
-
- const bullishCount=higher.filter(x=>x==="BULLISH").length;
- const bearishCount=higher.filter(x=>x==="BEARISH").length;
- const alignment=side==="BUY"?bullishCount:bearishCount;
- if(alignment<2)return null;
-
- if(side==="BUY"&&(a.rsi<50||a.rsi>75))return null;
- if(side==="SELL"&&(a.rsi>50||a.rsi<25))return null;
-
- const recent=candles.slice(-8,-1);
- if(recent.length<5)return null;
-
- const entry=side==="BUY"?quote.ask:quote.bid;
- const swingLow=Math.min(...recent.map(c=>c.low));
- const swingHigh=Math.max(...recent.map(c=>c.high));
-
- const minRisk=a.atr*1.2;
- const maxRisk=a.atr*2.5;
- const buffer=a.atr*0.2;
-
- let stop;
- if(side==="BUY"){
-  const structuralStop=swingLow-buffer;
-  stop=Math.min(structuralStop,entry-minRisk);
-  if(stop>=entry)return null;
- }else{
-  const structuralStop=swingHigh+buffer;
-  stop=Math.max(structuralStop,entry+minRisk);
-  if(stop<=entry)return null;
- }
-
- const risk=Math.abs(entry-stop);
- if(risk<minRisk*0.98||risk>maxRisk)return null;
-
- const tp1=side==="BUY"?entry+risk*1.5:entry-risk*1.5;
- const tp2=side==="BUY"?entry+risk*2.5:entry-risk*2.5;
-
- return {
-  side,entry,stop,tp1,tp2,rr:"1:2.5",
-  risk,atr:a.atr,rsi:a.rsi,
-  time:new Date().toISOString(),
-  bucket:Math.floor(Date.now()/M5_MS)
- };
-}
-
-function trendClass(value){
- if(value==="BULLISH")return "bull";
- if(value==="BEARISH")return "bear";
- return "neutral";
-}
-
-function trendLabel(value){
- if(value==="BULLISH")return "BULLISH";
- if(value==="BEARISH")return "BEARISH";
- if(value==="UNAVAILABLE")return "N/A";
- return "NEUTRAL";
-}
-
-function renderMatrix(){
- const html=[
-  '<div class="head">TF</div>',
-  ...SYMBOLS.map(s=>'<div class="head">'+s.symbol+'</div>')
- ];
-
- for(const tf of TIMEFRAMES){
-  html.push('<div class="tf">'+tf.label+'</div>');
-  for(const s of SYMBOLS){
-   const trend=marketData[s.symbol]?.[tf.key]?.analysis?.trend||"UNAVAILABLE";
-   html.push('<div class="'+trendClass(trend)+'">'+trendLabel(trend)+'</div>');
-  }
- }
- el("matrix").innerHTML=html.join("");
-}
-
-function renderAssets(){
- el("assetCards").innerHTML=SYMBOLS.map(s=>{
-  const quote=latestQuotes[s.symbol];
-  const data=marketData[s.symbol];
-  const analysis=data?.M5?.analysis;
-  const price=quote?(quote.bid+quote.ask)/2:analysis?.last?.close;
-  const signal=latestSignals[s.symbol];
-  const direction=signal?signal.side:"WAIT";
-  const directionClass=signal?(signal.side==="BUY"?"good":"bad"):"muted";
-  const available=Number.isFinite(price);
-
-  return `<section class="card">
-   <div class="assethead">
-    <div class="symbol">${s.symbol} · ${s.name}</div>
-    <span class="tag">${quote?"LIVE TICK":available?"HISTORICAL":"NO DATA"}</span>
-   </div>
-   <div class="price">${available?fmt(price,s.precision):"Unavailable"}</div>
-   <div class="change">${quote?"Bid "+fmt(quote.bid,s.precision)+" · Ask "+fmt(quote.ask,s.precision):"Waiting for live quote"}</div>
-   <div class="assetfoot">
-    <span>Signal: <b class="${directionClass}">${direction}</b></span>
-    <span>${analysis?trendLabel(analysis.trend):"No data"}</span>
-   </div>
-  </section>`;
- }).join("");
-}
-
-function renderSignals(){
- const rows=[];
- for(const s of SYMBOLS){
-  const signal=latestSignals[s.symbol];
-  if(!signal)continue;
-  const cls=signal.side==="BUY"?"buy":"sell";
-  rows.push(`<tr>
-   <td><strong>${s.symbol}</strong></td>
-   <td><span class="signal ${cls}">${signal.side}</span></td>
-   <td>${fmt(signal.entry,s.precision)}</td>
-   <td>${fmt(signal.stop,s.precision)}</td>
-   <td>${fmt(signal.tp1,s.precision)}</td>
-   <td>${fmt(signal.tp2,s.precision)}</td>
-   <td>${signal.rr}</td>
-  </tr>`);
- }
- el("signals").innerHTML=rows.length?rows.join():
-  '<tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No qualifying candidate signals. Waiting for confirmation.</td></tr>';
- el("statSignals").textContent=String(rows.length);
-}
-
-function addToHistory(symbol,signal){
- const key=symbol+"_"+signal.side+"_"+signal.bucket;
- if(signalHistory.some(x=>x.key===key))return;
- signalHistory.unshift({key,symbol,signal,created:new Date()});
- if(signalHistory.length>30)signalHistory.pop();
- renderHistory();
-}
-
-function renderHistory(){
- if(!signalHistory.length)return;
- el("history").innerHTML=signalHistory.map(item=>{
-  const s=SYMBOLS.find(x=>x.symbol===item.symbol);
-  const p=s?.precision??2;
-  return `<tr>
-   <td>${gstTime(item.created)}</td><td>${item.symbol}</td>
-   <td class="${item.signal.side==="BUY"?"good":"bad"}">${item.signal.side}</td>
-   <td>${fmt(item.signal.entry,p)}</td><td>${fmt(item.signal.stop,p)}</td>
-   <td>${fmt(item.signal.tp1,p)}</td><td>${fmt(item.signal.tp2,p)}</td>
-  </tr>`;
- }).join("");
-}
-
-function updateConnectionDetails(){
- if(!backendStatus)return;
- const live=Object.keys(latestQuotes).length;
- el("connectionDetails").innerHTML=
-  "<strong class='good'>Backend: Online</strong><br>"+
-  "Exness connection: "+(backendStatus.exness||"Not supplied")+"<br>"+
-  "Candle endpoint: "+(backendStatus.candles||"Not supplied")+"<br>"+
-  "Tick endpoint: "+(backendStatus.liveTickStream||"Not supplied")+"<br>"+
-  "Instruments receiving ticks: "+live+" / 3<br>"+
-  "Last tick (Dubai): "+(lastTickReceived?gstTime(new Date(lastTickReceived)):"Waiting")+
-  "<br>Connection mode: Read-only";
-}
-
-function showInstrumentErrors(){
- const errors=[];
- for(const s of SYMBOLS){
-  for(const tf of TIMEFRAMES){
-   const error=marketData[s.symbol]?.[tf.key]?.error;
-   if(error)errors.push(s.symbol+" "+tf.key+": "+error);
-  }
- }
- if(errors.length){
-  el("connectionDetails").innerHTML+="<br><br><strong class='warn'>Candle request issues:</strong><br>"+errors.join("<br>");
- }
-}
-
-async function loadInstrument(symbol){
- marketData[symbol]=marketData[symbol]||{};
- for(const tf of TIMEFRAMES){
-  try{
-   const result=await getCandles(symbol,tf.key);
-   marketData[symbol][tf.key]={
-    candles:result.candles,
-    payload:result.payload,
-    analysis:analyse(result.candles),
-    error:null
-   };
-  }catch(error){
-   const old=marketData[symbol][tf.key];
-   marketData[symbol][tf.key]={
-    ...(old||{}),error:error.message
-   };
-  }
-  renderMatrix();
-  await sleep(REQUEST_DELAY_MS);
- }
- renderAssets();
- drawAllCharts();
-}
-
-function applyTickToChart(symbol,mid,time){
- const data=marketData[symbol]?.M5;
- if(!data||!Array.isArray(data.candles)||!data.candles.length)return;
-
- const bucket=Math.floor(time/M5_MS)*M5_MS;
- const candles=data.candles;
- const last=candles[candles.length-1];
-
- if(!last||!Number.isFinite(last.close))return;
-
- if(bucket>last.time){
-  const next={time:bucket,open:mid,high:mid,low:mid,close:mid,volume:0};
-  candles.push(next);
-  if(candles.length>500)candles.shift();
- }else if(bucket===last.time){
-  last.high=Math.max(last.high,mid);
-  last.low=Math.min(last.low,mid);
-  last.close=mid;
- }else{
-  return;
- }
-
- data.analysis=analyse(candles);
- drawChart(symbol);
-}
-
-function drawChart(symbol){
- if(!selectedCharts.has(symbol))return;
-
- const canvas=el("chart-"+symbol);
- const data=marketData[symbol]?.M5;
- if(!canvas||!data?.candles?.length)return;
-
- const rect=canvas.getBoundingClientRect();
- if(!rect.width)return;
-
- const dpr=Math.max(1,window.devicePixelRatio||1);
- const width=rect.width;
- const height=rect.height||270;
- canvas.width=Math.round(width*dpr);
- canvas.height=Math.round(height*dpr);
-
- const ctx=canvas.getContext("2d");
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.clearRect(0,0,width,height);
-
- const candles=data.candles.slice(-MAX_CHART_CANDLES);
- if(!candles.length)return;
-
- const left=12,right=72,top=14,bottom=25;
- const plotW=width-left-right;
- const plotH=height-top-bottom;
- if(plotW<=0||plotH<=0)return;
-
- let min=Math.min(...candles.map(c=>c.low));
- let max=Math.max(...candles.map(c=>c.high));
- if(!Number.isFinite(min)||!Number.isFinite(max))return;
- let range=max-min;
- if(range===0)range=Math.max(Math.abs(max)*0.001,1);
- min-=range*0.10;
- max+=range*0.10;
- range=max-min;
-
- const y=value=>top+(max-value)/range*plotH;
- const step=plotW/candles.length;
- const bodyW=Math.max(2,Math.min(10,step*0.62));
-
- ctx.font="10px Arial";
- ctx.textAlign="right";
- ctx.textBaseline="middle";
-
- for(let i=0;i<=4;i++){
-  const value=max-(range*i/4);
-  const yy=y(value);
-  ctx.strokeStyle="#1b3525";
-  ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(width-right,yy);ctx.stroke();
-  ctx.fillStyle="#84998b";
-  ctx.fillText(fmt(value,2),width-7,yy);
- }
-
- candles.forEach((c,i)=>{
-  const x=left+i*step+step/2;
-  const up=c.close>=c.open;
-  const color=up?"#20df83":"#ff6678";
-  ctx.strokeStyle=color;
-  ctx.fillStyle=color;
-  ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
-
-  const topY=y(Math.max(c.open,c.close));
-  const bottomY=y(Math.min(c.open,c.close));
-  const bodyH=Math.max(1,bottomY-topY);
-  ctx.fillRect(x-bodyW/2,topY,bodyW,bodyH);
- });
-
- const quote=latestQuotes[symbol];
- if(quote){
-  const price=(quote.bid+quote.ask)/2;
-  const py=y(price);
-  ctx.setLineDash([4,3]);
-  ctx.strokeStyle="#20df83";
-  ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(width-right,py);ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle="#145b35";
-  ctx.fillRect(width-right+2,py-8,right-4,16);
-  ctx.fillStyle="#ffffff";
-  ctx.textAlign="center";
-  ctx.fillText(fmt(price,2),width-right/2,py);
- }
-
- ctx.fillStyle="#84998b";
- ctx.textAlign="left";
- ctx.fillText("M5 · "+candles.length+" candles",left,height-9);
-}
-
-function drawAllCharts(){
- SYMBOLS.forEach(s=>drawChart(s.symbol));
-}
-
-/* Find instrument quotes in nested tick messages. */
-function findTickObjects(value,output=[],depth=0){
- if(depth>7||value===null||value===undefined)return output;
-
- if(Array.isArray(value)){
-  for(const item of value)findTickObjects(item,output,depth+1);
-  return output;
- }
-
- if(typeof value!=="object")return output;
-
- const symbol=String(
-  value.instrument||value.symbol||value.instrument_name||""
- ).toUpperCase();
-
- const bid=Number(value.bid??value.bid_price??value.bidPrice);
- const ask=Number(value.ask??value.ask_price??value.askPrice);
-
- if(symbol&&Number.isFinite(bid)&&Number.isFinite(ask)&&bid>0&&ask>0){
-  output.push({
-   symbol,bid,ask,
-   time:timeMs(value.time||value.timestamp||value.ts||value.datetime)
-  });
- }
-
- for(const [key,child] of Object.entries(value)){
-  if(child&&typeof child==="object")findTickObjects(child,output,depth+1);
- }
- return output;
-}
-
-function processTickMessage(raw){
- let message;
- try{
-  message=typeof raw==="string"?JSON.parse(raw):raw;
- }catch{
-  return;
- }
-
- const ticks=findTickObjects(message);
- for(const tick of ticks){
-  const symbol=tick.symbol.replace(/[^A-Z0-9._-]/g,"");
-  if(!SYMBOLS.some(s=>s.symbol===symbol))continue;
-  if(tick.ask<tick.bid)continue;
-
-  latestQuotes[symbol]={
-   bid:tick.bid,ask:tick.ask,
-   time:tick.time,
-   receivedAt:Date.now()
-  };
-
-  tickCount++;
-  lastTickReceived=Date.now();
-
-  const mid=(tick.bid+tick.ask)/2;
-  applyTickToChart(symbol,mid,tick.time);
-
-  const s=SYMBOLS.find(x=>x.symbol===symbol);
-  el("chartprice-"+symbol).innerHTML=
-   "Bid <b class='bad'>"+fmt(tick.bid,s.precision)+
-   "</b> &nbsp; Ask <b class='good'>"+fmt(tick.ask,s.precision)+
-   "</b> &nbsp; Spread <b>"+fmt(tick.ask-tick.bid,s.precision)+"</b>";
-
-  el("live-"+symbol).textContent="● LIVE";
-  el("live-"+symbol).style.color="var(--green)";
- }
-
- if(ticks.length){
-  el("chartUpdated").textContent="LAST TICK: "+gstTime(new Date(lastTickReceived))+" · "+tickCount+" UPDATES";
-  setTickStatus("TICK STREAM: LIVE","good");
-  renderAssets();
-  updateConnectionDetails();
- }
-}
-
-function connectTickStream(){
- if(tickSocket&&(
-  tickSocket.readyState===WebSocket.OPEN||
-  tickSocket.readyState===WebSocket.CONNECTING
- ))return;
-
- clearTimeout(reconnectTimer);
- setTickStatus("TICK STREAM: CONNECTING","warn");
-
- try{
-  tickSocket=new WebSocket(TICK_URL);
-
-  tickSocket.onopen=()=>{
-   reconnectDelay=1500;
-   setTickStatus("TICK STREAM: CONNECTED","good");
-  };
-
-  tickSocket.onmessage=event=>{
-   processTickMessage(event.data);
-  };
-
-  tickSocket.onerror=()=>{
-   setTickStatus("TICK STREAM: ERROR","bad");
-  };
-
-  tickSocket.onclose=()=>{
-   setTickStatus("TICK STREAM: RECONNECTING","warn");
-   reconnectTimer=setTimeout(()=>{
-    reconnectDelay=Math.min(reconnectDelay*1.7,20000);
-    connectTickStream();
-   },reconnectDelay);
-  };
- }catch(error){
-  setTickStatus("TICK STREAM: ERROR","bad");
-  reconnectTimer=setTimeout(connectTickStream,5000);
- }
-}
-
-function buildSignals(){
- for(const s of SYMBOLS){
-  const data=marketData[s.symbol];
-  const m5=data?.M5;
-  const quote=latestQuotes[s.symbol];
-
-  if(!m5?.candles||!m5.analysis||!quote)continue;
-
-  const higher=["M15","M30","H1","H4"].map(
-   tf=>data[tf]?.analysis?.trend||"NEUTRAL"
-  );
-
-  const bucket=Math.floor(Date.now()/M5_MS);
-  if(lastSignalBucket[s.symbol]===bucket)continue;
-  lastSignalBucket[s.symbol]=bucket;
-
-  const signal=makeSignal(m5.analysis,higher,m5.candles,quote);
-
-  if(signal){
-   latestSignals[s.symbol]=signal;
-   addToHistory(s.symbol,signal);
-  }else{
-   delete latestSignals[s.symbol];
-  }
- }
-
- renderSignals();
- renderAssets();
-}
-
-function updateSignalEngine(){
- buildSignals();
- el("signalUpdated").textContent="Signal check: "+gstTime();
-}
-
-async function refreshDashboard(){
- if(refreshInProgress)return;
- refreshInProgress=true;
- el("refreshButton").disabled=true;
-
- try{
-  setConnection("CHECKING BACKEND","warn");
-  await checkBackend();
-  updateConnectionDetails();
-
-  setNotice("LOADING HISTORICAL DATA","Retrieving multi-timeframe candles. Live tick connection runs separately.");
-  for(const s of SYMBOLS){
-   await loadInstrument(s.symbol);
-  }
-
-  renderMatrix();
-  renderAssets();
-  showInstrumentErrors();
-
-  setConnection("EXNESS BACKEND ONLINE","good");
-  setNotice("STOCKEX CONNECTED","Historical data loaded. Live prices update through the tick stream.");
-  el("lastRefresh").textContent="Historical refresh (Dubai): "+gstTime();
-  updateConnectionDetails();
-
- }catch(error){
-  setConnection("BACKEND ERROR","bad");
-  setNotice("CONNECTION ERROR",error.message);
-  el("connectionDetails").textContent="Connection failed: "+error.message;
- }finally{
-  refreshInProgress=false;
-  el("refreshButton").disabled=false;
- }
-}
-
-/* Chart selector buttons */
-function updateChartSelection(){
- const cards=document.querySelectorAll("[data-chart-card]");
- cards.forEach(card=>{
-  const symbol=card.dataset.chartCard;
-  card.style.display=selectedCharts.has(symbol)?"block":"none";
- });
-
- document.querySelectorAll(".chart-choice").forEach(button=>{
-  const active=selectedCharts.has(button.dataset.chart);
-  button.classList.toggle("active",active);
-  button.setAttribute("aria-pressed",String(active));
- });
-
- const chartGrid=el("charts");
- chartGrid.classList.toggle("multi",selectedCharts.size>1);
-
- let empty=el("emptyCharts");
- if(selectedCharts.size===0){
-  if(!empty){
-   empty=document.createElement("div");
-   empty.id="emptyCharts";
-   empty.className="emptycharts";
-   empty.textContent="No charts selected. Choose XAUUSD, BTCUSD or USTEC above to display a live chart.";
-   chartGrid.appendChild(empty);
-  }
- }else if(empty){
-  empty.remove();
- }
-
- requestAnimationFrame(drawAllCharts);
-}
-
-document.querySelectorAll(".chart-choice").forEach(button=>{
- button.addEventListener("click",()=>{
-  const symbol=button.dataset.chart;
-  if(selectedCharts.has(symbol)){
-   selectedCharts.delete(symbol);
-  }else{
-   selectedCharts.add(symbol);
-  }
-  updateChartSelection();
- });
-});
-
-el("refreshButton").addEventListener("click",refreshDashboard);
-window.addEventListener("resize",drawAllCharts);
-
-updateChartSelection();
-connectTickStream();
-refreshDashboard();
-
-setInterval(refreshDashboard,HISTORICAL_REFRESH_MS);
-signalTimer=setInterval(updateSignalEngine,5000);
-</script>
-</body>
-</html>
