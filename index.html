@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stockex By Anand | Live Trading Intelligence</title>
 <meta name="theme-color" content="#050907">
+<meta name="description" content="Stockex By Anand read-only Exness market dashboard">
 
 <style>
 :root{
@@ -59,7 +61,7 @@ header{
  background:#0b1710;
 }
 .statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px}
-main{max-width:1550px;margin:auto;padding:27px 28px 55px}
+main{width:min(100% - 48px,1800px);max-width:1800px;margin:0 auto;padding:27px 0 55px}
 .headline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:23px}
 .eyebrow{color:var(--green);font-size:10px;font-weight:850;letter-spacing:2.2px;text-transform:uppercase}
 h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}
@@ -86,7 +88,7 @@ h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 4px}
 .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px;gap:10px}
 .sectionhead h2{font-size:14px;margin:0;font-weight:800;letter-spacing:.1px}
 .sectionhead span{font-size:10px;color:var(--muted)}
-.content{grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr)}
+.content{grid-template-columns:minmax(0,1fr);align-items:start}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:11px}
 th{color:#8da596;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.9px;padding:11px 8px;border-bottom:1px solid var(--line)}
 td{padding:13px 8px;border-bottom:1px solid #1a2b20;color:#dcebe0;white-space:nowrap}
@@ -95,14 +97,14 @@ tbody tr:last-child td{border-bottom:0}
 .signal{font-weight:850;font-size:9px;padding:5px 9px;border-radius:6px;display:inline-block}
 .buy{background:#103d27;color:#55f2a0;border:1px solid #1b7041}
 .sell{background:#401d25;color:#ff8795;border:1px solid #74313d}
-.matrix{display:grid;grid-template-columns:75px repeat(3,minmax(0,1fr));gap:6px;font-size:10px}
+.matrix{display:grid;grid-template-columns:minmax(74px,.75fr) repeat(3,minmax(0,1fr));gap:6px;font-size:10px;min-width:0}
 .matrix div{background:#122017;padding:10px 7px;border-radius:7px;text-align:center;border:1px solid #1a3525}
 .matrix .head{color:#91a899;background:transparent;border:0;font-size:9px;font-weight:850}
 .matrix .tf{text-align:left;color:#b4c9ba;background:transparent;border:0}
 .neutral{color:#aebbb0}.bull{color:var(--green);font-weight:800}.bear{color:var(--red);font-weight:800}
 .feedbox{border:1px dashed #31543d;border-radius:10px;padding:14px;color:var(--muted);font-size:11px;line-height:1.9;overflow-wrap:anywhere;background:#0a140d}
 .feedbox strong{color:#baf4ce}
-.tradegrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tradegrid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .metric{font-size:23px;font-weight:800;margin-top:8px;color:var(--green)}
 .metriclabel{font-size:10px;color:var(--muted)}
 .footer{color:#62776a;text-align:center;font-size:9px;margin-top:28px;letter-spacing:.5px}
@@ -149,14 +151,18 @@ button:disabled{opacity:.5;cursor:wait}
  padding:35px 15px;text-align:center;border:1px dashed #31543d;
  border-radius:10px;color:var(--muted);font-size:11px;
 }
-@media(max-width:950px){
- .content{grid-template-columns:1fr}
+@media(max-width:1100px){
+ .content{grid-template-columns:minmax(0,1fr)}
  .tradegrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
+ .tradegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-strip{grid-template-columns:1fr}
+ .scroll{max-width:100%}
+ table{min-width:680px}
  header{padding:11px 14px}
  .topright .pill:last-child{display:none}
- main{padding:20px 13px 40px}
+ main{width:calc(100% - 26px);padding:20px 0 40px}
  .headline{display:block}
  .notice{margin-top:14px}
  .assets{grid-template-columns:1fr}
@@ -180,8 +186,8 @@ header{background:rgba(2,6,4,.96);border-bottom-color:#174226}
 button{background:#071b0e;border-color:#237542;color:#caffda}
 button:hover{background:#0d2d18;border-color:#39ff88;box-shadow:0 0 16px #39ff8820}
 .chartcanvas{background:#030805;border-color:#174027}
-.market-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-2px 0 14px}
-.market-chip{min-width:0;padding:10px 12px;border:1px solid #174027;border-radius:10px;background:linear-gradient(110deg,#07140b,#030604)}
+.market-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-2px 0 14px;min-width:0}
+.market-chip{display:block;min-width:0;width:100%;padding:10px 12px;border:1px solid #174027;border-radius:10px;background:linear-gradient(110deg,#07140b,#030604)}
 .market-chip-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:850;letter-spacing:.7px}
 .market-chip-body{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:7px;color:#9eb6a5;font-size:9px}
 .market-chip b{color:#effff3;font-variant-numeric:tabular-nums}
@@ -198,20 +204,21 @@ button:hover{background:#0d2d18;border-color:#39ff88;box-shadow:0 0 16px #39ff88
 .outcome{font-size:9px;font-weight:850;white-space:nowrap}
 .outcome.pending{color:#ffd166}.outcome.tp{color:#39ff88}.outcome.sl{color:#ff667b}
 .performance-note{font-size:9px;color:#8ba493;margin-top:8px}
-@media(min-width:1900px){
- main{max-width:2100px;padding:34px 42px 70px}
- .card{padding:21px;border-radius:17px}
- .price{font-size:34px}
- .chartcanvas{height:340px}
-}
-@media(max-width:800px){
- .market-strip{grid-template-columns:1fr}
- .forecast-grid{grid-template-columns:1fr}
-}
+@media(min-width:1900px){main{width:min(100% - 64px,2100px);max-width:2100px;padding:34px 0 70px}.card{padding:21px;border-radius:17px}.price{font-size:34px}.chartcanvas{height:340px}}
+@media(max-width:800px){.market-strip{grid-template-columns:1fr}.forecast-grid{grid-template-columns:1fr}.assets{grid-template-columns:1fr}.content{grid-template-columns:1fr}}
+/* Layout hardening: prevent grid children from forcing overlapping columns. */
+main,.grid,.card,.chartsection,.market-strip,.forecast-grid,.content{min-width:0}
+.content>section{width:100%;min-width:0}
+.content .scroll{width:100%;overflow-x:auto}
+.tradegrid>.card{min-width:0}
+#marketInfoStrip{grid-auto-flow:row}
+#marketInfoStrip .market-chip{grid-column:auto;grid-row:auto}
+@media(min-width:1101px){.content{grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr)}}
+@media(max-width:1100px){.content{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="brand">
   <div class="logo">SA</div>
@@ -237,127 +244,15 @@ button:hover{background:#0d2d18;border-color:#39ff88;box-shadow:0 0 16px #39ff88
   </div>
  </div>
 
+ <!-- MARKET CARDS -->
  <div class="grid assets" id="assetCards">
   <section class="card"><div class="symbol">XAUUSD · GOLD</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">BTCUSD · BITCOIN</div><div class="price">Connecting...</div></section>
   <section class="card"><div class="symbol">USTEC · NASDAQ 100</div><div class="price">Connecting...</div></section>
  </div>
 
+ <!-- SIGNALS AND MULTI-TIMEFRAME MATRIX -->
  <div class="sectionhead">
   <h2>Live signal monitor</h2>
   <span id="signalUpdated">Waiting for market data</span>
  </div>
-
- <div class="market-strip" id="marketInfoStrip" aria-live="polite">
-  <div class="market-chip"><div class="market-chip-head">XAUUSD <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
-  <div class="market-chip"><div class="market-chip-head">BTCUSD <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
-  <div class="market-chip"><div class="market-chip-head">USTEC <span class="neutral">WAITING</span></div><div class="market-chip"><div class="market-chip-head">USTEC <span class="neutral">WAITING</span></div><div class="market-chip-body">PDH <b>—</b> PDL <b>—</b> Asia <b>—</b> London <b>—</b> NY <b>—</b></div></div>
- </div>
-
- <div class="grid content">
-  <section class="card">
-   <div class="scroll">
-    <table>
-     <thead><tr><th>Instrument</th><th>Direction</th><th>Live entry</th><th>Stop loss</th><th>TP1</th><th>TP2</th><th>R:R</th></tr></thead>
-     <tbody id="signals">
-      <tr><td colspan="7" class="muted" style="text-align:center;padding:28px">Waiting for market data...</td></tr>
-     </tbody>
-    </table>
-   </div>
-   <div class="smallnote">BUY entry uses Ask. SELL entry uses Bid. Signals are analytical candidates, not trade instructions.</div>
-   <div class="forecast-panel" id="forecastPanel">
-    <div class="forecast-title"><strong>TECHNICAL PRICE OUTLOOK · NEXT DAYS</strong><span class="tag">MODEL ESTIMATE</span></div>
-    <div class="forecast-grid"><div class="forecast-item"><small>Today's expected zone</small><strong>Waiting…</strong><span>—</span></div><div class="forecast-item"><small>Next 1–3 days</small><strong>Waiting…</strong><span>—</span></div><div class="forecast-item"><small>Market bias / alignment</small><strong>Waiting…</strong><span>—</span></div></div>
-    <div class="forecast-disclaimer">Technical scenario based on Exness candles, volatility and multi-timeframe alignment. It is an estimate, not a guaranteed future price or TradingView analyst consensus.</div>
-   </div>
-  </section>
-
-  <section class="card">
-   <div class="sectionhead" style="margin-top:0">
-    <h2>Multi-timeframe trend</h2><span>EMA20/50 · RSI · ADX · structure · 5m → 4h</span>
-   </div>
-   <div class="matrix" id="matrix">
-    <div class="head">TF</div><div class="head">XAUUSD</div><div class="head">BTCUSD</div><div class="head">USTEC</div>
-    <div class="tf">5 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
-    <div class="tf">15 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
-    <div class="tf">30 min</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
-    <div class="tf">1 hour</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
-    <div class="tf">4 hours</div><div class="neutral">—</div><div class="neutral">—</div><div class="neutral">—</div>
-   </div>
-
-   <div class="sectionhead"><h2>Connection status</h2></div>
-   <div class="feedbox" id="connectionDetails">
-    <strong>Checking backend...</strong><br>Exness connection status will appear here.
-   </div>
-   <div class="smallnote" id="lastRefresh">Last refresh: —</div>
-   <div style="margin-top:12px"><button id="refreshButton" type="button">Refresh historical data</button></div>
-  </section>
- </div>
-
- <div class="sectionhead">
-  <h2>Performance & trade journal</h2>
-  <span>Current browser session</span>
- </div>
- <div class="grid tradegrid">
-  <div class="card"><div class="metriclabel">Current candidate signals</div><div class="metric" id="statSignals">0</div></div>
-  <div class="card"><div class="metriclabel">TP hit rate (TP1+)</div><div class="metric" id="statWinRate">—</div></div>
-  <div class="card"><div class="metriclabel">TP hits</div><div class="metric" id="statTP">0</div></div>
-  <div class="card"><div class="metriclabel">SL hits</div><div class="metric" id="statSL">0</div></div>
- </div>
- <div class="performance-note" id="performanceNote">Outcome tracking starts when a signal is generated. Results are stored in this browser only.</div>
-
- <div class="sectionhead"><h2>Recent signal history</h2><span>Detected candidates</span></div>
- <section class="card">
-  <div class="scroll">
-   <table>
-    <thead><tr><th>Time (GST)</th><th>Asset</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Outcome</th></tr></thead>
-    <tbody id="history">
-     <tr><td colspan="8" class="muted" style="text-align:center;padding:22px">No signals recorded yet.</td></tr>
-    </tbody>
-   </table>
-  </div>
- </section>
-
- <section class="chartsection">
-  <div class="chartintro">
-   <div>
-    <div class="eyebrow">Live market visualisation</div>
-    <h2>Live Tick Charts</h2>
-    <p>Choose the instruments you want to display. Charts update using the live tick stream.</p>
-   </div>
-   <span class="livebadge" id="chartUpdated">WAITING FOR LIVE TICKS</span>
-  </div>
-
-  <div class="chartselector" aria-label="Select charts">
-   <button type="button" class="chart-choice active" data-chart="XAUUSD" aria-pressed="true">XAUUSD · GOLD</button>
-   <button type="button" class="chart-choice active" data-chart="BTCUSD" aria-pressed="true">BTCUSD · BITCOIN</button>
-   <button type="button" class="chart-choice active" data-chart="USTEC" aria-pressed="true">USTEC · NASDAQ</button>
-  </div>
-
-  <div id="charts" class="chartgrid multi">
-   <section class="card chartcard" data-chart-card="XAUUSD">
-    <div class="assethead"><div class="symbol">XAUUSD · GOLD</div><span class="livebadge" id="live-XAUUSD">WAITING FOR TICKS</span></div>
-    <div class="chartmeta"><div class="chartprice" id="chartprice-XAUUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-    <canvas class="chartcanvas" id="chart-XAUUSD"></canvas>
-    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-   </section>
-   <section class="card chartcard" data-chart-card="BTCUSD">
-    <div class="assethead"><div class="symbol">BTCUSD · BITCOIN</div><span class="livebadge" id="live-BTCUSD">WAITING FOR TICKS</span></div>
-    <div class="chartmeta"><div class="chartprice" id="chartprice-BTCUSD">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-    <canvas class="chartcanvas" id="chart-BTCUSD"></canvas>
-    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-   </section>
-   <section class="card chartcard" data-chart-card="USTEC">
-    <div class="assethead"><div class="symbol">USTEC · NASDAQ 100</div><span class="livebadge" id="live-USTEC">WAITING FOR TICKS</span></div>
-    <div class="chartmeta"><div class="chartprice" id="chartprice-USTEC">Bid — / Ask —</div><span class="tag">5-minute candles</span></div>
-    <canvas class="chartcanvas" id="chart-USTEC"></canvas>
-    <div class="chartlegend"><span><i class="legenddot" style="background:#20df83"></i>Bullish candle</span><span><i class="legenddot" style="background:#ff6678"></i>Bearish candle</span><span>Prices: midpoint</span></div>
-   </section>
-  </div>
- </section>
-
- <div class="footer">STOCKEX BY ANAND · EXNESS MARKET DATA · READ-ONLY ANALYTICAL TOOL · NOT AN EXECUTION TERMINAL · VERIFY ALL SIGNALS BEFORE TRADING</div>
-</main>
-
-<script>
-"use strict";
