@@ -214,7 +214,13 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 #aiMessages{height:calc(100% - 112px);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
 .ai-message{max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 11px;border:1px solid #193622;border-radius:10px;font-size:11px;line-height:1.55}
 .ai-message.user{align-self:flex-end;background:#10351e;border-color:#28633b}
-.ai-message.assistant{align-self:flex-start;background:#0b180e}
+.ai-message.assistant{align-self:flex-start;background:#0b180e;display:flex;align-items:flex-start;gap:8px}
+.ai-avatar{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #245a35;border-radius:9px;background:#020604}
+.ai-avatar svg{width:21px;height:21px;display:block}
+.ai-message-body{min-width:0;flex:1}
+.bagee-cat-mark{width:22px;height:22px;display:inline-block;vertical-align:middle;margin-right:7px}
+.bagee-cat-mark svg{width:100%;height:100%;display:block}
+.ai-brand{display:flex;align-items:center;gap:9px}
 .ai-compose{position:absolute;bottom:0;left:0;right:0;display:flex;gap:7px;padding:10px;border-top:1px solid var(--line);background:#050b07}
 .ai-compose input{flex:1;min-width:0;background:#020805;color:var(--text);border:1px solid #28633b;border-radius:8px;padding:10px;font-size:11px}
 .ai-compose button{white-space:nowrap}
@@ -544,10 +550,28 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   </section>
 </section>
 
-<button id="aiToggle" type="button">STOCKEX AI</button>
-<section id="aiPanel" aria-label="Stockex AI trading assistant">
-  <div class="ai-head"><div><strong>STOCKEX AI</strong><br><span>Trading questions only · Read-only assistant</span></div><button id="aiClose" type="button">CLOSE</button></div>
-  <div id="aiMessages"><div class="ai-message assistant">Hello. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div></div>
+<button id="aiToggle" type="button"><span class="bagee-cat-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Black cat">
+  <path d="M9 27 8 7l17 11q7-3 14 0L56 7l-1 21q5 8 3 17-4 13-26 13T6 45q-2-10 3-18Z" fill="#050706" stroke="#39ff88" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m15 15 10 7-9 4Zm34 0-10 7 9 4Z" fill="#173b24"/>
+  <path d="M18 34q6-6 12 0-6 7-12 0Zm16 0q6-6 12 0-6 7-12 0Z" fill="#9cffb7"/>
+  <circle cx="24" cy="34" r="2" fill="#020604"/><circle cx="40" cy="34" r="2" fill="#020604"/>
+  <path d="m29 42 3-2 3 2-3 3Z" fill="#39ff88"/><path d="M32 45q-4 5-8 1m8-1q4 5 8 1M18 43 5 40m13 7L5 49m41-6 13-3m-13 7 13 2" fill="none" stroke="#9cffb7" stroke-width="1.6" stroke-linecap="round"/>
+</svg></span>BAGEE AI</button>
+<section id="aiPanel" aria-label="Bagee AI trading assistant">
+  <div class="ai-head"><div class="ai-brand"><span class="ai-avatar"><svg viewBox="0 0 64 64" role="img" aria-label="Black cat">
+  <path d="M9 27 8 7l17 11q7-3 14 0L56 7l-1 21q5 8 3 17-4 13-26 13T6 45q-2-10 3-18Z" fill="#050706" stroke="#39ff88" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m15 15 10 7-9 4Zm34 0-10 7 9 4Z" fill="#173b24"/>
+  <path d="M18 34q6-6 12 0-6 7-12 0Zm16 0q6-6 12 0-6 7-12 0Z" fill="#9cffb7"/>
+  <circle cx="24" cy="34" r="2" fill="#020604"/><circle cx="40" cy="34" r="2" fill="#020604"/>
+  <path d="m29 42 3-2 3 2-3 3Z" fill="#39ff88"/><path d="M32 45q-4 5-8 1m8-1q4 5 8 1M18 43 5 40m13 7L5 49m41-6 13-3m-13 7 13 2" fill="none" stroke="#9cffb7" stroke-width="1.6" stroke-linecap="round"/>
+</svg></span><div><strong>BAGEE AI</strong><br><span>Your black-cat trading assistant · Read-only</span></div></div><button id="aiClose" type="button">CLOSE</button></div>
+  <div id="aiMessages"><div class="ai-message assistant"><span class="ai-avatar"><svg viewBox="0 0 64 64" role="img" aria-label="Black cat">
+  <path d="M9 27 8 7l17 11q7-3 14 0L56 7l-1 21q5 8 3 17-4 13-26 13T6 45q-2-10 3-18Z" fill="#050706" stroke="#39ff88" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m15 15 10 7-9 4Zm34 0-10 7 9 4Z" fill="#173b24"/>
+  <path d="M18 34q6-6 12 0-6 7-12 0Zm16 0q6-6 12 0-6 7-12 0Z" fill="#9cffb7"/>
+  <circle cx="24" cy="34" r="2" fill="#020604"/><circle cx="40" cy="34" r="2" fill="#020604"/>
+  <path d="m29 42 3-2 3 2-3 3Z" fill="#39ff88"/><path d="M32 45q-4 5-8 1m8-1q4 5 8 1M18 43 5 40m13 7L5 49m41-6 13-3m-13 7 13 2" fill="none" stroke="#9cffb7" stroke-width="1.6" stroke-linecap="round"/>
+</svg></span><div class="ai-message-body">Hello! I’m Bagee, your black-cat trading assistant. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div></div></div>
   <form class="ai-compose" id="aiForm"><input id="aiInput" maxlength="1200" autocomplete="off" placeholder="Ask a trading question..." aria-label="Trading question"><button id="aiSend" type="submit">SEND</button></form>
 </section>
 
@@ -1841,12 +1865,24 @@ async function initializeAuthentication(){
 }
 
 
-/* STOCKEX AI · authenticated, trading-only, read-only assistant */
+/* BAGEE AI · black-cat mascot · authenticated, trading-only, read-only assistant */
 let aiChatHistory=[];
+const BAGEE_CAT_SVG = `<svg viewBox="0 0 64 64" role="img" aria-label="Black cat">
+  <path d="M9 27 8 7l17 11q7-3 14 0L56 7l-1 21q5 8 3 17-4 13-26 13T6 45q-2-10 3-18Z" fill="#050706" stroke="#39ff88" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m15 15 10 7-9 4Zm34 0-10 7 9 4Z" fill="#173b24"/>
+  <path d="M18 34q6-6 12 0-6 7-12 0Zm16 0q6-6 12 0-6 7-12 0Z" fill="#9cffb7"/>
+  <circle cx="24" cy="34" r="2" fill="#020604"/><circle cx="40" cy="34" r="2" fill="#020604"/>
+  <path d="m29 42 3-2 3 2-3 3Z" fill="#39ff88"/><path d="M32 45q-4 5-8 1m8-1q4 5 8 1M18 43 5 40m13 7L5 49m41-6 13-3m-13 7 13 2" fill="none" stroke="#9cffb7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>`;
 function appendAIMessage(role,content){
   const box=$("aiMessages"),node=document.createElement("div");
   node.className="ai-message "+(role==="user"?"user":"assistant");
-  node.textContent=String(content||"");box.appendChild(node);box.scrollTop=box.scrollHeight;
+  if(role==="assistant"){
+    const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.innerHTML=BAGEE_CAT_SVG;
+    const body=document.createElement("div");body.className="ai-message-body";body.textContent=String(content||"");
+    node.append(avatar,body);
+  }else{node.textContent=String(content||"");}
+  box.appendChild(node);box.scrollTop=box.scrollHeight;
 }
 function dashboardAIContext(){
   const context={instruments:{},signals:{},timeframes:{}};
@@ -1865,17 +1901,17 @@ async function sendAIMessage(event){
   if(!message)return;
   input.value="";appendAIMessage("user",message);aiChatHistory.push({role:"user",content:message});
   button.disabled=true;button.textContent="...";
-  const pending=document.createElement("div");pending.className="ai-message assistant";pending.textContent="Analysing trading question...";$("aiMessages").appendChild(pending);
+  const pending=document.createElement("div");pending.className="ai-message assistant";pending.innerHTML=`<span class="ai-avatar">${BAGEE_CAT_SVG}</span><div class="ai-message-body">Bagee is analysing your trading question...</div>`;$("aiMessages").appendChild(pending);
   try{
     const data=await apiAuthFetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:aiChatHistory.slice(0,-1).slice(-8),context:dashboardAIContext()})});
     pending.remove();const reply=data.reply||"No response was returned.";appendAIMessage("assistant",reply);aiChatHistory.push({role:"assistant",content:reply});aiChatHistory=aiChatHistory.slice(-8);
-  }catch(error){pending.remove();appendAIMessage("assistant","Stockex AI is unavailable: "+error.message+". If this is an API configuration issue, the administrator must add the OPENAI_API_KEY Worker secret.")}
+  }catch(error){pending.remove();appendAIMessage("assistant","Bagee AI is unavailable: "+error.message+". If this is an API configuration issue, the administrator must add the OPENAI_API_KEY Worker secret.")}
   finally{button.disabled=false;button.textContent="SEND";input.focus()}
 }
 function resetStockexAI(){
   aiChatHistory=[];
   const box=$("aiMessages");
-  if(box)box.innerHTML='<div class="ai-message assistant">Hello. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div>';
+  if(box)box.innerHTML=`<div class="ai-message assistant"><span class="ai-avatar">${BAGEE_CAT_SVG}</span><div class="ai-message-body">Hello! I’m Bagee, your black-cat trading assistant. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div></div>`;
   if($("aiPanel"))$("aiPanel").style.display="none";
 }
 function setupStockexAI(){
