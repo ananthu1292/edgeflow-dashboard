@@ -194,13 +194,31 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 .auth-message{min-height:20px;margin-top:12px;color:var(--amber);font-size:11px;overflow-wrap:anywhere}
 .auth-secondary{background:transparent!important}
 #appShell{display:none}
-#adminPanel{display:none;margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#07110a}
 #adminPanel input{background:#020805;color:var(--text);border:1px solid #28633b;border-radius:7px;padding:10px;min-width:220px}
 #adminUsers{margin-top:12px;display:grid;gap:7px}
 .admin-user{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px;border:1px solid #193622;border-radius:8px;font-size:11px}
 .admin-actions{display:flex;gap:6px}
 #logoutButton{margin-left:5px}
-@media(max-width:600px){.auth-card{padding:20px}.admin-user{align-items:flex-start}}
+.timezone-control{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:24px;padding:4px 9px;background:#09130c;color:var(--muted);font-size:10px}
+.timezone-control select{max-width:185px;background:#07110a;color:var(--text);border:1px solid #28633b;border-radius:7px;padding:6px;font-size:10px}
+#adminPage{display:none;width:min(1000px,calc(100% - 32px));margin:30px auto;padding:18px 0 50px}
+#adminPanel{display:block;margin:14px 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#07110a}
+.admin-page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.new-signal-led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#39ff88;box-shadow:0 0 7px #39ff88,0 0 15px #39ff88;vertical-align:middle;margin-right:5px;animation:stockexLed 1s infinite}
+@keyframes stockexLed{0%,100%{opacity:1;box-shadow:0 0 7px #39ff88,0 0 15px #39ff88}50%{opacity:.25;box-shadow:0 0 2px #39ff88}}
+#aiToggle{position:fixed;right:22px;bottom:22px;z-index:50;border-radius:30px;padding:13px 17px;box-shadow:0 8px 30px #0009;background:var(--green);color:#041009;border:0;font-size:11px}
+#aiPanel{display:none;position:fixed;right:22px;bottom:82px;z-index:51;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));border:1px solid #28633b;border-radius:15px;background:#07110a;box-shadow:0 18px 55px #000c;overflow:hidden}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b2112;border-bottom:1px solid var(--line)}
+.ai-head strong{font-size:12px;color:var(--green)}
+.ai-head span{font-size:9px;color:var(--muted)}
+#aiMessages{height:calc(100% - 112px);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.ai-message{max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 11px;border:1px solid #193622;border-radius:10px;font-size:11px;line-height:1.55}
+.ai-message.user{align-self:flex-end;background:#10351e;border-color:#28633b}
+.ai-message.assistant{align-self:flex-start;background:#0b180e}
+.ai-compose{position:absolute;bottom:0;left:0;right:0;display:flex;gap:7px;padding:10px;border-top:1px solid var(--line);background:#050b07}
+.ai-compose input{flex:1;min-width:0;background:#020805;color:var(--text);border:1px solid #28633b;border-radius:8px;padding:10px;font-size:11px}
+.ai-compose button{white-space:nowrap}
+@media(max-width:600px){.auth-card{padding:20px}.admin-user{align-items:flex-start}.header-status{width:100%}.timezone-control{width:100%;justify-content:space-between}.timezone-control select{flex:1;max-width:none}#aiToggle{right:12px;bottom:12px}#aiPanel{right:10px;bottom:70px}}
 
 </style>
 </head>
@@ -235,22 +253,40 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <div class="pill" id="backendStatus">● BACKEND CONNECTING</div>
     <div class="pill" id="tickStatus">TICK STREAM: CONNECTING</div>
     <div class="pill" id="cloudStatus">CLOUD HISTORY: CONNECTING</div>
-    <div class="pill">DUBAI · GST</div>
+    <label class="timezone-control" for="timezoneSelect">MY LOCAL TIME
+      <select id="timezoneSelect" aria-label="Choose your local time zone">
+        <option value="Asia/Dubai">Dubai (UTC+4)</option>
+        <option value="Asia/Manila">Manila, Philippines</option>
+        <option value="Asia/Kolkata">India (Kolkata)</option>
+        <option value="Asia/Singapore">Singapore</option>
+        <option value="Europe/London">London, UK</option>
+        <option value="Europe/Paris">Paris, France</option>
+        <option value="Europe/Berlin">Berlin, Germany</option>
+        <option value="America/New_York">New York, USA</option>
+        <option value="America/Chicago">Chicago, USA</option>
+        <option value="America/Los_Angeles">Los Angeles, USA</option>
+        <option value="America/Toronto">Toronto, Canada</option>
+        <option value="America/Vancouver">Vancouver, Canada</option>
+        <option value="Asia/Riyadh">Riyadh, Saudi Arabia</option>
+        <option value="Africa/Cairo">Cairo, Egypt</option>
+        <option value="Africa/Johannesburg">Johannesburg, South Africa</option>
+        <option value="Asia/Bangkok">Bangkok, Thailand</option>
+        <option value="Asia/Jakarta">Jakarta, Indonesia</option>
+        <option value="Asia/Hong_Kong">Hong Kong</option>
+        <option value="Asia/Tokyo">Tokyo, Japan</option>
+        <option value="Asia/Seoul">Seoul, South Korea</option>
+        <option value="Australia/Sydney">Sydney, Australia</option>
+        <option value="Pacific/Auckland">Auckland, New Zealand</option>
+        <option value="America/Sao_Paulo">São Paulo, Brazil</option>
+      </select>
+    </label>
+    <button id="adminPageButton" type="button" style="display:none">ADMIN PAGE</button>
     <button id="logoutButton" type="button">SIGN OUT</button>
   </div>
 </header>
 
 <main>
-  <section id="adminPanel">
-    <div class="settings-row"><strong>ADMIN · EMAIL ACCESS MANAGEMENT</strong><span class="small-note">Only approved email addresses can use Stockex.</span></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <input id="adminEmailInput" type="email" placeholder="friend@example.com" aria-label="Email address to approve">
-      <button id="adminAddButton" type="button">APPROVE EMAIL</button>
-      <button id="adminReloadButton" type="button">REFRESH LIST</button>
-    </div>
-    <div id="adminMessage" class="auth-message" role="status"></div>
-    <div id="adminUsers"></div>
-  </section>
+
   <div class="topline">
     <div>
       <div class="eyebrow">MARKET OVERVIEW</div>
@@ -267,7 +303,7 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   </div>
 
   <!-- MARKET SESSION COUNTDOWNS -->
-  <div class="section-title"><h2>Global market sessions</h2><span>Live countdown · Dubai time</span></div>
+  <div class="section-title"><h2>Global market sessions</h2><span>Exchange-local session countdown · display times use your selected zone</span></div>
   <div class="grid session-grid" id="sessionGrid">
     <div class="session-card"><div class="session-name">ASIA</div><div class="session-count">--:--:--</div></div>
     <div class="session-card"><div class="session-name">LONDON</div><div class="session-count">--:--:--</div></div>
@@ -291,7 +327,7 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
           <tbody id="signals"><tr><td colspan="8">Waiting for M5 data...</td></tr></tbody>
         </table>
       </div>
-      <div class="small-note">Signals use closed M5 candles only and never change once printed. Rules: EMA 9/21, liquidity sweep, trend line, candle patterns and structure break (score 4 or more of 8). BUY entry uses Ask, SELL entry uses Bid. One trade per instrument at a time. Filters: no entries around high-impact USD news, in dead-volatility markets, or when the spread is wide. The stop moves to break-even after +1R.</div>
+      <div class="small-note">Signals use closed M5 candles only and never change once printed. Rules: EMA 9/21, liquidity sweep, trend line, candle patterns, structure break, FVG retest and M15/H4 confluence (score 4 or more of 11). BUY entry uses Ask, SELL entry uses Bid. One trade per instrument at a time. Filters: no entries around high-impact USD news, in dead-volatility markets, or when the spread is wide. The stop moves to break-even after +1R.</div>
 
       <!-- TECHNICAL PRICE OUTLOOK -->
       <section class="forecast">
@@ -345,12 +381,15 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
           <button class="news-filter" data-impact="MEDIUM">Medium impact</button>
         </div>
       </div>
-      <span class="news-status" id="newsStatus">Connecting to calendar...</span>
+      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+        <button class="news-filter" id="newsRefreshButton" type="button">REFRESH NEWS</button>
+        <span class="news-status" id="newsStatus">Connecting to calendar...</span>
+      </div>
     </div>
     <div id="newsList" class="news-list">
       <div class="news-loading">Loading economic announcements...</div>
     </div>
-    <div class="small-note">Source: Forex Factory weekly calendar feed, relayed through the Stockex Worker. Announcement times are converted to Dubai time. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
+    <div class="small-note">Source: Forex Factory weekly calendar feed, relayed through the Stockex Worker. Announcement times are converted to each customer's selected local time zone. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
   </section>
 
   <div class="section-title"><h2>Performance tracker</h2><span>Dashboard signal history</span></div>
@@ -361,17 +400,6 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <div class="card"><div class="metric-label">SL hits</div><div class="metric" id="slCount">0</div></div>
   </div>
   <div class="small-note" id="performanceNote">Results are estimated from subsequent M5 candles, not actual broker executions.</div>
-
-  <div class="section-title"><h2>Performance by rule</h2><span>Which conditions actually win · closed signals only</span></div>
-  <section class="card">
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Rule / instrument</th><th>Signals</th><th>Wins</th><th>Losses</th><th>Win rate</th></tr></thead>
-        <tbody id="ruleStats"><tr><td colspan="5">No closed signals yet.</td></tr></tbody>
-      </table>
-    </div>
-    <div class="small-note">A signal counts toward every rule that fired on it. Break-even to win about 40% at TP1 = 1.5 × risk. Rules with fewer than 10 signals are marked "too few"; do not judge them yet. Use this table to drop the rules that keep losing.</div>
-  </section>
 
   <!-- EDITABLE ACCOUNT AND LOT SETTINGS -->
   <div class="section-title"><h2>Account & trading settings</h2><span>Editable calculation inputs</span></div>
@@ -454,7 +482,7 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th>Time GST</th><th>Symbol</th><th>Side</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>Result</th></tr></thead>
+        <thead><tr><th>Time (Local)</th><th>Symbol</th><th>Side</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>Result</th></tr></thead>
         <tbody id="history"><tr><td colspan="8">No signals recorded.</td></tr></tbody>
       </table>
     </div>
@@ -498,6 +526,30 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
 
   <footer>STOCKEX BY ANAND · EXNESS READ-ONLY MARKET ANALYSIS · NOT AN EXECUTION TERMINAL</footer>
 </main>
+
+<section id="adminPage">
+  <div class="admin-page-head">
+    <div><div class="eyebrow">STOCKEX ADMINISTRATION</div><h1>Customer Access Management</h1><div class="subtitle">Administrator-only page · access changes are verified by the backend</div></div>
+    <button id="adminBackButton" type="button">BACK TO DASHBOARD</button>
+  </div>
+  <section id="adminPanel">
+    <div class="settings-row"><strong>ADMIN · EMAIL ACCESS MANAGEMENT</strong><span class="small-note">Only approved email addresses can use Stockex.</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="adminEmailInput" type="email" placeholder="friend@example.com" aria-label="Email address to approve">
+      <button id="adminAddButton" type="button">APPROVE EMAIL</button>
+      <button id="adminReloadButton" type="button">REFRESH LIST</button>
+    </div>
+    <div id="adminMessage" class="auth-message" role="status"></div>
+    <div id="adminUsers"></div>
+  </section>
+</section>
+
+<button id="aiToggle" type="button">STOCKEX AI</button>
+<section id="aiPanel" aria-label="Stockex AI trading assistant">
+  <div class="ai-head"><div><strong>STOCKEX AI</strong><br><span>Trading questions only · Read-only assistant</span></div><button id="aiClose" type="button">CLOSE</button></div>
+  <div id="aiMessages"><div class="ai-message assistant">Hello. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div></div>
+  <form class="ai-compose" id="aiForm"><input id="aiInput" maxlength="1200" autocomplete="off" placeholder="Ask a trading question..." aria-label="Trading question"><button id="aiSend" type="submit">SEND</button></form>
+</section>
 
 </div><!-- end appShell -->
 
@@ -548,6 +600,7 @@ const evaluatedCandle={};
 let socket=null,reconnectTimer=null,reconnectDelay=2000,reconnectAttempts=0;
 let refreshBusy=false,lastTick=0,lastApiRequest=0;
 let autoRefreshTimer=null,tickHealthTimer=null,newsRefreshTimer=null,sessionTimer=null;
+let cloudRefreshTimer=null,backendHealthTimer=null,backendHealthBusy=false,backendWasOffline=false;
 
 const $=id=>document.getElementById(id);
 
@@ -564,11 +617,36 @@ function money(value){
   const n=Number(value)||0;
   return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
+let selectedTimeZone="Asia/Dubai";
+function timezoneStorageKey(){return "stockex_timezone_v1_"+(currentStockexUser?.id||"guest")}
+function timezoneName(value=Date.now()){
+  try{return new Intl.DateTimeFormat("en-US",{timeZone:selectedTimeZone,timeZoneName:"short"}).formatToParts(new Date(value)).find(p=>p.type==="timeZoneName")?.value||selectedTimeZone}
+  catch{return "UTC"}
+}
 function gstTime(value=Date.now()){
-  return new Date(value).toLocaleString("en-GB",{
-    timeZone:"Asia/Dubai",day:"2-digit",month:"short",
-    hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
-  });
+  try{return new Date(value).toLocaleString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
+  catch{return new Date(value).toISOString()}
+}
+function loadTimezonePreference(){
+  let saved="Asia/Dubai";
+  try{saved=localStorage.getItem(timezoneStorageKey())||"Asia/Dubai"}catch{}
+  try{new Intl.DateTimeFormat("en-US",{timeZone:saved});selectedTimeZone=saved}catch{selectedTimeZone="Asia/Dubai"}
+  const select=$("timezoneSelect");if(select){
+    if(![...select.options].some(o=>o.value===selectedTimeZone)){const option=document.createElement("option");option.value=selectedTimeZone;option.textContent=selectedTimeZone;select.appendChild(option)}
+    select.value=selectedTimeZone;
+  }
+  updateTimezoneLabel();
+}
+function updateTimezoneLabel(){
+  const select=$("timezoneSelect");if(select){
+    const opt=select.options[select.selectedIndex];select.title="Displayed times use "+(opt?.textContent||selectedTimeZone)+" · "+timezoneName();
+  }
+}
+function changeTimezone(value){
+  try{new Intl.DateTimeFormat("en-US",{timeZone:value})}catch{return}
+  selectedTimeZone=value;
+  try{localStorage.setItem(timezoneStorageKey(),value)}catch{}
+  updateTimezoneLabel();renderSessions();renderSignals();renderHistory();renderNews();
 }
 function setNotice(message){$("notice").textContent=message}
 function setBackend(text,kind="warn"){
@@ -815,11 +893,12 @@ function getDirection(symbol,tf){return analyse(marketData[symbol]?.[tf])?.direc
 
 /* SIGNAL ENGINE: closed M5 candles only (the forming candle is never used, so a printed
    signal never changes). Rules: EMA 9/21, liquidity sweep, trend line, candle patterns,
-   structure break and strong candles. Score of 4 or more out of 8 is required. */
+   structure break, FVG retest and M15/H4 alignment. Score of 4 or more out of 11 is required. */
 function evalSignal(symbol){
   const all=marketData[symbol]?.M5,quote=getQuote(symbol);
   if(!all||all.length<60||!quote)return null;
   const c=all.slice(0,-1),n=c.length;
+  const m15Direction=getDirection(symbol,"M15"),h4Direction=getDirection(symbol,"H4");
   const emaArr=(a,p)=>{const k=2/(p+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)};
   const cl=c.map(x=>x.close),e9=emaArr(cl,9),e21=emaArr(cl,21);
   const tr=c.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):x.high-x.low);
@@ -839,14 +918,17 @@ function evalSignal(symbol){
     if((x.close>x.open&&p.close<p.open&&x.close>=p.open&&x.open<=p.close)||(rg>0&&lw>=2*bd&&uw<=bd))E("bp");
     if((x.close<x.open&&p.close>p.open&&x.close<=p.open&&x.open>=p.close)||(rg>0&&uw>=2*bd&&lw<=bd))E("sp");
     if(x.close>x.open&&bd>1.2*a)E("bd");  if(x.close<x.open&&bd>1.2*a)E("sd");
+    // Detect a three-candle FVG and score a later return into the gap with rejection.
+    if(i>=3&&c[i-3].high<c[i-1].low&&x.low<=c[i-1].low&&x.low>=c[i-3].high&&x.close>c[i-1].low)E("bf");
+    if(i>=3&&c[i-3].low>c[i-1].high&&x.high>=c[i-1].high&&x.high<=c[i-3].low&&x.close<c[i-1].high)E("sf");
     if(pL<lL&&iL>iLp){const v=lL+(lL-pL)/(iL-iLp)*(i-iL);if(x.low<=v+.25*a&&x.close>v)E("bt");if(x.close<v&&p.close>=v)E("st")}
     if(pH>lH&&iH>iHp){const v=lH+(lH-pH)/(iH-iHp)*(i-iH);if(x.high>=v-.25*a&&x.close<v)E("st");if(x.close>v&&p.close<=v)E("bt")}
     const bu=x.close>e21[i]&&e9[i]>e21[i],be=x.close<e21[i]&&e9[i]<e21[i];
-    B=(r("bb")?2:0)+(r("bs")?1:0)+(r("bp")?1:0)+(r("bt")?1:0)+(r("bd")?1:0)+(bu?1:0)+(lH>pH&&lL>pL?1:0);
-    S=(r("sb")?2:0)+(r("ss")?1:0)+(r("sp")?1:0)+(r("st")?1:0)+(r("sd")?1:0)+(be?1:0)+(lH<pH&&lL<pL?1:0);
+    B=(r("bb")?2:0)+(r("bs")?1:0)+(r("bp")?1:0)+(r("bt")?1:0)+(r("bd")?1:0)+(bu?1:0)+(lH>pH&&lL>pL?1:0)+(r("bf")?1:0)+(m15Direction==="BULLISH"?1:0)+(h4Direction==="BULLISH"?1:0);
+    S=(r("sb")?2:0)+(r("ss")?1:0)+(r("sp")?1:0)+(r("st")?1:0)+(r("sd")?1:0)+(be?1:0)+(lH<pH&&lL<pL?1:0)+(r("sf")?1:0)+(m15Direction==="BEARISH"?1:0)+(h4Direction==="BEARISH"?1:0);
     if(i===n-1){
-      tagsB=[r("bb")&&"Structure break",r("bs")&&"Liquidity sweep",r("bp")&&"Candle pattern",r("bt")&&"Trend line",r("bd")&&"Strong candle",bu&&"EMA 9/21 up"].filter(Boolean);
-      tagsS=[r("sb")&&"Structure break",r("ss")&&"Liquidity sweep",r("sp")&&"Candle pattern",r("st")&&"Trend line",r("sd")&&"Strong candle",be&&"EMA 9/21 down"].filter(Boolean);
+      tagsB=[r("bb")&&"Structure break",r("bs")&&"Liquidity sweep",r("bp")&&"Candle pattern",r("bt")&&"Trend line",r("bd")&&"Strong candle",r("bf")&&"Bullish FVG retest",bu&&"EMA 9/21 up",m15Direction==="BULLISH"&&"M15 alignment",h4Direction==="BULLISH"&&"H4 alignment"].filter(Boolean);
+      tagsS=[r("sb")&&"Structure break",r("ss")&&"Liquidity sweep",r("sp")&&"Candle pattern",r("st")&&"Trend line",r("sd")&&"Strong candle",r("sf")&&"Bearish FVG retest",be&&"EMA 9/21 down",m15Direction==="BEARISH"&&"M15 alignment",h4Direction==="BEARISH"&&"H4 alignment"].filter(Boolean);
     }
   }
   if(Math.max(B,S)<4||B===S)return null;
@@ -944,17 +1026,22 @@ function renderSignals(){
   let html="";
   for(const item of SYMBOLS){
     const sym=item.symbol,s=latestSignals[sym];
-    if(!s){html+=`<tr><td>${sym}</td><td class="neutral">NO SIGNAL</td><td colspan="6">Waiting for a closed-candle setup</td></tr>`;continue}
+    if(!s){html+=`<tr><td>${sym}</td><td class="neutral">NO SIGNAL</td><td colspan="6">WAIT FOR NEW SIGNAL · Monitoring closed M5 candles</td></tr>`;continue}
     const dir=s.side==="BUY"?1:-1,pip=PIP_SIZE[sym]||1,q=getQuote(sym);
     const exitPx=q?(s.side==="BUY"?q.bid:q.ask):null,floating=exitPx===null?null:(exitPx-s.entry)*dir/pip;
     const tp1p=Math.abs(s.tp1-s.entry)/pip,tp2p=Math.abs(s.tp2-s.entry)/pip,slp=Math.abs(s.entry-s.stop)/pip;
     let status,cls;
-    if(s.outcome==="OPEN"){status=(s.tp1Hit?"TP1 HIT · 50% SECURED · ":"")+"OPEN"+(floating===null?"":" · "+(floating>=0?"+":"")+fmt(floating,1)+" pips");cls="neutral"}
+    if(s.outcome==="OPEN"){
+      const isNew=Number(s.newUntil||0)>Date.now();
+      status=(isNew?"<span class=\"new-signal-led\"></span>NEW SIGNAL":"ONGOING TRADE · WAIT FOR NEW SIGNAL")+
+        (s.tp1Hit?" · TP1 HIT · 50% SECURED":"")+(floating===null?"":" · "+(floating>=0?"+":"")+fmt(floating,1)+" pips");
+      cls=isNew?"bull":"neutral";
+    }
     else if(s.outcome==="BE"){status=s.tp1Hit?"BE STOP · TP1 PARTIAL SECURED":"BREAK-EVEN · 0 pips";cls="neutral"}
     else if(s.outcome==="SL"){status="SL HIT · -"+fmt(slp,1)+" pips";cls="bear"}
     else{status=s.outcome+" HIT · +"+fmt(s.outcome==="TP2"?tp2p:tp1p,1)+" pips";cls="bull"}
     html+=`<tr title="${safe((s.reasons||[]).join(", "))}"><td>${sym}</td>
-      <td><span class="side ${s.side.toLowerCase()}">${s.side}</span><div class="quote">${gstTime(s.time)}${s.score?" · score "+s.score+"/8":""}</div></td>
+      <td><span class="side ${s.side.toLowerCase()}">${s.side}</span><div class="quote">${gstTime(s.time)}${s.score?" · score "+s.score+"/11":""}</div></td>
       <td>${fmt(s.entry)}</td><td>${fmt(s.stop)}</td><td>${fmt(s.tp1)}</td><td>${fmt(s.tp2)}</td>
       <td>TP1 ${fmt(tp1p,1)} · TP2 ${fmt(tp2p,1)} · SL ${fmt(slp,1)}</td><td class="${cls}">${status}</td></tr>`;
   }
@@ -1063,6 +1150,7 @@ const SESSIONS=[
 ];
 function renderSessions(){
   const now=new Date();
+  updateTimezoneLabel();
   $("sessionGrid").innerHTML=SESSIONS.map(s=>{
     const info=getSessionInfo(s,now);
     return `<div class="session-card ${info.active?"active-session":""}">
@@ -1070,7 +1158,7 @@ function renderSessions(){
       <div class="session-time">${s.label}</div>
       <div class="session-count">${info.countdown}</div>
       <div class="session-caption">${info.caption}</div>
-      <div class="session-caption">Dubai: ${gstTime(info.target.getTime()).replace(/:\d\d$/,"")}</div>
+      <div class="session-caption">Your local time: ${gstTime(info.target.getTime()).replace(/:\d\d(?=,)/,"")} ${timezoneName(info.target.getTime())}</div>
     </div>`;
   }).join("");
 }
@@ -1126,7 +1214,7 @@ async function loadNews(){
   }catch(error){
     console.error("Economic calendar error:",error);
     $("newsStatus").textContent="Calendar feed unavailable";
-    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)}. Make sure the /api/news route is deployed on the Worker. No sample announcements are being shown.</div>`;
+    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)}. Check that the updated backend Worker with the authenticated /api/news proxy is deployed and that the calendar provider is responding. No sample announcements are being shown.</div>`;
   }
 }
 function renderNews(){
@@ -1139,11 +1227,11 @@ function renderNews(){
   }
   $("newsList").innerHTML=upcoming.map(e=>{
     const date=new Date(e.time);
-    const dateText=date.toLocaleDateString("en-GB",{timeZone:"Asia/Dubai",day:"2-digit",month:"short",year:"numeric"});
-    const timeText=date.toLocaleTimeString("en-GB",{timeZone:"Asia/Dubai",hour:"2-digit",minute:"2-digit",hour12:false});
+    const dateText=date.toLocaleDateString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short",year:"numeric"});
+    const timeText=date.toLocaleTimeString("en-GB",{timeZone:selectedTimeZone,hour:"2-digit",minute:"2-digit",hour12:false});
     const state=e.time<now?"RELEASED":e.time-now<60*60*1000?"UPCOMING SOON":"UPCOMING";
     return `<div class="news-item">
-      <div class="news-date">${dateText}<small>${timeText} GST</small></div>
+      <div class="news-date">${dateText}<small>${timeText} ${timezoneName(e.time)}</small></div>
       <div><div class="news-title">${safe(e.title)}</div>
         <div class="news-meta">${safe(e.currency)} · ${state}</div>
         <div class="news-value">Actual: <b>${safe(e.actual||"—")}</b> &nbsp; Forecast: <b>${safe(e.forecast||"—")}</b> &nbsp; Previous: <b>${safe(e.previous||"—")}</b></div>
@@ -1153,6 +1241,11 @@ function renderNews(){
   }).join("");
 }
 function setupNewsFilters(){
+  const refreshButton=$("newsRefreshButton");
+  if(refreshButton&&!refreshButton.dataset.bound){
+    refreshButton.dataset.bound="1";
+    refreshButton.addEventListener("click",()=>loadNews());
+  }
   document.querySelectorAll("[data-impact]").forEach(button=>{
     button.addEventListener("click",()=>{
       newsFilter=button.dataset.impact;
@@ -1262,7 +1355,7 @@ function csvCell(value){
   return '"'+text.replace(/"/g,'""')+'"';
 }
 function exportCsv(){
-  const header=["time_gst","id","symbol","side","entry","stop","tp1","tp1_hit","tp2","result","exit_price","closed_at","score","reasons"];
+  const header=["time_local","id","symbol","side","entry","stop","tp1","tp1_hit","tp2","result","exit_price","closed_at","score","reasons"];
   const rows=history.slice().sort((a,b)=>a.time-b.time).map(s=>
     [gstTime(s.time),tradeKey(s),s.symbol,s.side,s.entry,s.stop,s.tp1,Boolean(s.tp1Hit),s.tp2,s.outcome,s.exitPrice??"",s.closedAt?gstTime(s.closedAt):"",s.score??"",(s.reasons||[]).join(" + ")]);
   const csv=[header,...rows].map(r=>r.map(csvCell).join(",")).join("\n");
@@ -1274,7 +1367,7 @@ function recordSignal(signal){
   const bucket=Math.floor(signal.time/M5_MS),key=signal.symbol+"_"+signal.side;
   if(lastSignalBucket[key]===bucket)return;
   lastSignalBucket[key]=bucket;
-  history.push({...signal,id:key+"_"+signal.time});
+  history.push({...signal,id:key+"_"+signal.time,newUntil:Date.now()+90000});
   while(history.length>MAX_HISTORY)history.shift();
   saveHistory();renderHistory();renderPerformance();
 }
@@ -1387,21 +1480,6 @@ function renderPnL(){
     </div>`;
   }).join("");
 }
-function renderRuleStats(){
-  const rows={};
-  const add=(key,win)=>{const r=rows[key]||(rows[key]={n:0,w:0});r.n++;if(win)r.w++};
-  for(const s of history){
-    if(s.outcome==="OPEN"||s.outcome==="BE")continue;
-    const win=s.outcome==="TP1"||s.outcome==="TP2";
-    add("INSTRUMENT · "+s.symbol,win);
-    for(const tag of new Set((s.reasons||[]).map(t=>t.startsWith("EMA")?"EMA 9/21 alignment":t)))add("RULE · "+tag,win);
-  }
-  const keys=Object.keys(rows).sort();
-  $("ruleStats").innerHTML=keys.length?keys.map(k=>{
-    const r=rows[k],pct=r.w/r.n*100,cls=r.n<10?"neutral":pct>=40?"bull":"bear";
-    return `<tr><td>${safe(k)}</td><td>${r.n}</td><td>${r.w}</td><td>${r.n-r.w}</td><td class="${cls}">${pct.toFixed(0)}%${r.n<10?" · too few":""}</td></tr>`;
-  }).join(""):"<tr><td colspan='5'>No closed signals with recorded reasons yet.</td></tr>";
-}
 function renderPerformance(){
   const tp=history.filter(s=>s.outcome==="TP1"||s.outcome==="TP2").length;
   const sl=history.filter(s=>s.outcome==="SL").length,closed=tp+sl;
@@ -1409,7 +1487,6 @@ function renderPerformance(){
   $("winRate").textContent=closed?(tp/closed*100).toFixed(1)+"%":"—";
   const openCount=history.filter(s=>s.outcome==="OPEN").length,beCount=history.filter(s=>s.outcome==="BE").length;
   $("performanceNote").textContent="Open: "+openCount+" · Closed (TP or SL): "+closed+" · Break-even scratches: "+beCount+" (not counted in win rate) · Simulated candle-based outcomes, not actual broker trades.";
-  renderRuleStats();
   renderPnL();
 }
 
@@ -1625,9 +1702,10 @@ async function validateStockexAccess(session){
         return false;
       }
       currentStockexUser=data.user;
+      loadTimezonePreference();
       showDashboard();
-      $("adminPanel").style.display=currentStockexUser.role==="admin"?"block":"none";
-      if(currentStockexUser.role==="admin")loadAdminUsers();
+      $("adminPageButton").style.display=currentStockexUser.role==="admin"?"inline-block":"none";
+      $("adminPage").style.display="none";$("main").style.display="block";
       if(!stockexStarted){stockexStarted=true;await start()}
       else if(!socket||socket.readyState===WebSocket.CLOSED){tickReconnectEnabled=true;connectTicks()}
       return true;
@@ -1671,11 +1749,14 @@ async function approveUser(){
   catch(error){$("adminMessage").textContent=error.message}
 }
 function stopDashboard(){
+  resetStockexAI();
   tickReconnectEnabled=false;tickConnecting=false;
   clearTimeout(reconnectTimer);reconnectTimer=null;
   if(socket){const old=socket;socket=null;old.onclose=null;old.close()}
   clearInterval(autoRefreshTimer);clearInterval(tickHealthTimer);clearInterval(newsRefreshTimer);clearInterval(sessionTimer);
-  autoRefreshTimer=tickHealthTimer=newsRefreshTimer=sessionTimer=null;
+  clearInterval(cloudRefreshTimer);clearInterval(backendHealthTimer);
+  autoRefreshTimer=tickHealthTimer=newsRefreshTimer=sessionTimer=cloudRefreshTimer=backendHealthTimer=null;
+  backendHealthBusy=false;
   clearTimeout(cloud.pushTimer);
 }
 function setupAuthentication(){
@@ -1687,6 +1768,14 @@ function setupAuthentication(){
   });
   $("adminAddButton").addEventListener("click",approveUser);
   $("adminReloadButton").addEventListener("click",loadAdminUsers);
+  $("adminPageButton").addEventListener("click",()=>{
+    if(currentStockexUser?.role!=="admin")return;
+    $("main").style.display="none";$("adminPage").style.display="block";loadAdminUsers();
+  });
+  $("adminBackButton").addEventListener("click",()=>{
+    $("adminPage").style.display="none";$("main").style.display="block";
+  });
+  $("timezoneSelect").addEventListener("change",event=>changeTimezone(event.target.value));
   supabaseClient.auth.onAuthStateChange((event,session)=>{
     if(event==="SIGNED_OUT"){stopDashboard();currentStockexUser=null;stockexStarted=false;showLogin()}
     else if(session&&(event==="SIGNED_IN"||event==="INITIAL_SESSION"))setTimeout(()=>validateStockexAccess(session),0);
@@ -1697,10 +1786,56 @@ function setupAuthentication(){
 }
 async function initializeAuthentication(){
   setupAuthentication();
+  setupStockexAI();
   showLogin();
   const {data,error}=await supabaseClient.auth.getSession();
   if(error){showLogin("Could not read login session: "+error.message);return}
   if(data.session)await validateStockexAccess(data.session);
+}
+
+
+/* STOCKEX AI · authenticated, trading-only, read-only assistant */
+let aiChatHistory=[];
+function appendAIMessage(role,content){
+  const box=$("aiMessages"),node=document.createElement("div");
+  node.className="ai-message "+(role==="user"?"user":"assistant");
+  node.textContent=String(content||"");box.appendChild(node);box.scrollTop=box.scrollHeight;
+}
+function dashboardAIContext(){
+  const context={instruments:{},signals:{},timeframes:{}};
+  for(const item of SYMBOLS){
+    const sym=item.symbol,q=getQuote(sym),s=latestSignals[sym];
+    context.instruments[sym]=q?{bid:q.bid,ask:q.ask,mid:q.mid,source:q.source}:null;
+    context.signals[sym]=s?{side:s.side,entry:s.entry,stop:s.stop,tp1:s.tp1,tp2:s.tp2,outcome:s.outcome,score:s.score,reasons:s.reasons,tp1Hit:Boolean(s.tp1Hit)}:null;
+    context.timeframes[sym]={};
+    for(const tf of TIMEFRAMES)context.timeframes[sym][tf.key]=getDirection(sym,tf.key);
+  }
+  return context;
+}
+async function sendAIMessage(event){
+  event?.preventDefault();
+  const input=$("aiInput"),button=$("aiSend"),message=input.value.trim();
+  if(!message)return;
+  input.value="";appendAIMessage("user",message);aiChatHistory.push({role:"user",content:message});
+  button.disabled=true;button.textContent="...";
+  const pending=document.createElement("div");pending.className="ai-message assistant";pending.textContent="Analysing trading question...";$("aiMessages").appendChild(pending);
+  try{
+    const data=await apiAuthFetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:aiChatHistory.slice(0,-1).slice(-8),context:dashboardAIContext()})});
+    pending.remove();const reply=data.reply||"No response was returned.";appendAIMessage("assistant",reply);aiChatHistory.push({role:"assistant",content:reply});aiChatHistory=aiChatHistory.slice(-8);
+  }catch(error){pending.remove();appendAIMessage("assistant","Stockex AI is unavailable: "+error.message+". If this is an API configuration issue, the administrator must add the OPENAI_API_KEY Worker secret.")}
+  finally{button.disabled=false;button.textContent="SEND";input.focus()}
+}
+function resetStockexAI(){
+  aiChatHistory=[];
+  const box=$("aiMessages");
+  if(box)box.innerHTML='<div class="ai-message assistant">Hello. Ask me about XAUUSD, BTCUSD, USTEC, market structure, SMC, FVG, AMD, signals or risk calculations. I can explain your dashboard data, but I cannot execute trades.</div>';
+  if($("aiPanel"))$("aiPanel").style.display="none";
+}
+function setupStockexAI(){
+  $("aiToggle").addEventListener("click",()=>{$("aiPanel").style.display=$("aiPanel").style.display==="block"?"none":"block";$("aiInput").focus()});
+  $("aiClose").addEventListener("click",()=>$("aiPanel").style.display="none");
+  $("aiForm").addEventListener("submit",sendAIMessage);
+  $("aiInput").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendAIMessage(event)}});
 }
 
 /* STARTUP */
@@ -1711,7 +1846,9 @@ async function start(){
 
   loadAccountSettings();setupAccountSettings();
   loadHistory();renderHistory();renderPerformance();
-  await pullTrades();setInterval(pullTrades,60000);
+  await pullTrades();
+  if(cloudRefreshTimer)clearInterval(cloudRefreshTimer);
+  cloudRefreshTimer=setInterval(()=>{if(currentStockexUser)pullTrades()},60000);
   if(!dashboardHandlersReady){
     $("exportCsv").addEventListener("click",exportCsv);
     setupChartSelectors();setupNewsFilters();
@@ -1742,8 +1879,26 @@ async function start(){
 
   if(tickHealthTimer)clearInterval(tickHealthTimer);
   tickHealthTimer=setInterval(()=>{
-    if(lastTick&&Date.now()-lastTick>20000)setTick("TICK STREAM: NO RECENT DATA","warn");
+    if(lastTick&&Date.now()-lastTick>20000&&socket?.readyState!==WebSocket.OPEN)setTick("TICK STREAM: WAITING FOR MARKET DATA","warn");
   },5000);
+  backendWasOffline=false;
+  backendHealthTimer=setInterval(async()=>{
+    if(backendHealthBusy||!currentStockexUser)return;
+    backendHealthBusy=true;
+    try{
+      await checkBackend(1);
+      if(backendWasOffline){
+        backendWasOffline=false;
+        setNotice("Backend restored. Reloading live market data...");
+        if(!refreshBusy)await refreshMarketData();
+        if(!socket||socket.readyState===WebSocket.CLOSED)connectTicks();
+      }
+    }catch(error){
+      backendWasOffline=true;
+      setBackend("BACKEND OFFLINE · AUTO RETRY","bad");
+      $("diagnostics").textContent="Backend health check failed. Stockex will retry automatically: "+error.message;
+    }finally{backendHealthBusy=false}
+  },20000);
 }
 document.addEventListener("DOMContentLoaded",initializeAuthentication);
 </script>
