@@ -410,13 +410,6 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <div class="small-note">Source: ShowMyTrades free economic calendar, relayed through the Stockex Worker. Credit: Economic calendar by ShowMyTrades. Announcement times are converted to each customer's selected local time zone. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
   </section>
 
-  <div class="section-title"><h2>Market headlines</h2><span id="headlinesUpdated">Waiting for headlines</span></div>
-  <section class="card">
-    <div class="news-toolbar"><span class="news-status" id="headlinesStatus">Connecting to market headlines...</span><button class="news-filter" id="headlinesRefreshButton" type="button">REFRESH HEADLINES</button></div>
-    <div id="headlinesList" class="news-list"><div class="news-loading">Loading genuine market reports...</div></div>
-    <div class="small-note">Source: Indy Finance market reports. Headlines are informational summaries, not real-time exchange announcements. Verify important developments with the original publisher.</div>
-  </section>
-
   <div class="section-title"><h2>Performance tracker</h2><span>Dashboard signal history</span></div>
   <div class="grid metric-grid">
     <div class="card"><div class="metric-label">Signals</div><div class="metric" id="totalSignals">0</div></div>
@@ -547,6 +540,14 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
         <canvas id="canvas-USTEC"></canvas><div class="chart-legend">Green: bullish · Red: bearish · M5 candles</div>
       </div>
     </div>
+  </section>
+
+  <!-- MARKET HEADLINES · MOVED BELOW LIVE TICK CHARTS -->
+  <div class="section-title"><h2>Market headlines</h2><span id="headlinesUpdated">Waiting for headlines</span></div>
+  <section class="card">
+    <div class="news-toolbar"><span class="news-status" id="headlinesStatus">Connecting to market headlines...</span><button class="news-filter" id="headlinesRefreshButton" type="button">REFRESH HEADLINES</button></div>
+    <div id="headlinesList" class="news-list"><div class="news-loading">Loading genuine market reports...</div></div>
+    <div class="small-note">Source: Indy Finance market reports. Headlines are informational summaries, not real-time exchange announcements. Verify important developments with the original publisher.</div>
   </section>
 
   <footer>STOCKEX BY ANAND · EXNESS READ-ONLY MARKET ANALYSIS · NOT AN EXECUTION TERMINAL</footer>
