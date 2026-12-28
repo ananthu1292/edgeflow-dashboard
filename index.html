@@ -120,21 +120,30 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 /* ECONOMIC NEWS */
 .news-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.news-filters{display:flex;gap:7px;flex-wrap:wrap}
+.news-flash-heading{font-size:10px;font-weight:950;letter-spacing:.8px;color:var(--green)}
+.news-flash-subtitle{font-size:9px;color:var(--muted);margin-top:4px}
 .news-filter.active{background:var(--green);color:#041009;border-color:var(--green)}
-.news-list{display:grid;gap:8px}
-.news-item{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px;border:1px solid #193622;border-radius:9px;background:#050b07}
-.news-date{font-size:10px;color:var(--text);font-weight:800}
-.news-date small{display:block;font-size:9px;color:var(--muted);font-weight:500}
+.news-list{display:grid;gap:7px}
+.news-table{width:100%;border-collapse:collapse;font-size:10px}
+.news-table th{text-align:left;color:var(--muted);font-size:8px;letter-spacing:.6px;padding:8px 7px;border-bottom:1px solid #24432d}
+.news-table td{padding:9px 7px;border-bottom:1px solid #14251a;vertical-align:middle}
+.news-table tr:last-child td{border-bottom:0}
+.news-time{white-space:nowrap;color:var(--text);font-weight:800}
+.news-time small{display:block;color:var(--muted);font-size:8px;font-weight:500;margin-top:3px}
 .news-title{font-size:10px;font-weight:800;overflow-wrap:anywhere}
-.news-meta{font-size:9px;color:var(--muted);margin-top:4px}
+.news-meta{font-size:8px;color:var(--muted);margin-top:3px}
 .impact{font-size:8px;font-weight:900;padding:4px 7px;border-radius:20px;white-space:nowrap}
 .impact.high{background:#421c26;color:var(--red)}
 .impact.medium{background:#3c3016;color:var(--amber)}
 .news-status{font-size:9px;color:var(--muted)}
-.news-value{font-size:9px;color:var(--muted);margin-top:4px}
-.news-value b{color:var(--text)}
+.news-remarks{font-size:9px;line-height:1.45;min-width:180px}
+.news-remarks strong{display:block;font-size:9px;margin-bottom:2px}
+.news-remarks .bullish{color:var(--green)}
+.news-remarks .bearish{color:var(--red)}
+.news-remarks .neutral{color:var(--amber)}
+.news-remarks small{display:block;color:var(--muted);font-size:8px;margin-top:2px}
 .news-loading{padding:20px;text-align:center;color:var(--muted);font-size:10px}
+.headline-item{padding:12px;border:1px solid #193622;border-radius:9px;background:#050b07}.headline-title{font-size:11px;font-weight:800;line-height:1.45}.headline-summary{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}.headline-meta{font-size:9px;color:var(--muted);margin-top:7px}.headline-item a{color:inherit;text-decoration:none}.headline-item a:hover{color:var(--green)}
 
 /* ACCOUNT SETTINGS */
 .account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -177,8 +186,14 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   .forecast-item strong{font-size:11px}
   .account-grid,.pnl-grid,.pnl-instruments,.pip-settings{grid-template-columns:1fr}
   .chart-card canvas{height:220px}
-  .news-item{grid-template-columns:80px minmax(0,1fr);gap:8px}
-  .news-item .impact{grid-column:2;justify-self:start}
+  .news-table,.news-table tbody,.news-table tr,.news-table td{display:block;width:100%}
+  .news-table thead{display:none}
+  .news-table tr{padding:9px 0;border-bottom:1px solid #193622}
+  .news-table td{padding:4px 2px;border:0}
+  .news-table td:first-child{display:inline-block;width:auto;margin-right:8px}
+  .news-table td:nth-child(2){display:inline-block;width:auto}
+  .news-table td:nth-child(3){display:inline-block;width:auto}
+  .news-remarks{min-width:0;margin-top:5px}
   .session-count{font-size:21px}
 }
 
@@ -381,11 +396,8 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
   <section class="card">
     <div class="news-toolbar">
       <div>
-        <div class="news-filters">
-          <button class="news-filter active" data-impact="ALL">All</button>
-          <button class="news-filter" data-impact="HIGH">High impact</button>
-          <button class="news-filter" data-impact="MEDIUM">Medium impact</button>
-        </div>
+        <div class="news-flash-heading">HIGH & MEDIUM IMPACT FLASHES</div>
+        <div class="news-flash-subtitle">Upcoming 24 hours · Maximum 8 events</div>
       </div>
       <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
         <button class="news-filter" id="newsRefreshButton" type="button">REFRESH NEWS</button>
@@ -395,7 +407,14 @@ footer{text-align:center;color:#617669;font-size:9px;margin-top:30px}
     <div id="newsList" class="news-list">
       <div class="news-loading">Loading economic announcements...</div>
     </div>
-    <div class="small-note">Source: Forex Factory weekly calendar feed, relayed through the Stockex Worker. Announcement times are converted to each customer's selected local time zone. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
+    <div class="small-note">Source: ShowMyTrades free economic calendar, relayed through the Stockex Worker. Credit: Economic calendar by ShowMyTrades. Announcement times are converted to each customer's selected local time zone. Calendar availability and event times depend on the external provider. Check the original calendar before trading.</div>
+  </section>
+
+  <div class="section-title"><h2>Market headlines</h2><span id="headlinesUpdated">Waiting for headlines</span></div>
+  <section class="card">
+    <div class="news-toolbar"><span class="news-status" id="headlinesStatus">Connecting to market headlines...</span><button class="news-filter" id="headlinesRefreshButton" type="button">REFRESH HEADLINES</button></div>
+    <div id="headlinesList" class="news-list"><div class="news-loading">Loading genuine market reports...</div></div>
+    <div class="small-note">Source: Indy Finance market reports. Headlines are informational summaries, not real-time exchange announcements. Verify important developments with the original publisher.</div>
   </section>
 
   <div class="section-title"><h2>Performance tracker</h2><span>Dashboard signal history</span></div>
@@ -1220,7 +1239,7 @@ function renderSessions(){
   }).join("");
 }
 
-/* ECONOMIC NEWS FEED (Worker first, direct request as a fallback) */
+/* ECONOMIC NEWS FEED (authenticated Stockex Worker proxy) */
 function eventTime(event){
   const raw=event.date??event.datetime??event.timestamp??event.dateTimeUtc??event.time;
   if(typeof raw==="number")return raw<1e12?raw*1000:raw;
@@ -1239,7 +1258,8 @@ function normalizeNewsEvent(event){
   return {
     time,title:event.title??event.event??event.name??"Economic announcement",
     currency:event.country??event.currency??event.currencyCode??"",
-    impact,forecast:event.forecast??"",previous:event.previous??"",actual:event.actual??""
+    impact,forecast:event.forecast??"",previous:event.previous??"",actual:event.actual??"",
+    status:event.status??"scheduled"
   };
 }
 async function fetchCalendar(){
@@ -1275,12 +1295,12 @@ async function fetchCalendar(){
   return payload;
 }
 async function loadNews(){
-  $("newsStatus").textContent="Fetching calendar...";
+  $("newsStatus").textContent="Fetching high / medium impact flashes...";
   try{
     const data=await fetchCalendar();
     newsEvents=data.map(normalizeNewsEvent).filter(Boolean).sort((a,b)=>a.time-b.time);
     $("newsUpdated").textContent="Updated "+gstTime();
-    $("newsStatus").textContent=newsEvents.length+" high / medium events received";
+    $("newsStatus").textContent=newsEvents.length+" high / medium events · showing next 24h";
     renderNews();
   }catch(error){
     console.error("Economic calendar error:",error);
@@ -1288,28 +1308,51 @@ async function loadNews(){
     $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)} No sample announcements are being shown.</div>`;
   }
 }
+function newsNumber(value){
+  if(value===null||value===undefined||value==="")return NaN;
+  const cleaned=String(value).replace(/,/g,"").replace(/[^0-9.+-]/g,"");
+  return cleaned?Number(cleaned):NaN;
+}
+function newsDirectionalRemark(e){
+  const currency=String(e.currency||"").toUpperCase();
+  const title=String(e.title||"").toLowerCase();
+  const actual=newsNumber(e.actual),forecast=newsNumber(e.forecast);
+  if(!Number.isFinite(actual)||!Number.isFinite(forecast)){
+    return {tone:"neutral",label:"DIRECTION PENDING",detail:"Awaiting actual vs forecast. Volatility is possible; directional bias is not confirmed."};
+  }
+  if(Math.abs(actual-forecast)<1e-9){
+    return {tone:"neutral",label:"IN LINE WITH FORECAST",detail:"No clear data surprise. Wait for price action and yields to confirm."};
+  }
+  const weakerMetric=/unemployment|jobless claims|initial claims|continuing claims|claimant count/.test(title);
+  const higherIsStronger=!weakerMetric;
+  const currencyBullish=(actual>forecast)===higherIsStronger;
+  const direction=currencyBullish?"BULLISH":"BEARISH";
+  let detail=`${currency||"Currency"} ${direction.toLowerCase()} bias: actual ${actual>forecast?"above":"below"} forecast.`;
+  if(currency==="USD")detail+=currencyBullish?" May pressure XAUUSD / BTCUSD / USTEC.":" May support XAUUSD / BTCUSD / USTEC.";
+  else detail+=currencyBullish?" May support this currency versus USD.":" May weaken this currency versus USD.";
+  return {tone:currencyBullish?"bullish":"bearish",label:`${currency||"CURRENCY"} ${direction} BIAS`,detail};
+}
 function renderNews(){
   const now=Date.now();
-  const filtered=newsEvents.filter(e=>e.time>now-12*60*60*1000&&(newsFilter==="ALL"||e.impact===newsFilter));
-  const upcoming=filtered.slice(0,30);
+  const filtered=newsEvents.filter(e=>e.time>=now-2*60*60*1000&&e.time<=now+24*60*60*1000);
+  const upcoming=filtered.slice(0,8);
   if(!upcoming.length){
-    $("newsList").innerHTML="<div class='news-loading'>No matching high / medium impact events found in the current weekly calendar.</div>";
+    $("newsList").innerHTML="<div class='news-loading'>No high or medium impact events in the next 24 hours. The panel will update when the feed refreshes.</div>";
     return;
   }
-  $("newsList").innerHTML=upcoming.map(e=>{
+  $("newsList").innerHTML=`<table class="news-table"><thead><tr><th>LOCAL TIME</th><th>ECONOMIC EVENT</th><th>IMPACT</th><th>REMARKS · DIRECTIONAL BIAS</th></tr></thead><tbody>${upcoming.map(e=>{
     const date=new Date(e.time);
-    const dateText=date.toLocaleDateString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short",year:"numeric"});
+    const dateText=date.toLocaleDateString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short"});
     const timeText=date.toLocaleTimeString("en-GB",{timeZone:selectedTimeZone,hour:"2-digit",minute:"2-digit",hour12:false});
-    const state=e.time<now?"RELEASED":e.time-now<60*60*1000?"UPCOMING SOON":"UPCOMING";
-    return `<div class="news-item">
-      <div class="news-date">${dateText}<small>${timeText} ${timezoneName(e.time)}</small></div>
-      <div><div class="news-title">${safe(e.title)}</div>
-        <div class="news-meta">${safe(e.currency)} · ${state}</div>
-        <div class="news-value">Actual: <b>${safe(e.actual||"—")}</b> &nbsp; Forecast: <b>${safe(e.forecast||"—")}</b> &nbsp; Previous: <b>${safe(e.previous||"—")}</b></div>
-      </div>
-      <span class="impact ${e.impact.toLowerCase()}">${e.impact}</span>
-    </div>`;
-  }).join("");
+    const state=e.time<now?"RELEASED":e.time-now<60*60*1000?"DUE SOON":"UPCOMING";
+    const remark=newsDirectionalRemark(e);
+    return `<tr>
+      <td class="news-time">${dateText}<small>${timeText} ${safe(timezoneName(e.time))} · ${state}</small></td>
+      <td><div class="news-title">${safe(e.title)}</div><div class="news-meta">${safe(e.currency)} · Actual ${safe(e.actual||"—")} / Forecast ${safe(e.forecast||"—")}</div></td>
+      <td><span class="impact ${e.impact.toLowerCase()}">${e.impact}</span></td>
+      <td><div class="news-remarks"><strong class="${remark.tone}">${safe(remark.label)}</strong>${safe(remark.detail)}<small>Conditional macro bias, not a statistically verified probability or trading signal.</small></div></td>
+    </tr>`;
+  }).join("")}</tbody></table>`;
 }
 function setupNewsFilters(){
   const refreshButton=$("newsRefreshButton");
@@ -1317,13 +1360,48 @@ function setupNewsFilters(){
     refreshButton.dataset.bound="1";
     refreshButton.addEventListener("click",()=>loadNews());
   }
-  document.querySelectorAll("[data-impact]").forEach(button=>{
-    button.addEventListener("click",()=>{
-      newsFilter=button.dataset.impact;
-      document.querySelectorAll("[data-impact]").forEach(b=>b.classList.toggle("active",b===button));
-      renderNews();
-    });
-  });
+  const headlinesButton=$("headlinesRefreshButton");
+  if(headlinesButton&&!headlinesButton.dataset.bound){headlinesButton.dataset.bound="1";headlinesButton.addEventListener("click",loadMarketHeadlines);}
+}
+
+let marketHeadlines=[];
+async function fetchMarketHeadlines(){
+  const {data,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw new Error("Could not verify login session: "+sessionError.message);
+  const token=data?.session?.access_token;
+  if(!token)throw new Error("Your login session has expired. Please sign in again.");
+  const response=await fetch(API_BASE+"/api/news/headlines",{method:"GET",cache:"no-store",headers:{"Accept":"application/json","Authorization":"Bearer "+token}});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.message||("HTTP "+response.status));
+  if(!Array.isArray(payload.data))throw new Error("Unexpected market headlines format.");
+  return payload;
+}
+function renderMarketHeadlines(){
+  const list=$("headlinesList");if(!list)return;
+  if(!marketHeadlines.length){list.innerHTML="<div class='news-loading'>No market reports were returned by the provider.</div>";return;}
+  list.innerHTML=marketHeadlines.slice(0,20).map(item=>{
+    const title=safe(item.title||"Market report");
+    const summary=safe(item.summary||item.subtitle||"");
+    const published=item.published_at?new Date(item.published_at):null;
+    const when=published&&!Number.isNaN(published.getTime())?published.toLocaleString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Time unavailable";
+    const direction=String(item.market_direction||"neutral").toUpperCase();
+    const tags=Array.isArray(item.symbols)?item.symbols.slice(0,5).join(", "):"Markets";
+    const url=typeof item.url==="string"&&/^https:\/\//i.test(item.url)?item.url:"";
+    return `<article class="headline-item"><div class="headline-title">${url?`<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${title}</a>`:title}</div>${summary?`<div class="headline-summary">${summary}</div>`:""}<div class="headline-meta">${safe(tags)} · ${safe(direction)} · ${safe(when)} · Indy Finance</div></article>`;
+  }).join("");
+}
+async function loadMarketHeadlines(){
+  const status=$("headlinesStatus");if(status)status.textContent="Fetching market headlines...";
+  try{
+    const payload=await fetchMarketHeadlines();marketHeadlines=payload.data;
+    if(status)status.textContent=(payload.cached?"Cached · ":"Live · ")+marketHeadlines.length+" reports · Indy Finance";
+    const updated=$("headlinesUpdated");if(updated)updated.textContent="Updated "+gstTime();
+    renderMarketHeadlines();
+  }catch(error){
+    console.error("Market headlines error:",error);
+    if(status)status.textContent="Headlines unavailable";
+    const list=$("headlinesList");if(list)list.innerHTML=`<div class="news-loading error">Could not load market headlines: ${safe(error.message)}. No sample headlines are shown.</div>`;
+  }
 }
 
 /* HISTORY */
@@ -1905,7 +1983,7 @@ async function sendAIMessage(event){
   try{
     const data=await apiAuthFetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:aiChatHistory.slice(0,-1).slice(-8),context:dashboardAIContext()})});
     pending.remove();const reply=data.reply||"No response was returned.";appendAIMessage("assistant",reply);aiChatHistory.push({role:"assistant",content:reply});aiChatHistory=aiChatHistory.slice(-8);
-  }catch(error){pending.remove();appendAIMessage("assistant","Bagee AI is unavailable: "+error.message+". If this is an API configuration issue, the administrator must add the OPENAI_API_KEY Worker secret.")}
+  }catch(error){pending.remove();appendAIMessage("assistant","Bagee AI is unavailable: "+error.message+". This version uses Cloudflare Workers AI; the backend needs the Workers AI binding named AI. No OPENAI_API_KEY is required.")}
   finally{button.disabled=false;button.textContent="SEND";input.focus()}
 }
 function resetStockexAI(){
@@ -1952,7 +2030,8 @@ async function start(){
   sessionTimer=setInterval(renderSessions,1000);
 
   loadNews();
-  newsRefreshTimer=setInterval(loadNews,60*60*1000);
+  loadMarketHeadlines();
+  newsRefreshTimer=setInterval(()=>{loadNews();loadMarketHeadlines();},60*60*1000);
 
   connectTicks();drawAllCharts();
   await refreshMarketData();
