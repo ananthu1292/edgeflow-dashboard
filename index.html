@@ -627,12 +627,45 @@ function gstTime(value=Date.now()){
   try{return new Date(value).toLocaleString("en-GB",{timeZone:selectedTimeZone,day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
   catch{return new Date(value).toISOString()}
 }
+function timezoneUtcOffset(zone){
+  try{
+    const part=new Intl.DateTimeFormat("en-US",{timeZone:zone,timeZoneName:"shortOffset"})
+      .formatToParts(new Date()).find(p=>p.type==="timeZoneName");
+    return (part?.value||"GMT").replace(/^GMT/,"UTC");
+  }catch{return "UTC"}
+}
+function timezoneCityLabel(zone){
+  const parts=zone.split("/");
+  const city=(parts.pop()||zone).replace(/_/g," ");
+  const region=parts.join(" / ").replace(/_/g," ");
+  return region?`${city} — ${region} (${timezoneUtcOffset(zone)})`:`${city} (${timezoneUtcOffset(zone)})`;
+}
+function populateAllTimeZones(){
+  const select=$("timezoneSelect");if(!select)return;
+  // Keep the familiar quick-pick cities at the top, then add every IANA zone
+  // supported by this browser so customers can select cities worldwide.
+  try{
+    if(typeof Intl.supportedValuesOf!=="function")return;
+    const existing=new Set([...select.options].map(o=>o.value));
+    const zones=Intl.supportedValuesOf("timeZone").filter(zone=>!existing.has(zone)).sort((a,b)=>a.localeCompare(b));
+    if(!zones.length)return;
+    const group=document.createElement("optgroup");
+    group.label="ALL CITIES & TIME ZONES";
+    for(const zone of zones){
+      const option=document.createElement("option");
+      option.value=zone;option.textContent=timezoneCityLabel(zone);
+      group.appendChild(option);
+    }
+    select.appendChild(group);
+  }catch(error){console.warn("Full time-zone list is unavailable in this browser:",error)}
+}
 function loadTimezonePreference(){
+  populateAllTimeZones();
   let saved="Asia/Dubai";
   try{saved=localStorage.getItem(timezoneStorageKey())||"Asia/Dubai"}catch{}
   try{new Intl.DateTimeFormat("en-US",{timeZone:saved});selectedTimeZone=saved}catch{selectedTimeZone="Asia/Dubai"}
   const select=$("timezoneSelect");if(select){
-    if(![...select.options].some(o=>o.value===selectedTimeZone)){const option=document.createElement("option");option.value=selectedTimeZone;option.textContent=selectedTimeZone;select.appendChild(option)}
+    if(![...select.options].some(o=>o.value===selectedTimeZone)){const option=document.createElement("option");option.value=selectedTimeZone;option.textContent=timezoneCityLabel(selectedTimeZone);select.appendChild(option)}
     select.value=selectedTimeZone;
   }
   updateTimezoneLabel();
@@ -1186,22 +1219,36 @@ function normalizeNewsEvent(event){
   };
 }
 async function fetchCalendar(){
-  const sources=[API_BASE+"/api/news",NEWS_URL];let lastError=null;
-  for(const url of sources){
-    try{
-      const headers={"Accept":"application/json"};
-      if(url.startsWith(API_BASE)){
-        const {data:{session}}=await supabaseClient.auth.getSession();
-        if(session?.access_token)headers.Authorization="Bearer "+session.access_token;
-      }
-      const response=await fetch(url,{cache:"no-store",headers});
-      if(!response.ok)throw new Error("HTTP "+response.status+" from "+(url===NEWS_URL?"calendar provider":"the Stockex Worker"));
-      const data=await response.json();
-      if(!Array.isArray(data))throw new Error("Unexpected calendar format");
-      return data;
-    }catch(error){lastError=error}
+  // Always use the authenticated Stockex Worker proxy. A direct browser request
+  // to Forex Factory is blocked by provider CORS and used to hide the real error.
+  const {data,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw new Error("Could not verify your Stockex login session: "+sessionError.message);
+  const token=data?.session?.access_token;
+  if(!token)throw new Error("Your Stockex login session is missing or expired. Please sign out and sign in again.");
+
+  let response;
+  try{
+    response=await fetch(API_BASE+"/api/news",{
+      method:"GET",cache:"no-store",
+      headers:{"Accept":"application/json","Authorization":"Bearer "+token}
+    });
+  }catch(error){
+    console.error("Stockex /api/news network or CORS failure:",error);
+    throw new Error("The browser could not connect to the Stockex news endpoint. Check that edgeflow-api is deployed and that its CORS settings allow this dashboard. The direct calendar fallback is intentionally disabled because the provider blocks browser requests.");
   }
-  throw lastError||new Error("Calendar unavailable");
+
+  let payload;
+  try{payload=await response.json()}
+  catch{throw new Error("Stockex news endpoint returned a non-JSON response (HTTP "+response.status+"). Check the deployed backend route.")}
+  if(!response.ok){
+    const detail=payload?.message||payload?.error||"Request rejected";
+    if(response.status===401||response.status===403){
+      throw new Error("Stockex access check failed (HTTP "+response.status+"): "+detail+". Sign in again and confirm your email is approved.");
+    }
+    throw new Error("Stockex news endpoint returned HTTP "+response.status+": "+detail);
+  }
+  if(!Array.isArray(payload))throw new Error("Stockex news endpoint returned an unexpected calendar format.");
+  return payload;
 }
 async function loadNews(){
   $("newsStatus").textContent="Fetching calendar...";
@@ -1214,7 +1261,7 @@ async function loadNews(){
   }catch(error){
     console.error("Economic calendar error:",error);
     $("newsStatus").textContent="Calendar feed unavailable";
-    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)}. Check that the updated backend Worker with the authenticated /api/news proxy is deployed and that the calendar provider is responding. No sample announcements are being shown.</div>`;
+    $("newsList").innerHTML=`<div class="news-loading error">Could not load the live calendar: ${safe(error.message)} No sample announcements are being shown.</div>`;
   }
 }
 function renderNews(){
